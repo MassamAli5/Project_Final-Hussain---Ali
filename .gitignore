@@ -1,0 +1,26 @@
+# Python environment and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Excel lock files while a workbook is open
+~$*
+
+# LaTeX build files (the PDF in reports/ is kept)
+reports/latex/*.aux
+reports/latex/*.log
+reports/latex/*.out
+reports/latex/*.fls
+reports/latex/*.fdb_latexmk
+reports/latex/*.synctex.gz
+
+# 68 MB TIFF copy of the Step 16.1 figure (GitHub warns above 50 MB); the PNG and PDF versions are kept
+figures/Step16_1_Baseline_Validation/*.tiff

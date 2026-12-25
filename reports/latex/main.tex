@@ -1,0 +1,652 @@
+% Compile with pdfLaTeX (run it twice so that the cross-references settle).
+% Overleaf: upload the whole folder and set main.tex as the main document.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}                       % Times text and maths
+\usepackage[scaled=0.9]{helvet}
+\usepackage{textcomp}
+\usepackage[a4paper,left=2.3cm,right=2.3cm,top=2.2cm,bottom=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.15}
+
+\usepackage{amsmath}
+\usepackage[version=4]{mhchem}              % chemical formulas: \ce{Al2SiO5}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{array,booktabs,tabularx}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=6pt]{caption}
+\captionsetup[table]{position=top}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage{authblk}
+\renewcommand\Affilfont{\normalfont\small}
+\renewcommand\Authands{ and }
+\setlength{\affilsep}{0.6em}
+\usepackage[round,authoryear,semicolon]{natbib}
+\setlength{\bibsep}{3pt plus 1pt}
+\usepackage[section]{placeins}              % keeps figures and tables inside their section
+\usepackage{xcolor}
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\hypersetup{
+  pdftitle={An Explainable Machine-Learning-Based Evaluation of Geothermobarometers Performance and Applicability in the Hbl+Pl+Qtz±Grt Metamorphic Mineral Assemblages},
+  pdfauthor={Hussain Rabbani and Massam Ali}}
+
+% Allow large figures to share a page with text
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{totalnumber}{4}
+
+\title{\bfseries\Large An Explainable Machine-Learning-Based Evaluation of Geothermobarometers
+  Performance and Applicability in the Hbl+Pl+Qtz$\pm$Grt Metamorphic Mineral Assemblages:
+  Insights from Mineral Chemistry and Calibration Characteristics}
+\author[a]{Hussain Rabbani}
+\author[b,c]{Massam Ali}
+\affil[a]{College of Earth and Planetary Sciences, University of Chinese Academy of Sciences (UCAS)}
+\affil[b]{Institute of Geochemistry, Chinese Academy of Sciences (CAS)}
+\affil[c]{University of Chinese Academy of Sciences (UCAS)}
+\date{}
+
+\begin{document}
+\maketitle
+
+
+\section{Introduction}
+\label{sec:introduction}
+
+
+\subsection{Geothermobarometry and the Hbl + Pl + Qtz \texorpdfstring{$\pm$}{±} Grt problem}
+\label{sec:geothermobarometry-and-the-hbl-pl-qtz}
+
+Geothermobarometry is a crucial technique in the geosciences for determining pressure--temperature (P--T) conditions and gaining insight into crustal evolution. Over the past few decades it has received considerable attention for its ability to determine the P--T conditions of magmatic and metamorphic rocks with reasonable accuracy. Following the pioneering work of \citet{harley1989} and \citet{bohlen1991} on the P--T paths of metamorphic rocks, the method has been advanced further by new petrological tools and well-constrained thermodynamic datasets, such as the database of \citet{berman1988} and the THERMOCALC software \citep{hollandpowell1998}. Large compilations of coexisting-mineral compositions, activity models, internally consistent datasets and multi-reaction techniques have led many researchers to calibrate geothermobarometers. There are, for instance, numerous calibrations of the garnet--biotite (GB) thermometer and of the garnet--aluminosilicate--plagioclase--quartz (GASP) barometer, and choosing the most accurate and reliable version among them can confuse petrologists \citep{wucheng2006}.
+
+Figure~\ref{fig:framework} places these tools in their wider context. A P--T estimate integrates the geological record, petrographic and analytical techniques that establish the equilibrium assemblage and the mineral chemistry, and a thermodynamic or empirical calibration that links them through the free-energy change of a reaction, $\Delta G = \Delta H - T\Delta S\ (+\,P\Delta V)$. Every calibration is therefore only as good as the data and the solution models behind it.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.854\textwidth]{fig01_framework.png}
+  \caption{Geothermobarometry as an integrated framework: the geological record and petrographic and analytical techniques feed major-element, trace-element, REE, isotope and elastic geothermobarometry, which rest on experimental thermodynamics, internally consistent datasets and experimental or empirical calibration.}
+  \label{fig:framework}
+\end{figure}
+
+The assemblage hornblende (Hbl) + plagioclase (Pl) + quartz (Qtz) $\pm$ garnet (Grt), formed at thermodynamic equilibrium, occurs in amphibolite, mafic granulite, metapelite, metasemipelite, calcic schist and gneiss, and orthogneiss. It is common and characteristic of amphibolite- and granulite-facies rocks. Its P--T conditions are determined with the Grt--Hbl (GH) thermometers \citep{grahampowell1984,perchuk1985,powell1985,perchuklavrentyeva1990,dale2000,ravna2000}, the Pl--Hbl(--Qtz) (PH) thermometers \citep{blundyholland1990,hollandblundy1994,molina2021}, the Grt--Hbl--Pl--Qtz (GHPQ) barometers \citep{kohnspear1989,kohnspear1990,dale2000}, the Hbl--Pl--Qtz (HPQ) barometers \citep{bhadrabhattacharya2007,molina2015} and single-amphibole formulations \citep{gerya1997}. Many of these are empirical, and the experimental calibrations that exist cover only part of the compositional and P--T range of natural rocks. This casts doubt on their precision and robustness, yet their applicability has seldom been discussed, leaving researchers with persistent doubts about their validity.
+
+When experimental calibration is difficult or unavailable, geothermobarometers for common assemblages are often calibrated empirically \citep{hoisch1990}. With so many calibrations published, finding the most accurate and valid version is a challenging task. Comparative studies have therefore screened the valid versions of the GB \citep{wucheng2006}, Grt--Opx \citep{wuzhao2011} and GH \citep{thomasrana2020} thermometers, and of the GASP \citep{wucheng2006}, Grt--Cpx \citep{wu2009} and Grt--Ms--Pl--Qtz \citep{applegatehodges1994} barometers. For the Hbl + Pl + Qtz $\pm$ Grt assemblage, our previous study compared the precision and consistency of the GH and PH thermometers with the GB thermometer, and of the GHPQ and HPQ barometers with the GBPQ barometer, and recommended the most applicable versions \citep{rabbaniwu2026}.
+
+A comparison needs a trustworthy reference, because the true P and T of a natural rock are unknown. The garnet--biotite--plagioclase--quartz (GBPQ) barometer \citep{wu2004}, coupled with the GB thermometer of \citet{holdaway2000}, yields P--T conditions similar to those of the experimentally calibrated GASP barometer \citep{holdaway2001} and more precise and accurate estimates for natural assemblages than alternative formulations \citep{wu2004}. This combination is therefore adopted as the reference framework for testing the GHPQ, HPQ and single-amphibole barometers and the GH and PH thermometers.
+
+
+\subsection{Machine learning in thermobarometry}
+\label{sec:machine-learning-in-thermobarometry}
+
+Over the past six years, machine learning (ML) has opened a second route to thermobarometry. A conventional calibration fits a chosen expression, often a formulation of the Gibbs free-energy change of a reaction, to a limited set of calibrants. ML algorithms need no such a priori expression: they learn the relation between composition and P--T directly from the data, and can capture non-linear, multi-component effects that a single equation cannot \citep{hartmeier2025}. \citet{petrelli2020} first applied ML systematically to clinopyroxene-bearing magmas, and the approach has since been extended to amphibole, biotite, pyroxenes and garnet \citep{higgins2022,qiao2026}.
+
+Three lessons from this literature shape the present study. First, honest validation matters more than the algorithm. \citet{jorgenson2022} showed that random-forest clinopyroxene thermobarometers reach errors comparable to thermodynamic ones (3.2~kbar and 72.5~\textdegree{}C for clinopyroxene alone) and stressed that self-validated calibrations overfit and underestimate their errors: a model must be judged on data it has not seen. Second, information beats complexity. In a benchmarking review, \citet{qiao2026} found that the information encoded in the input variables, not the algorithm, limits accuracy, and that complex ensembles did not outperform simple tree models once errors approached the analytical limit (about $\pm$16~\textdegree{}C and $\pm$0.8~kbar). Third, natural data are scarce and biased. \citet{hartmeier2025} calibrated a biotite thermobarometer for metamorphic rocks with a neural network and transfer learning; its thermometer reached $\pm$45~\textdegree{}C, but its barometer underestimated pressures above 0.6~GPa because predictions regressed to the mean of a low-pressure-biased natural database.
+
+All of these studies use ML to build new thermobarometers. Petrologists, however, continue to apply the published empirical and thermodynamic calibrations, and ML has rarely been used to evaluate them. Explainable ML can fill this gap. Tree ensembles such as random forests \citep{breiman2001} and gradient boosting \citep{chenguestrin2016} learn the non-linear links between mineral composition and the error of a method. SHAP values \citep{lundberglee2017} attribute each error to individual compositional variables, turning a single accuracy number into a petrological diagnosis. The same models can remove the systematic part of an error, and shallow decision trees can turn the results into rules a petrologist can apply by hand. Following the three lessons above, every model here is tested on publications it has never seen, compared with simple baselines, and checked for what information it actually uses.
+
+
+\subsection{Stakeholders, research question and success criteria}
+\label{sec:stakeholders-research-question-and-suc}
+
+The stakeholders are metamorphic petrologists who must choose a geothermobarometer for amphibolites and related rocks, and the reviewers who judge their P--T estimates. Their decision is which calibration to use, and in which rocks it can be trusted. This project extends our conventional comparison \citep{rabbaniwu2026}; it does not replace its scientific question. The previous study asked which calibrations are the most precise and accurate against experimental and natural-rock data; the extension asks whether ML can quantify those performance patterns and reveal their chemical controls and applicability limits.
+
+\textbf{Research question.} Can machine learning be used to evaluate and compare the accuracy, precision and geological applicability of conventional geothermobarometers for Hbl + Pl + Qtz $\pm$ Grt assemblages, and identify the mineral-chemistry and calibration characteristics that control their performance?
+
+Four sub-questions are asked of each of the 16 methods:
+
+\begin{enumerate}
+  \item How accurate and precise is it against the reference, in natural rocks and in experiments?
+  \item Which mineral compositions control its errors?
+  \item Can ML correct it, and does the correction use the method or only the mineral chemistry?
+  \item In which rocks can it be trusted, and do calibration characteristics explain its performance?
+\end{enumerate}
+
+\textbf{Success criteria.} The success criteria were fixed before the analysis. A method is useful only if its mean absolute error (MAE) is significantly smaller than that of a simple guess. An ML correction counts only if it is also significantly better than a chemistry-only model that never sees the method. An applicability rule counts only if its out-of-publication AUC is above 0.5 with 95\% confidence.
+
+
+\section{Data and design}
+\label{sec:data-and-design}
+
+
+\subsection{Provenance of the data}
+\label{sec:provenance-of-the-data}
+
+The evaluation rests on four complementary tables, the supplementary tables S1--S4 of \citet{rabbaniwu2026} (Table~\ref{tab:datasets}). They are not interchangeable: each has a distinct role in precision, reference comparison or applicability analysis. Together they contain 2,301 records, which were linked by source, run or sample identity before any pooled analysis.
+
+\begin{table}[htbp]
+  \centering
+  \caption{The four datasets and their roles.}
+  \label{tab:datasets}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{2.6cm}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Dataset} & \textbf{Records} & \textbf{Publications} & \textbf{Content} & \textbf{Role in this study} \\
+    \midrule
+    S1 & 39 experimental runs & 7 & Grt + Hbl chemistry; experimental P--T; GH thermometer outputs & Laboratory accuracy of the Grt--Hbl thermometers \\
+    S2 & 90 experimental runs & 24 & Pl + Hbl chemistry; experimental P--T; PH and Hbl outputs & Laboratory accuracy of the Hbl--Pl thermometers and barometers \\
+    S3 & 2,084 metapelites & 720 & Grt--Bt--Pl--Qtz--\ce{Al2SiO5}; GB--GASP and GB--GBPQ results & Validation of GBPQ against GASP \\
+    S4 & 88 natural rocks & 44 & Rock type, provenance, mineral chemistry, outputs of all methods & Main evaluation and applicability of all 16 methods \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The work was carried out in two phases. Phase 1 (folder Geothermobarometer\_ML\_Project; 130 Python scripts, Steps 02--15) audited the 22 original calibration spreadsheets, rebuilt the published equations, verified the Hbl97 \ce{Fe^3+} and amphibole structural-formula procedures and the GHPQ89 implementation, and developed the first random-forest, XGBoost and SHAP models. Phase 2 (folder my new work; 15 scripts, Steps 16.1--18.8) rebuilt the whole analysis on the four tables alone with one consistent design; its results are reported here. The S1--S4 files in the two folders are byte-identical (verified by MD5 checksum).
+
+\begin{table}[htbp]
+  \centering
+  \caption{The 16 geothermobarometers evaluated and their calibration type.}
+  \label{tab:methods}
+  \small
+  \begin{tabular}{@{}lcll@{}}
+    \toprule
+    \textbf{Method} & \textbf{P/T} & \textbf{Calibration} & \textbf{Calibration type} \\
+    \midrule
+    GHPQ89 & P & \citet{kohnspear1989} & Empirical, natural rocks \\
+    GHPQ90 & P & \citet{kohnspear1990} & Empirical, natural rocks \\
+    GHPQ00 & P & \citet{dale2000} & Thermodynamic, natural assemblages \\
+    Hbl-Pl07 & P & \citet{bhadrabhattacharya2007} & To be confirmed \\
+    Hbl-Pl15 & P & \citet{molina2015} & Experimental \\
+    Hbl97-P & P & \citet{gerya1997} & Experimental + natural \\
+    Grt-Hbl84 & T & \citet{grahampowell1984} & Empirical, natural rocks \\
+    Grt-Hbl85Pe & T & \citet{perchuk1985} & Empirical, natural rocks \\
+    Grt-Hbl85Po & T & \citet{powell1985} & Empirical, natural rocks \\
+    Grt-Hbl90 & T & \citet{perchuklavrentyeva1990} & Experimental \\
+    Grt-Hbl00D & T & \citet{dale2000} & Thermodynamic, natural assemblages \\
+    Grt-Hbl00R & T & \citet{ravna2000} & Experimental + natural \\
+    Hbl-Pl90 & T & \citet{blundyholland1990} & Experimental + natural \\
+    Hbl-Pl94 & T & \citet{hollandblundy1994} & Experimental + natural \\
+    Hbl-Pl21 & T & \citet{molina2021} & Experimental \\
+    Hbl97-T & T & \citet{gerya1997} & Experimental + natural \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+\subsection{Reference frame: a two-stage baseline strategy}
+\label{sec:reference-frame-a-two-stage-baseline-s}
+
+The reference was established in two stages (Fig.~\ref{fig:gbpq_vs_gasp}). In stage 1, GBPQ was tested against the experimentally calibrated GASP barometer \citep{holdaway2001} on the 2084 metapelites of S3. In stage 2, the validated GBPQ (mean of its Fe and Mg versions) was used, together with the GB00 thermometer \citep{holdaway2000}, as the reference for all other methods. GBPQ reproduces GASP with $r = 0.985$, a concordance correlation coefficient (CCC; \citealp{lin1989}) of 0.984, a bias of +0.03~kbar and an RMSE of 0.45~kbar; 97\% of rocks agree within $\pm$1~kbar. Inside the P--T window of the natural rocks (4.5--13.4~kbar, 500--804~\textdegree{}C) the RMSE is 0.44~kbar, and the difference does not depend on temperature. GB00 reproduces its experiments within about 15--26~\textdegree{}C, and $\pm$25~\textdegree{}C was adopted. Both uncertainties are several times smaller than the errors of the methods tested.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1\textwidth]{fig02_gbpq_vs_gasp.png}
+  \caption{Stage 1 of the baseline strategy: GBPQ (Mg, Fe and average versions) against the experimentally calibrated GASP barometer for the 2084 metapelites of S3, with Bland--Altman agreement, the distribution of the differences and their independence of temperature.}
+  \label{fig:gbpq_vs_gasp}
+\end{figure}
+
+
+\subsection{Target and information available at prediction}
+\label{sec:target-and-information-available-at-pr}
+
+All method values are fixed-mode estimates: each barometer is computed at T(GB00) and each thermometer at P(GBPQ), so the error of a method is not mixed with the error of a coupled thermometer or barometer. The ML target is the error of each method in each rock, $e = \mathrm{estimate} - \mathrm{reference}$. Predicting the error rather than P or T keeps the method at the centre of the analysis: the model explains why the method misses, and the corrected value is the estimate minus the predicted error.
+
+Every input is something a petrologist has when applying the method to a new rock: the mineral chemistry that the family of methods uses, the coupled P or T, and the method's own estimate. Garnet is described by its almandine, pyrope, grossular and spessartine fractions; plagioclase by An = Ca/(Ca + Na + K); hornblende by Si, Al, Ti, Mn, Ca, Na, K and Fe/(Fe + Mg) in atoms per formula unit (23 O). The Hbl--Pl and Hbl barometers receive no garnet inputs, because they are meant for garnet-free rocks. Neither the reference value nor biotite chemistry, which enters GBPQ and GB00, is ever an input, so the models cannot copy the answer.
+
+\begin{table}[htbp]
+  \centering
+  \caption{The machine-learning design at a glance.}
+  \label{tab:mldesign}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Element} & \textbf{Choice in this study} \\
+    \midrule
+    Target & Error of each method in each rock, $e = \mathrm{estimate} - \mathrm{reference}$ (GBPQ or GB00) \\
+    Inputs & Mineral chemistry of the method's family, the coupled P or T, and the method's own estimate \\
+    Models & Random forest (500 trees) and XGBoost (300 trees, learning rate 0.03), averaged \\
+    Split & Nested GroupKFold by publication: outer 5 folds $\times$ 3 repeats, inner 4 folds for tuning \\
+    Baselines & Mean guess (mean reference of the training publications); chemistry-only ML without the method \\
+    Uncertainty & Publication-cluster bootstrap (2000 resamples); Holm or FDR correction for multiple tests \\
+    Explanation & SHAP values (TreeExplainer), averaged over the two models \\
+    Applicability & Shallow, class-balanced decision trees predicting `within $\pm$1~kbar or $\pm$50~\textdegree{}C' \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+\section{Comparison and evidence}
+\label{sec:comparison-and-evidence}
+
+
+\subsection{Baselines and split}
+\label{sec:baselines-and-split}
+
+Two baselines define what `useful' means. The mean guess assigns every rock the mean reference value of the publications used for training; it is the error one makes by ignoring the rock altogether. Accuracy is reported as a relative error, the MAE divided by the mean-guess MAE: below 1 the method beats the guess, above 1 it is worse. The chemistry-only model predicts the reference from the same chemistry and coupled P or T but never sees the method's estimate; a method adds information only if its corrected estimate beats this model.
+
+Rocks from one publication share analysts, instruments and geological settings, so they are not independent. All models were therefore validated by nested cross-validation grouped by publication: no publication ever contributes rocks to both training and testing, so every prediction is made for a study the model has never seen. Experiments were tested leave-one-study-out.
+
+
+\subsection{As published, no method beats a simple guess}
+\label{sec:as-published-no-method-beats-a-simple}
+
+None of the 16 methods is significantly more accurate than the mean guess in the natural rocks, and seven are significantly worse (Table~\ref{tab:accuracy}). GHPQ90 is the best barometer (MAE 1.43~kbar, CCC 0.73) and Grt-Hbl00D the best thermometer (43~\textdegree{}C, CCC 0.74). GHPQ89 varies opposite to GBPQ ($r = -0.70$). The Hbl--Pl and Hbl barometers do not correlate with GBPQ at all, and Hbl97-P reads 4~kbar too low. Hbl-Pl90 reads about 100~\textdegree{}C too hot, and Hbl97-T gives nearly the same temperature ($\approx$~620~\textdegree{}C) for every rock.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Accuracy of the 16 methods in the 88 natural rocks (P in kbar, T in \textdegree{}C). Relative error = MAE / mean-guess MAE; lab = experiments S1 and S2.}
+  \label{tab:accuracy}
+  \small
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+    \textbf{Method} & \textbf{n} & \textbf{r} & \textbf{Bias} & \textbf{MAE} & \textbf{CCC} & \textbf{Rel. error, nature} & \textbf{Rel. error, lab} \\
+    \midrule
+    GHPQ89 & 86 & $-$0.70 & 2.05 & 4.31 & $-$0.49 & 2.44 & -- \\
+    GHPQ90 & 88 & 0.85 & $-$1.22 & 1.43 & 0.73 & 0.81 & -- \\
+    GHPQ00 & 87 & 0.71 & $-$1.23 & 1.61 & 0.61 & 0.90 & -- \\
+    Hbl-Pl07 & 74 & $-$0.43 & $-$0.38 & 4.26 & $-$0.33 & 2.45 & 1.94 \\
+    Hbl-Pl15 & 75 & $-$0.14 & $-$0.61 & 3.39 & $-$0.12 & 1.95 & 0.79 \\
+    Hbl97-P & 88 & $-$0.18 & $-$4.00 & 4.40 & $-$0.06 & 2.48 & 1.32 \\
+    Grt-Hbl84 & 88 & 0.55 & $-$2 & 51 & 0.55 & 0.85 & 0.74 \\
+    Grt-Hbl85Pe & 88 & 0.67 & $-$46 & 60 & 0.54 & 1.01 & 1.76 \\
+    Grt-Hbl85Po & 88 & 0.54 & $-$24 & 58 & 0.51 & 0.98 & 0.83 \\
+    Grt-Hbl90 & 87 & 0.77 & $-$98 & 104 & 0.43 & 1.74 & 1.62 \\
+    Grt-Hbl00D & 88 & 0.79 & $-$24 & 43 & 0.74 & 0.72 & 0.74 \\
+    Grt-Hbl00R & 87 & 0.58 & $-$66 & 86 & 0.42 & 1.43 & 0.76 \\
+    Hbl-Pl90 & 88 & 0.01 & 102 & 117 & 0.01 & 1.97 & 0.81 \\
+    Hbl-Pl94 & 79 & 0.52 & 43 & 63 & 0.43 & 0.99 & 0.48 \\
+    Hbl-Pl21 & 73 & 0.07 & 2 & 88 & 0.07 & 1.33 & 0.85 \\
+    Hbl97-T & 88 & $-$0.27 & $-$23 & 68 & $-$0.17 & 1.15 & 2.10 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+\subsection{GHPQ barometers: ML removes the systematic error of GHPQ90}
+\label{sec:ghpq-barometers-ml-removes-the-systema}
+
+ML correction affects the three GHPQ barometers very differently (Fig.~\ref{fig:ghpq_before_after_ml}). GHPQ89 is not reliable: its pressures vary opposite to GBPQ (CCC $-$0.49), and scatter remains after correction (CCC 0.25). GHPQ90 follows the 1:1 trend but reads 1.2~kbar low; after correction its MAE falls from 1.43 to 0.52~kbar, its CCC rises from 0.73 to 0.93, and the share of rocks within $\pm$1~kbar rises from 52\% to 86\%. GHPQ00 improves from 1.61 to 0.90~kbar, but that equals the chemistry-only model (0.93~kbar), so its gain comes from the chemistry.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1\textwidth]{fig03_ghpq_before_after_ml.png}
+  \caption{GHPQ pressures against GBPQ as published (top) and after ML correction (bottom), out-of-publication predictions for S4. Dashed lines mark the 1:1 line and $\pm$1~kbar.}
+  \label{fig:ghpq_before_after_ml}
+\end{figure}
+
+Both ML models find the same mineral controls (Fig.~\ref{fig:ghpq_mineral_controls}). Plagioclase An is the main control of the GHPQ89 and GHPQ90 errors, and hornblende Al that of GHPQ00, in the random forest and in XGBoost alike; the two models rank the inputs almost identically (Spearman $\rho = 0.79$--0.94). Garnet grossular and hornblende Na also matter for GHPQ89, hornblende Si and Na for GHPQ90, and hornblende Mn and garnet pyrope for GHPQ00.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1\textwidth]{fig04_ghpq_mineral_controls.png}
+  \caption{Mineral controls of the GHPQ errors: mean $|$SHAP$|$ of the ten most important inputs in the random forest (solid upper bars) and XGBoost (hatched lower bars), coloured by mineral; $\rho$ = agreement of the two rankings.}
+  \label{fig:ghpq_mineral_controls}
+\end{figure}
+
+A correction ladder shows that simple offsets are not enough (Fig.~\ref{fig:ghpq_correction_ladder}). For GHPQ89, bias correction barely helps (4.31 $\rightarrow$ 4.04~kbar) and the ML correction is unstable (95\% CI 0.92--2.32~kbar): its error is not an offset. GHPQ90 improves step by step to 0.52~kbar with a narrow CI (0.39--0.69~kbar), close to the uncertainty of the reference itself (0.44~kbar). For GHPQ00, offset fixes barely help (1.61 $\rightarrow$ 1.41~kbar), and only the chemistry-aware model reaches 0.90~kbar.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.915\textwidth]{fig05_ghpq_correction_ladder.png}
+  \caption{Correction ladder for the GHPQ barometers: MAE against GBPQ as published and after bias correction, linear recalibration, ridge regression and ML correction (whiskers: 95\% CI, 2000 publication resamples). Red line: GBPQ uncertainty (0.44~kbar).}
+  \label{fig:ghpq_correction_ladder}
+\end{figure}
+
+
+\subsection{Grt--Hbl thermometers: ML brings all six to 29--37 \textdegree{}C}
+\label{sec:grt-hbl-thermometers-ml-brings-all-six}
+
+The six Grt--Hbl thermometers miss GB00 in three ways (Fig.~\ref{fig:grt_hbl_before_after_ml}). Grt-Hbl84 and Grt-Hbl85Po are centred on the 1:1 line (bias $-$2 and $-$24 \textdegree{}C) but widely scattered (MAE 51 and 58 \textdegree{}C). Grt-Hbl85Pe and Grt-Hbl90 read too cold, by 46 and 98 \textdegree{}C; Grt-Hbl90 tracks GB00 well ($r = 0.77$) yet has the largest error of the six (104 \textdegree{}C). Grt-Hbl00D is the most accurate and precise as published (43 \textdegree{}C, CCC 0.74), whereas Grt-Hbl00R reads 66 \textdegree{}C cold and scatters most (86 \textdegree{}C). After ML correction all six lie on the line, with a bias below 7 \textdegree{}C and MAEs of 29--37 \textdegree{}C. The cold-reading thermometers gain most (Grt-Hbl90 104 $\rightarrow$ 29 \textdegree{}C, Grt-Hbl00R 86 $\rightarrow$ 37 \textdegree{}C) and Grt-Hbl00D least (43 $\rightarrow$ 37 \textdegree{}C).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.472\textwidth]{fig06a_grt_hbl_before_after_ml.png}\hfill
+  \includegraphics[width=0.472\textwidth]{fig06b_grt_hbl_before_after_ml.png}\\[4pt]
+  \includegraphics[width=0.472\textwidth]{fig06c_grt_hbl_before_after_ml.png}
+  \caption{Grt--Hbl thermometers against GB00 as published (top row of each block) and after ML correction (bottom row), out-of-publication predictions for S4: Grt-Hbl84 and Grt-Hbl85Po (centred but scattered), Grt-Hbl85Pe and Grt-Hbl90 (reading too cold), and Grt-Hbl00D and Grt-Hbl00R. Dashed line = 1:1; grey band = GB00 uncertainty ($\pm$25 \textdegree{}C); dotted lines = $\pm$50 \textdegree{}C. Insets: MAE and bias (\textdegree{}C).}
+  \label{fig:grt_hbl_before_after_ml}
+\end{figure}
+
+The error budget shows why (Fig.~\ref{fig:grt_hbl_error_controls}). For Grt-Hbl90, 71\% of the squared error is a constant offset, and for Grt-Hbl85Pe and Grt-Hbl00R about 40\%: these are calibration offsets that any correction removes. For Grt-Hbl84 and Grt-Hbl85Po the error follows the chemistry instead (53\% and 47\% explained by ML). Garnet pyrope is their main control: pyrope-rich garnet makes both read colder, and grossular-rich garnet hotter. Hornblende Si controls Grt-Hbl85Pe and Grt-Hbl00R (Si-rich hornblende reads colder), and hornblende Ti and Fe/(Fe + Mg) control Grt-Hbl90. The Grt-Hbl00D error is 76\% random, so ML has little to fix (skill 0.11).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.999\textwidth]{fig07_grt_hbl_error_controls.png}
+  \caption{What controls the Grt--Hbl thermometer errors: (a) error budget split into constant bias (grey), the part explained by ML (orange) and the random remainder (pale), with ML skill; (b--g) share of mean $|$SHAP$|$ per input, without the thermometer's own T (its share is given below each panel); arrows: $\uparrow$ a higher value makes the thermometer read hotter than GB00, $\downarrow$ colder.}
+  \label{fig:grt_hbl_error_controls}
+\end{figure}
+
+The correction ladder separates the offset from the chemistry (Fig.~\ref{fig:grt_hbl_correction_ladder}). As published, no Grt--Hbl thermometer beats the mean guess (about 60 \textdegree{}C), and Grt-Hbl90 and Grt-Hbl00R are significantly worse. A bias correction alone helps the offset-dominated thermometers (Grt-Hbl90 104 $\rightarrow$ 49 \textdegree{}C, Grt-Hbl00R 86 $\rightarrow$ 67 \textdegree{}C, Grt-Hbl85Pe 60 $\rightarrow$ 43 \textdegree{}C) but not Grt-Hbl84 or Grt-Hbl85Po (51 $\rightarrow$ 52 and 58 $\rightarrow$ 55 \textdegree{}C), whose errors follow the chemistry. Ridge regression (29--36 \textdegree{}C) and ML (29--37 \textdegree{}C) perform alike, and every ML-corrected thermometer beats the guess (Holm $p \leq 0.007$). Yet the chemistry-only model reaches about 33 \textdegree{}C without any thermometer, and none of the six corrected thermometers is significantly better than it: the gain comes from the mineral chemistry, not from the thermometer equations.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.999\textwidth]{fig08_grt_hbl_correction_ladder.png}
+  \caption{Correction ladder for the Grt--Hbl thermometers: MAE against GB00 as published, for the mean-temperature guess and chemistry-only ML (no thermometer), and after bias correction, linear recalibration, ridge regression and ML correction (whiskers: 95\% CI, 2000 publication resamples). Red line: GB00 uncertainty (about 25 \textdegree{}C); n.s. = ML correction not significantly better than chemistry-only ML.}
+  \label{fig:grt_hbl_correction_ladder}
+\end{figure}
+
+
+\subsection{Hbl--Pl thermometers: ML removes the bias, not the limits}
+\label{sec:hbl-pl-thermometers-ml-removes-the-bia}
+
+Each Hbl--Pl thermometer misses the 1:1 line in its own way (Fig.~\ref{fig:hbl_pl_before_after_ml}, top row). Hbl-Pl90 reads about 100~\textdegree{}C too hot (MAE 117~\textdegree{}C); Hbl-Pl94 lies closest to the line (63~\textdegree{}C) but is no better than a simple guess; Hbl-Pl21 is centred but widely scattered (88~\textdegree{}C); and Hbl97-T gives a flat row near 620~\textdegree{}C. After ML correction all four move onto the line, and their errors fall to 43, 46, 46 and 40~\textdegree{}C (bottom row). Corrected Hbl-Pl90 and Hbl97-T beat the simple guess; Hbl-Pl94 and Hbl-Pl21 only equal it. A model using the mineral chemistry alone reaches the same 40--45~\textdegree{}C, so the gain comes from the chemistry, not from the thermometer equations.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1\textwidth]{fig09_hbl_pl_before_after_ml.png}
+  \caption{Hbl--Pl thermometers against GB00 as published (top) and after ML correction (bottom). Dashed line = 1:1; grey band = $\pm$50~\textdegree{}C. Insets: bias, MAE, CCC and share within $\pm$50~\textdegree{}C.}
+  \label{fig:hbl_pl_before_after_ml}
+\end{figure}
+
+The error budget explains why (Fig.~\ref{fig:hbl_pl_error_controls}). Almost half of the Hbl-Pl90 error is a fixed offset (47\%), and the rest follows hornblende Al: Al-rich hornblende reads hotter (ML skill 0.73). Hbl-Pl94 is mostly random (60\%), which leaves little for ML to fix (skill 0.22); its main controls are hornblende Fe/(Fe + Mg) and plagioclase An. Hbl-Pl21 has no offset, and 63\% of its error follows hornblende Ca: Ca-rich hornblende reads colder. For Hbl97-T, 53\% of the error follows chemistry, with Al-rich hornblende reading hotter and Ti-rich hornblende colder.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1\textwidth]{fig10_hbl_pl_error_controls.png}
+  \caption{What controls the Hbl--Pl thermometer errors: (a) error budget split into constant bias (grey), the part explained by ML (orange) and the random remainder (pale), with ML skill; (b--e) share of mean $|$SHAP$|$ per input; arrows: $\uparrow$ a higher value makes the thermometer read hotter than GB00, $\downarrow$ colder.}
+  \label{fig:hbl_pl_error_controls}
+\end{figure}
+
+
+\subsection{Applicability by rock type}
+\label{sec:applicability-by-rock-type}
+
+Rock type gives a practical guide for barometers (Fig.~\ref{fig:barometers_by_rock_type}). As published, no barometer beats the guess in metabasic rocks (guess 1.68~kbar) or calc-silicates, whereas in metapelites GHPQ90 (0.96~kbar) and GHPQ00 do. After ML correction GHPQ90 is the best barometer in metabasic (0.58~kbar) and metapelitic rocks (0.35~kbar), and GHPQ00 in calc-silicates (0.65~kbar). The Hbl--Pl barometers never beat the guess in metabasic rocks, the rocks they are normally applied to. After correction, no method's error differs significantly between metabasic and metapelitic rocks.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1\textwidth]{fig11_barometers_by_rock_type.png}
+  \caption{Barometer accuracy by rock type, (a) as published and (b) after ML correction. Bars: MAE against GBPQ with 95\% CI; black ticks: mean guess for that rock type; hatched: not better than the guess; stars: most accurate in that rock type.}
+  \label{fig:barometers_by_rock_type}
+\end{figure}
+
+For thermometers, a garnet--hornblende method is the best in every rock type (Fig.~\ref{fig:thermometers_by_rock_type}). In metabasic rocks only Grt-Hbl00D (41~\textdegree{}C) beats the guess (70~\textdegree{}C) as published, whereas after ML correction all six Grt--Hbl thermometers and Hbl97-T do, led by Grt-Hbl90 (34~\textdegree{}C). In metapelites the guess is already good (34~\textdegree{}C), because their temperatures cluster near 600~\textdegree{}C, and no thermometer beats it even after correction. The calc-silicate group (8 publications) is indicative only.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1\textwidth]{fig12_thermometers_by_rock_type.png}
+  \caption{Thermometer accuracy by rock type, (a) as published and (b) after ML correction. Green: garnet--hornblende; purple: Hbl--Pl and Hbl thermometers. Symbols as in Figure~\ref{fig:barometers_by_rock_type}.}
+  \label{fig:thermometers_by_rock_type}
+\end{figure}
+
+
+\subsection{Mineral-chemistry controls, method by method}
+\label{sec:mineral-chemistry-controls-method-by-m}
+
+To see where each method fails, the rocks were split into composition quartiles (about 22 rocks each) of the variable that most changes its error, and the MAE in each quartile was compared with the mean guess of the same quartile (FDR-adjusted). Each GHPQ barometer fails in a different composition (Fig.~\ref{fig:ghpq_quartiles}). GHPQ89 is a `broken ruler': it reaches 6.9~kbar in low-grossular garnet, over-reads low-P rocks by about 6.7~kbar and is above the guess in every quartile. GHPQ90 is good with one weakness: about 1~kbar, but 2.8~kbar when An $>$ 0.46, where it under-reads calcic, low-P rocks; after ML it is 0.4--0.7~kbar and below the guess everywhere. GHPQ00 is steady: 2.2~kbar in low-almandine (high-P) garnet and about 1~kbar elsewhere, falling to 0.6--1.3~kbar after ML.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1\textwidth]{fig13_ghpq_quartiles.png}
+  \caption{GHPQ barometers across composition quartiles: MAE against GBPQ as published (black), after ML correction (orange) and for the simple guess of the same quartile (dashed). GHPQ89 vs garnet grossular, GHPQ90 vs plagioclase anorthite, GHPQ00 vs garnet almandine.}
+  \label{fig:ghpq_quartiles}
+\end{figure}
+
+The Hbl barometers fail on the very minerals they are built on (Fig.~\ref{fig:hbl_barometer_quartiles}). Hbl-Pl07 reaches 7.2~kbar when An $<$ 25~mol\%, and its bias swings by 12~kbar from sodic to calcic plagioclase. Hbl-Pl15 drifts by 4.4~kbar with hornblende Al (worst, 4.3~kbar, at Al 2.27--2.52~apfu). Hbl97-P under-reads low-Al hornblende by about 6~kbar. After ML all three fall to 1.1--2.6~kbar, but only about the level of the guess. Pressure correlates strongly with An ($\rho = -0.67$) but not with hornblende Al ($\rho = -0.16$, not significant), which explains why Al-in-hornblende barometry fails here.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1\textwidth]{fig14_hbl_barometer_quartiles.png}
+  \caption{Hbl barometers across composition quartiles: Hbl-Pl07 vs plagioclase anorthite, Hbl-Pl15 and Hbl97-P vs hornblende Al. Symbols as in Figure~\ref{fig:ghpq_quartiles}.}
+  \label{fig:hbl_barometer_quartiles}
+\end{figure}
+
+The first group of Grt--Hbl thermometers squeezes the temperature range (Fig.~\ref{fig:grt_hbl_quartiles_1}). Grt-Hbl84 and Grt-Hbl85Po show a U-shape against garnet pyrope: they over-read cool, pyrope-poor rocks (Grt-Hbl84 +70~\textdegree{}C) and under-read hot, pyrope-rich ones (Grt-Hbl85Po $-$81~\textdegree{}C). Grt-Hbl85Pe under-reads Si-rich hornblende by about 85~\textdegree{}C. After ML they reach 23--49~\textdegree{}C, although pyrope-poor rocks remain above the guess for Grt-Hbl84 and Grt-Hbl85Po.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1\textwidth]{fig15_grt_hbl_quartiles_1.png}
+  \caption{Grt--Hbl thermometers (I) across composition quartiles: Grt-Hbl84 and Grt-Hbl85Po vs garnet pyrope, Grt-Hbl85Pe vs hornblende Si. Symbols as in Figure~\ref{fig:ghpq_quartiles}.}
+  \label{fig:grt_hbl_quartiles_1}
+\end{figure}
+
+In the second group only \citet{dale2000} is stable (Fig.~\ref{fig:grt_hbl_quartiles_2}). Grt-Hbl90 under-reads every quartile by 58--138~\textdegree{}C, a calibration offset. Grt-Hbl00R under-reads Si-rich hornblende by about 105~\textdegree{}C. Grt-Hbl00D varies only between 31 and 58~\textdegree{}C, with no significant compositional control ($q = 0.06$). After ML all three are 25--51~\textdegree{}C and below the guess everywhere.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1\textwidth]{fig16_grt_hbl_quartiles_2.png}
+  \caption{Grt--Hbl thermometers (II) across composition quartiles: Grt-Hbl90 vs garnet pyrope, Grt-Hbl00D vs hornblende Ca, Grt-Hbl00R vs hornblende Si. Symbols as in Figure~\ref{fig:ghpq_quartiles}.}
+  \label{fig:grt_hbl_quartiles_2}
+\end{figure}
+
+Each Hbl--Pl thermometer follows a different cation (Fig.~\ref{fig:hbl_pl_quartiles}). Hbl-Pl90 over-reads Al-rich hornblende (Al $>$ 2.9~apfu) by about 206~\textdegree{}C. Hbl-Pl94 over-reads cool, pyrope-poor rocks by about 106~\textdegree{}C; pyrope is not an input of this thermometer and acts here as a proxy for temperature. Hbl-Pl21 swings by 175~\textdegree{}C with hornblende Ca, and Hbl97-T under-reads Na-poor hornblende by about 65~\textdegree{}C. After ML, Hbl-Pl90, Hbl-Pl94 and Hbl-Pl21 are 30--63~\textdegree{}C, about the level of the guess, and Hbl97-T is 35--47~\textdegree{}C, below the guess everywhere. Because composition tracks P--T (for example garnet pyrope with T, $\rho = +0.60$), these composition effects are partly P--T effects.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1\textwidth]{fig17_hbl_pl_quartiles.png}
+  \caption{Hbl--Pl thermometers across composition quartiles: Hbl-Pl90 vs hornblende Al, Hbl-Pl94 vs garnet pyrope (a proxy for T), Hbl-Pl21 vs hornblende Ca, Hbl97-T vs hornblende Na. Symbols as in Figure~\ref{fig:ghpq_quartiles}.}
+  \label{fig:hbl_pl_quartiles}
+\end{figure}
+
+
+\subsection{Does ML correction use the method or only the chemistry?}
+\label{sec:does-ml-correction-use-the-method-or-o}
+
+ML correction reduced the error of every method, by 14--72\% (Table~\ref{tab:baselines}): barometer MAEs fell from 1.4--4.4 to 0.5--1.7~kbar and thermometer MAEs from 43--117 to 29--46~\textdegree{}C. Most of the gain, however, does not come from the methods. The chemistry-only model reached 0.9--1.3~kbar and 33--45~\textdegree{}C without seeing any method, and for 15 of 16 methods the corrected estimate was not significantly better than it. GHPQ90 is the exception: it beat the chemistry-only model (0.52 against 0.91~kbar; Holm $p = 0.022$) and passed an independent permutation test (Holm $p = 0.016$), so it carries pressure information that the chemistry alone does not.
+
+\begin{table}[htbp]
+  \centering
+  \caption{MAE after ML correction compared with the two baselines (P in kbar, T in \textdegree{}C). `Adds information' = significantly better than chemistry-only ML in the paired bootstrap (Holm, 48 tests) and/or the permutation test (999 shuffles).}
+  \label{tab:baselines}
+  \small
+  \begin{tabular}{@{}lrrrrl@{}}
+    \toprule
+    \textbf{Method} & \textbf{As published} & \textbf{Mean guess} & \textbf{Chemistry-only ML} & \textbf{ML-corrected} & \textbf{Adds information} \\
+    \midrule
+    GHPQ89 & 4.31 & 1.76 & 0.93 & 1.48 & No \\
+    GHPQ90 & 1.43 & 1.78 & 0.91 & 0.52 & Yes, both tests \\
+    GHPQ00 & 1.61 & 1.78 & 0.93 & 0.90 & No \\
+    Hbl-Pl07 & 4.26 & 1.74 & 1.28 & 1.55 & No \\
+    Hbl-Pl15 & 3.39 & 1.74 & 1.25 & 1.73 & No \\
+    Hbl97-P & 4.40 & 1.78 & 1.23 & 1.48 & No \\
+    Grt-Hbl84 & 51 & 59 & 33 & 34 & Permutation only \\
+    Grt-Hbl85Pe & 60 & 59 & 33 & 30 & Permutation only \\
+    Grt-Hbl85Po & 58 & 59 & 33 & 36 & Permutation only \\
+    Grt-Hbl90 & 104 & 60 & 34 & 29 & Permutation only \\
+    Grt-Hbl00D & 43 & 59 & 33 & 37 & Permutation only \\
+    Grt-Hbl00R & 86 & 60 & 34 & 37 & No \\
+    Hbl-Pl90 & 117 & 59 & 40 & 43 & No \\
+    Hbl-Pl94 & 63 & 63 & 43 & 46 & No \\
+    Hbl-Pl21 & 88 & 66 & 45 & 46 & No \\
+    Hbl97-T & 68 & 59 & 40 & 40 & No \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+\subsection{Uncertainty and robustness}
+\label{sec:uncertainty-and-robustness}
+
+All confidence intervals come from a publication-cluster bootstrap (2000 resamples, seed 20261219), and multiple comparisons were corrected with the \citet{holm1979} or false-discovery-rate \citep{benjaminihochberg1995} procedures. Four checks tested the conclusions. Adding noise of 0.5--1.0~kbar and 25--50~\textdegree{}C to the reference left the rankings unchanged (Spearman $\rho = 0.94$--1.00). Removing any one of the 44 publications changed no main conclusion. The permutation test confirmed GHPQ90 (17\% lower error) and found a small gain of 5--10\% (about 2~\textdegree{}C) for five Grt--Hbl thermometers. Across 72 combinations of decision thresholds, eight methods kept the same verdict every time, GHPQ00 in 92\% and GHPQ90 in 83\% of the settings.
+
+
+\subsection{Failures and negative results}
+\label{sec:failures-and-negative-results}
+
+\begin{itemize}
+  \item The three Hbl--Pl and Hbl barometers stayed no better than the mean guess even after correction (1.5--1.7~kbar against 1.74~kbar), and corrected Hbl97-P was significantly worse than chemistry alone.
+  \item In metapelites no thermometer beat the guess, because their temperatures cluster near 600~\textdegree{}C.
+  \item The verdicts of the Grt--Hbl thermometers depend on the decision thresholds and move between classes B, C and D.
+  \item The published calibration range did not predict accuracy: the share of rocks inside a method's limits is unrelated to its relative error (Spearman $\rho = -0.02$).
+  \item Hbl-Pl07 could not be checked against an original calculator, and several calibration limits could not be confirmed from the original papers.
+\end{itemize}
+
+
+\section{Scoped claim}
+\label{sec:scoped-claim}
+
+
+\subsection{The claim}
+\label{sec:the-claim}
+
+For natural Hbl + Pl + Qtz $\pm$ Grt rocks inside the trained range (500--800~\textdegree{}C, 4.5--13.5~kbar), only GHPQ90 with ML correction gives pressures clearly better than the null model: 0.52~kbar, about one-third of the error of a simple guess and close to the uncertainty of the reference. The other methods are, at best, indicative. ML is most valuable here as an evaluator and as a guide to where each method can be trusted; as a corrector, its gains come mostly from the mineral chemistry and must always be judged against a chemistry-only baseline.
+
+
+\subsection{Decision}
+\label{sec:decision}
+
+The evidence for each method was combined into four classes (Fig.~\ref{fig:evidence_matrix}): A, usable as published; B, correctable with ML; C, usable only inside an ML-defined domain; D, no demonstrated skill. No method reached class A, GHPQ90 alone is class B, nine methods are class C and six are class D. For practice this gives the following decisions:
+
+\begin{itemize}
+  \item \textbf{Garnet-bearing rocks, pressure:} GHPQ90 with ML correction (0.52~kbar).
+  \item \textbf{Garnet-bearing rocks, temperature:} Grt-Hbl00D as published (43~\textdegree{}C); ML-corrected Grt--Hbl thermometers in metabasic rocks.
+  \item \textbf{Garnet-absent rocks, temperature:} Hbl-Pl94, the only method better than guessing in experiments.
+  \item \textbf{Garnet-absent rocks, pressure:} no reliable Hbl barometer; report a facies-level range instead.
+  \item \textbf{Avoid:} Hbl-Pl07, Hbl-Pl15 and Hbl97 for quantitative pressure.
+  \item \textbf{Always:} judge a method against the null model (a simple guess), and report a chemistry-only baseline when ML is used to correct it.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.915\textwidth]{fig18_evidence_matrix.png}
+  \caption{Evidence matrix: for each method, the criteria met (laboratory skill, tracking the reference, beating the mean guess, agreement, ML correction, information beyond chemistry, applicability rule) and the resulting class.}
+  \label{fig:evidence_matrix}
+\end{figure}
+
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+\begin{itemize}
+  \item \textbf{Reference, not truth:} errors are measured against GBPQ (checked with GASP) and GB00 and inherit their uncertainty; the reference MAE of about 0.35~kbar sets a floor on what any correction can show.
+  \item \textbf{Small, clustered sample:} 88 rocks from 44 studies; about 22 rocks per composition quartile; the calc-silicates (15 rocks) are only indicative.
+  \item \textbf{Literature data:} different microprobes and \ce{Fe^3+} schemes; equilibrium is assumed, not checked from textures.
+  \item \textbf{ML domain:} corrections hold only inside the trained P--T--composition range.
+  \item \textbf{Association, not cause:} composition tracks P--T, so composition effects are partly P--T effects.
+  \item \textbf{Strict control:} GBPQ and GB00 use garnet and plagioclase, which are also model inputs, so the chemistry-only baseline can understate a method's value.
+  \item \textbf{Experiments:} they partly overlap the calibration data of some methods.
+\end{itemize}
+
+
+\subsection{Reproducibility pointers}
+\label{sec:reproducibility-pointers}
+
+Every claim in this report traces to a step workbook: reference validation Step 16.1; GHPQ accuracy, SHAP and correction Steps 16.2--16.3; Hbl barometers Step 17; experiments Step 18.1; Grt--Hbl and Hbl--Pl thermometers Steps 18.2--18.3; synthesis Step 18.4; calibration characteristics Step 18.5; robustness Step 18.6; lithology Step 18.7; mineral chemistry Step 18.8.
+
+\begin{itemize}
+  \item \textbf{Data:} Tables S1--S4, identical in both project folders (checksum-verified), plus 22 original calibration spreadsheets.
+  \item \textbf{Phase 1:} Geothermobarometer\_ML\_Project, 130 scripts (Steps 02--15): calibration reconstruction and audit, dataset build, exploratory RF, XGBoost and SHAP models.
+  \item \textbf{Phase 2:} my new work, 15 self-contained scripts (Steps 16.1--18.8): the final evaluation, reading only S1--S4; one output folder and Excel workbook per step.
+  \item \textbf{Validation:} leave-one-publication-out grouping, 2000 cluster bootstraps, Holm and FDR corrections.
+  \item \textbf{Seeds and software:} seed 20261219 in Phase 2, fixed per script in Phase 1; Python 3.12.7, scikit-learn 1.9.1, XGBoost 3.4.1, SHAP 0.54.1, pandas 3.0.6.
+  \item \textbf{Release:} archive the scripts and S1--S4 with a README on GitHub and Zenodo, and cite the DOI.
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem[Applegate \& Hodges(1994)]{applegatehodges1994}
+Applegate, J. D. R., \& Hodges, K. V. (1994). Empirical evaluation of solution models for pelitic minerals and their application to thermobarometry. Contributions to Mineralogy and Petrology, 117, 56--65.
+
+\bibitem[Benjamini \& Hochberg(1995)]{benjaminihochberg1995}
+Benjamini, Y., \& Hochberg, Y. (1995). Controlling the false discovery rate: a practical and powerful approach to multiple testing. Journal of the Royal Statistical Society: Series B, 57, 289--300.
+
+\bibitem[Berman(1988)]{berman1988}
+Berman, R. G. (1988). Internally-consistent thermodynamic data for minerals in the system \ce{Na2O}--\ce{K2O}--\ce{CaO}--\ce{MgO}--\ce{FeO}--\ce{Fe2O3}--\ce{Al2O3}--\ce{SiO2}--\ce{TiO2}--\ce{H2O}--\ce{CO2}. Journal of Petrology, 29, 445--522.
+
+\bibitem[Bhadra \& Bhattacharya(2007)]{bhadrabhattacharya2007}
+Bhadra, S., \& Bhattacharya, A. (2007). The barometer tremolite + tschermakite + 2 albite = 2 pargasite + 8 quartz: constraints from experimental data at unit silica activity, with application to garnet-free natural assemblages. American Mineralogist, 92, 491--502.
+
+\bibitem[Blundy \& Holland(1990)]{blundyholland1990}
+Blundy, J. D., \& Holland, T. J. B. (1990). Calcic amphibole equilibria and a new amphibole--plagioclase geothermometer. Contributions to Mineralogy and Petrology, 104, 208--224.
+
+\bibitem[Bohlen(1991)]{bohlen1991}
+Bohlen, S. R. (1991). On the formation of granulites. Journal of Metamorphic Geology, 9, 223--229.
+
+\bibitem[Breiman(2001)]{breiman2001}
+Breiman, L. (2001). Random forests. Machine Learning, 45, 5--32.
+
+\bibitem[Chen \& Guestrin(2016)]{chenguestrin2016}
+Chen, T., \& Guestrin, C. (2016). XGBoost: a scalable tree boosting system. Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 785--794.
+
+\bibitem[Dale et~al.(2000)]{dale2000}
+Dale, J., Holland, T., \& Powell, R. (2000). Hornblende--garnet--plagioclase thermobarometry: a natural assemblage calibration of the thermodynamics of hornblende. Contributions to Mineralogy and Petrology, 140, 353--362.
+
+\bibitem[Gerya et~al.(1997)]{gerya1997}
+Gerya, T. V., Perchuk, L. L., Triboulet, C., Audren, C., \& Sez'ko, A. I. (1997). Petrology of the Tumanshet zonal metamorphic complex, Eastern Sayan. Petrology, 5, 503--533. [to verify]
+
+\bibitem[Graham \& Powell(1984)]{grahampowell1984}
+Graham, C. M., \& Powell, R. (1984). A garnet--hornblende geothermometer: calibration, testing, and application to the Pelona Schist, Southern California. Journal of Metamorphic Geology, 2, 13--31.
+
+\bibitem[Harley(1989)]{harley1989}
+Harley, S. L. (1989). The origins of granulites: a metamorphic perspective. Geological Magazine, 126, 215--247.
+
+\bibitem[Hartmeier et~al.(2025)]{hartmeier2025}
+Hartmeier, P., Forshaw, J. B., \& Lanari, P. (2025). Calibration, validation and evaluation of machine learning thermobarometers in metamorphic petrology: an application to biotite and outlook for future strategy. Journal of Metamorphic Geology, 43, 755--780. \url{https://doi.org/10.1111/jmg.70004}
+
+\bibitem[Higgins et~al.(2022)]{higgins2022}
+Higgins, O., Sheldrake, T., \& Caricchi, L. (2022). Machine learning thermobarometry and chemometry using amphibole and clinopyroxene: a window into the roots of an arc volcano (Mount Liamuiga, Saint Kitts). Contributions to Mineralogy and Petrology, 177, 10. [to verify]
+
+\bibitem[Hoisch(1990)]{hoisch1990}
+Hoisch, T. D. (1990). Empirical calibration of six geobarometers for the mineral assemblage quartz + muscovite + biotite + plagioclase + garnet. Contributions to Mineralogy and Petrology, 104, 225--234.
+
+\bibitem[Holdaway(2000)]{holdaway2000}
+Holdaway, M. J. (2000). Application of new experimental and garnet Margules data to the garnet--biotite geothermometer. American Mineralogist, 85, 881--892.
+
+\bibitem[Holdaway(2001)]{holdaway2001}
+Holdaway, M. J. (2001). Recalibration of the GASP geobarometer in light of recent garnet and plagioclase activity models and versions of the garnet--biotite geothermometer. American Mineralogist, 86, 1117--1129.
+
+\bibitem[Holland \& Blundy(1994)]{hollandblundy1994}
+Holland, T., \& Blundy, J. (1994). Non-ideal interactions in calcic amphiboles and their bearing on amphibole--plagioclase thermometry. Contributions to Mineralogy and Petrology, 116, 433--447.
+
+\bibitem[Holland \& Powell(1998)]{hollandpowell1998}
+Holland, T. J. B., \& Powell, R. (1998). An internally consistent thermodynamic data set for phases of petrological interest. Journal of Metamorphic Geology, 16, 309--343.
+
+\bibitem[Holm(1979)]{holm1979}
+Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics, 6, 65--70.
+
+\bibitem[Jorgenson et~al.(2022)]{jorgenson2022}
+Jorgenson, C., Higgins, O., Petrelli, M., Bégué, F., \& Caricchi, L. (2022). A machine learning-based approach to clinopyroxene thermobarometry: model optimization and distribution for use in Earth sciences. Journal of Geophysical Research: Solid Earth, 127, e2021JB022904. \url{https://doi.org/10.1029/2021JB022904}
+
+\bibitem[Kohn \& Spear(1989)]{kohnspear1989}
+Kohn, M. J., \& Spear, F. S. (1989). Empirical calibration of geobarometers for the assemblage garnet + hornblende + plagioclase + quartz. American Mineralogist, 74, 77--84.
+
+\bibitem[Kohn \& Spear(1990)]{kohnspear1990}
+Kohn, M. J., \& Spear, F. S. (1990). Two new geobarometers for garnet amphibolites, with applications to southeastern Vermont. American Mineralogist, 75, 89--96.
+
+\bibitem[Lin(1989)]{lin1989}
+Lin, L. I.-K. (1989). A concordance correlation coefficient to evaluate reproducibility. Biometrics, 45, 255--268.
+
+\bibitem[Lundberg \& Lee(2017)]{lundberglee2017}
+Lundberg, S. M., \& Lee, S.-I. (2017). A unified approach to interpreting model predictions. Advances in Neural Information Processing Systems, 30, 4765--4774.
+
+\bibitem[Molina et~al.(2015)]{molina2015}
+Molina, J. F., Moreno, J. A., Castro, A., Rodríguez, C., \& Fershtater, G. B. (2015). Calcic amphibole thermobarometry in metamorphic and igneous rocks: new calibrations based on plagioclase/amphibole Al--Si partitioning and amphibole/liquid Mg partitioning. Lithos, 232, 286--305.
+
+\bibitem[Molina et~al.(2021)]{molina2021}
+Molina, J. F., Cambeses, A., Moreno, J. A., Morales, I., Montero, P., \& Bea, F. (2021). A reassessment of the amphibole--plagioclase NaSi--CaAl exchange thermometer with applications to igneous and high-grade metamorphic rocks. American Mineralogist, 106, 782--800. [to verify]
+
+\bibitem[Perchuk et~al.(1985)]{perchuk1985}
+Perchuk, L. L., Aranovich, L. Ya., Podlesskii, K. K., Lavrent'eva, I. V., Gerasimov, V. Yu., Fed'kin, V. V., Kitsul, V. I., Karsakov, L. P., \& Berdnikov, N. V. (1985). Precambrian granulites of the Aldan shield, eastern Siberia, USSR. Journal of Metamorphic Geology, 3, 265--310. [to verify]
+
+\bibitem[Perchuk \& Lavrent'yeva(1990)]{perchuklavrentyeva1990}
+Perchuk, L. L., \& Lavrent'yeva, I. V. (1990). Some equilibria involving garnet, orthopyroxene and amphibole as geothermometers and geobarometers for metamorphic rocks. [Journal or book, volume and pages to add; to verify]
+
+\bibitem[Petrelli et~al.(2020)]{petrelli2020}
+Petrelli, M., Caricchi, L., \& Perugini, D. (2020). Machine learning thermo-barometry: application to clinopyroxene-bearing magmas. Journal of Geophysical Research: Solid Earth, 125, e2020JB020130.
+
+\bibitem[Powell(1985)]{powell1985}
+Powell, R. (1985). Regression diagnostics and robust regression in geothermometer/geobarometer calibration: the garnet--clinopyroxene geothermometer revisited. Journal of Metamorphic Geology, 3, 231--243.
+
+\bibitem[Qiao et~al.(2026)]{qiao2026}
+Qiao, X., Xia, Y., \& Xu, X. (2026). Machine learning thermobarometry: methods, applications, and a benchmarking protocol. Lithos, 540--541, 108665. \url{https://doi.org/10.1016/j.lithos.2026.108665}
+
+\bibitem[Rabbani \& Wu(2026)]{rabbaniwu2026}
+Rabbani, H., \& Wu, C. M. (2026). Applicability of geothermobarometers in the metamorphic mineral assemblage plagioclase + hornblende + quartz $\pm$ garnet. Journal of Asian Earth Sciences, 107096.
+
+\bibitem[Ravna(2000)]{ravna2000}
+Ravna, E. K. (2000). Distribution of \ce{Fe^2+} and Mg between coexisting garnet and hornblende in synthetic and natural systems: an empirical calibration of the garnet--hornblende Fe--Mg geothermometer. Lithos, 53, 265--277.
+
+\bibitem[Thomas \& Rana(2020)]{thomasrana2020}
+Thomas \& Rana (2020). [Full reference to add; to verify]
+
+\bibitem[Wu(2009)]{wu2009}
+Wu, C.-M. (2009). [Garnet--clinopyroxene barometer comparison; full reference to add; to verify]
+
+\bibitem[Wu \& Cheng(2006)]{wucheng2006}
+Wu, C.-M., \& Cheng, B.-H. (2006). Valid garnet--biotite (GB) geothermometry and garnet--aluminum silicate--plagioclase--quartz (GASP) geobarometry in metapelitic rocks. Lithos, 89, 1--23.
+
+\bibitem[Wu et~al.(2004)]{wu2004}
+Wu, C.-M., Zhang, J., \& Ren, L.-D. (2004). Empirical garnet--biotite--plagioclase--quartz (GBPQ) geobarometry in medium- to high-grade metapelites. Journal of Petrology, 45, 1907--1921.
+
+\bibitem[Wu \& Zhao(2011)]{wuzhao2011}
+Wu, C.-M., \& Zhao, G. (2011). [Garnet--orthopyroxene thermometer comparison; full reference to add; to verify]
+
+\end{thebibliography}
+
+\end{document}

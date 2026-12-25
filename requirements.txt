@@ -1,0 +1,18 @@
+# Python 3.12 (the report's analysis used Python 3.12.7)
+# Install from the project folder:   python -m pip install -r requirements.txt
+#
+# scikit-learn, xgboost, shap and pandas are the versions named in the report (Section 4.4).
+# The other versions are the ones the notebook was tested with on 25 December 2026.
+
+numpy==2.5.5
+pandas==3.0.6
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+shap==0.54.1
+matplotlib==3.11.2
+pillow==13.0.0
+openpyxl==3.1.5     # writes the .xlsx result workbooks
+xlrd==2.0.2         # reads the S1-S4 .xls data tables
+joblib==1.6.0       # parallel runs and the saved GHPQ90 model
+ipykernel==7.4.0    # runs the notebook in VS Code

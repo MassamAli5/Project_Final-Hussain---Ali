@@ -1,0 +1,1515 @@
+﻿===== Step16_1_Baseline_Validation =====
+2026-12-24 22:50:44,494 | INFO | ==============================================================================
+2026-12-24 22:50:44,494 | INFO | STEP 16.1 — GBPQ BASELINE VALIDATION AGAINST GASP (Table S3)
+2026-12-24 22:50:44,495 | INFO | ==============================================================================
+2026-12-24 22:50:44,953 | INFO | Rows read: 2084 | complete paired observations: 2084 | publications: 720
+2026-12-24 22:50:44,955 | INFO | Assemblages:
+Al2SiO5
+Sil        1207
+Ky          701
+Sil+Ky       78
+And          72
+And+Sil      26
+2026-12-24 22:50:45,111 | INFO | GBPQ-Mg       N=2084 | r=0.98174 | MAE=0.39312 | RMSE=0.49951 (95% CI 0.479-0.521) | Bias=+0.01236
+2026-12-24 22:50:45,111 | INFO | GBPQ-Fe       N=2084 | r=0.98714 | MAE=0.32527 | RMSE=0.42143 (95% CI 0.402-0.441) | Bias=+0.04205
+2026-12-24 22:50:45,111 | INFO | GBPQ average  N=2084 | r=0.98508 | MAE=0.35335 | RMSE=0.45301 (95% CI 0.433-0.473) | Bias=+0.02721
+2026-12-24 22:50:45,128 | INFO | Lithology-specific records: 15
+2026-12-24 22:50:46,010 | INFO | Difference vs temperature / pressure:
+                        Predictor  Pearson_r  p_value     Slope  Intercept      Unit  Slope_cluster_CI_low  Slope_cluster_CI_high  Significant_cluster_CI
+Mean temperature of GASP and GBPQ  -0.020286 0.354645 -0.000151   0.125917 kbar/degC             -0.000607               0.000313                   False
+                    GASP pressure  -0.317436 0.000000 -0.055243   0.357651 kbar/kbar             -0.068003              -0.042405                    True
+2026-12-24 22:50:46,074 | INFO | GBPQ vs GASP inside the S4 P-T window: N=1313, RMSE=0.444 kbar
+2026-12-24 22:50:48,986 | INFO | Figure saved: D:\DS project\DS_Pipeline\outputs\Step16_1_Baseline_Validation\figures\Fig16_1_GASP_vs_GBPQ.png
+2026-12-24 22:50:49,620 | INFO | Workbook saved: D:\DS project\DS_Pipeline\outputs\Step16_1_Baseline_Validation\Step16_1_Baseline_Validation.xlsx
+2026-12-24 22:50:49,620 | INFO | STEP 16.1 COMPLETED
+===== Step16_2_GHPQ_Accuracy_ML =====
+2026-12-24 22:55:20,417 | INFO | ==============================================================================
+2026-12-24 22:55:20,417 | INFO | STEP 16.2 — GHPQ89 / 90 / 00 vs GBPQ: accuracy, precision and ML error analysis
+2026-12-24 22:55:20,417 | INFO | ==============================================================================
+2026-12-24 22:55:20,478 | INFO | Rocks: 88 | publications: 44
+2026-12-24 22:55:20,483 | INFO | Failed (implausible) outputs excluded: 0
+2026-12-24 22:55:20,743 | INFO | PART 1 — accuracy (bias) and precision (SD) against GBPQ:
+Version  N   Bias  Bias_CI_low  Bias_CI_high    SD   MAE  RMSE  Lin_CCC  Within_1kbar_pct
+ GHPQ89 86  2.051       -0.098         4.116 4.993 4.310 5.371   -0.493            18.605
+ GHPQ90 88 -1.223       -1.682        -0.895 1.373 1.433 1.833    0.735            52.273
+ GHPQ00 87 -1.231       -1.925        -0.575 1.593 1.614 2.006    0.609            37.931
+2026-12-24 22:55:20,745 | INFO | Inside vs outside the calibration:
+Version                                  Subset  N  N_publications   Bias    SD   MAE  RMSE  Within_1kbar_pct
+ GHPQ89                               All rocks 86              44  2.051 4.993 4.310 5.371            18.605
+ GHPQ89            Inside calibration P-T range 83              42  1.990 5.068 4.331 5.416            19.277
+ GHPQ89           Outside calibration P-T range  3               3  3.750 1.531 3.750 3.953             0.000
+ GHPQ89           Inside all composition limits 25              17  2.483 4.389 3.676 4.966            28.000
+ GHPQ89        Violating >= 1 composition limit 61              36  1.874 5.245 4.570 5.529            14.754
+ GHPQ89 Inside P-T range AND composition limits 24              17  2.444 4.479 3.686 5.019            29.167
+ GHPQ90                               All rocks 88              44 -1.223 1.373 1.433 1.833            52.273
+ GHPQ90            Inside calibration P-T range 83              41 -1.233 1.364 1.433 1.833            51.807
+ GHPQ90           Outside calibration P-T range  5               4 -1.060 1.679 1.442 1.838            60.000
+ GHPQ90           Inside all composition limits 40              21 -1.088 1.058 1.265 1.509            47.500
+ GHPQ90        Violating >= 1 composition limit 48              31 -1.335 1.591 1.574 2.065            56.250
+ GHPQ90 Inside P-T range AND composition limits 39              20 -1.053 1.047 1.234 1.475            48.718
+ GHPQ00                               All rocks 87              44 -1.231 1.593 1.614 2.006            37.931
+ GHPQ00            Inside calibration P-T range 82              41 -1.185 1.569 1.557 1.958            40.244
+ GHPQ00           Outside calibration P-T range  5               4 -1.995 1.987 2.544 2.672             0.000
+ GHPQ00           Inside all composition limits 84              41 -1.307 1.535 1.621 2.009            36.905
+ GHPQ00        Violating >= 1 composition limit  3               3  0.882 2.108 1.403 1.934            66.667
+ GHPQ00 Inside P-T range AND composition limits 79              38 -1.263 1.507 1.563 1.959            39.241
+2026-12-24 22:56:01,784 | INFO | GHPQ89: ML ensemble skill 0.73 | RF-XGB importance agreement rho=0.79 | 41 s
+2026-12-24 22:56:41,866 | INFO | GHPQ90: ML ensemble skill 0.70 | RF-XGB importance agreement rho=0.94 | 40 s
+2026-12-24 22:57:25,198 | INFO | GHPQ00: ML ensemble skill 0.51 | RF-XGB importance agreement rho=0.92 | 43 s
+2026-12-24 22:57:25,218 | INFO | PART 2 — can ML predict each version's error? (skill vs null = bias only)
+Version        Model  N  N_publications  RMSE_error_prediction  RMSE_null  Skill  Skill_CI_low  Skill_CI_high  p_skill_le_0  Systematic_error_detected
+ GHPQ89        Ridge 86              44                  2.827      5.171  0.701         0.548          0.777         0.000                       True
+ GHPQ89 RandomForest 86              44                  2.875      5.171  0.691         0.642          0.758         0.000                       True
+ GHPQ89      XGBoost 86              44                  2.560      5.171  0.755         0.699          0.814         0.000                       True
+ GHPQ89  ML_ensemble 86              44                  2.683      5.171  0.731         0.684          0.794         0.000                       True
+ GHPQ90        Ridge 88              44                  1.066      1.385  0.407        -0.255          0.725         0.080                      False
+ GHPQ90 RandomForest 88              44                  0.803      1.385  0.664         0.528          0.778         0.000                       True
+ GHPQ90      XGBoost 88              44                  0.740      1.385  0.715         0.595          0.814         0.000                       True
+ GHPQ90  ML_ensemble 88              44                  0.764      1.385  0.696         0.572          0.802         0.000                       True
+ GHPQ00        Ridge 87              44                  1.641      1.724  0.094        -1.091          0.589         0.386                      False
+ GHPQ00 RandomForest 87              44                  1.258      1.724  0.468         0.284          0.614         0.000                       True
+ GHPQ00      XGBoost 87              44                  1.180      1.724  0.532         0.330          0.683         0.000                       True
+ GHPQ00  ML_ensemble 87              44                  1.211      1.724  0.507         0.316          0.654         0.000                       True
+2026-12-24 22:57:25,220 | INFO | Error budget:
+Version  Bias_sq_kbar2  ML_explained_kbar2  Unexplained_kbar2  Bias_sq_pct  ML_explained_pct  Unexplained_pct
+ GHPQ89          4.208              19.543              7.198       13.597            63.146           23.257
+ GHPQ90          1.495               1.335              0.583       43.811            39.100           17.090
+ GHPQ00          1.516               1.508              1.466       33.770            33.576           32.654
+2026-12-24 22:57:25,225 | INFO | Top 5 SHAP features:
+Version  Rank          Feature  Mean_abs_SHAP_kbar                         Direction
+ GHPQ00     1         Al (Hbl)               0.549 higher value -> GHPQ reads higher
+ GHPQ00     2         Mn (Hbl)               0.236  higher value -> GHPQ reads lower
+ GHPQ00     3        Prp (Grt)               0.219 higher value -> GHPQ reads higher
+ GHPQ00     4         Ca (Hbl)               0.200  higher value -> GHPQ reads lower
+ GHPQ00     5          An (Pl)               0.123 higher value -> GHPQ reads higher
+ GHPQ89     1          An (Pl)               2.349 higher value -> GHPQ reads higher
+ GHPQ89     2        Grs (Grt)               1.232  higher value -> GHPQ reads lower
+ GHPQ89     3         Na (Hbl)               0.695  higher value -> GHPQ reads lower
+ GHPQ89     4        Alm (Grt)               0.460 higher value -> GHPQ reads higher
+ GHPQ89     5         Si (Hbl)               0.167 higher value -> GHPQ reads higher
+ GHPQ90     1          An (Pl)               0.449  higher value -> GHPQ reads lower
+ GHPQ90     2         Si (Hbl)               0.261  higher value -> GHPQ reads lower
+ GHPQ90     3         Na (Hbl)               0.198 higher value -> GHPQ reads higher
+ GHPQ90     4 Fe/(Fe+Mg) (Hbl)               0.142 higher value -> GHPQ reads higher
+ GHPQ90     5        Prp (Grt)               0.115  higher value -> GHPQ reads lower
+2026-12-24 22:57:31,985 | INFO | Figures saved: D:\DS project\DS_Pipeline\outputs\Step16_2_GHPQ_Accuracy_ML\figures
+2026-12-24 22:57:31,994 | INFO | FINDING: Most accurate GHPQ version against GBPQ: GHPQ90 (MAE 1.43 kbar, 95% CI 1.09-1.91).
+2026-12-24 22:57:31,994 | INFO | FINDING: GHPQ89: bias +2.05 kbar (CI -0.10 to +4.12), precision SD 4.99 kbar, 19% of rocks within 1 kbar, CCC -0.49.
+2026-12-24 22:57:31,994 | INFO | FINDING: GHPQ90: bias -1.22 kbar (CI -1.68 to -0.90), precision SD 1.37 kbar, 52% of rocks within 1 kbar, CCC 0.73.
+2026-12-24 22:57:31,995 | INFO | FINDING: GHPQ00: bias -1.23 kbar (CI -1.93 to -0.58), precision SD 1.59 kbar, 38% of rocks within 1 kbar, CCC 0.61.
+2026-12-24 22:57:31,995 | INFO | FINDING: GHPQ89: ML skill 0.73 (CI 0.68 to 0.79); part of the error is systematic and predictable from the inputs. Error budget: bias 14%, ML-explained 63%, unexplained 23%. Main controls (SHAP): An (Pl), Grs (Grt), Na (Hbl).
+2026-12-24 22:57:31,995 | INFO | FINDING: GHPQ90: ML skill 0.70 (CI 0.57 to 0.80); part of the error is systematic and predictable from the inputs. Error budget: bias 44%, ML-explained 39%, unexplained 17%. Main controls (SHAP): An (Pl), Si (Hbl), Na (Hbl).
+2026-12-24 22:57:31,995 | INFO | FINDING: GHPQ00: ML skill 0.51 (CI 0.32 to 0.65); part of the error is systematic and predictable from the inputs. Error budget: bias 34%, ML-explained 34%, unexplained 33%. Main controls (SHAP): Al (Hbl), Mn (Hbl), Prp (Grt).
+2026-12-24 22:57:32,273 | INFO | Workbook saved: D:\DS project\DS_Pipeline\outputs\Step16_2_GHPQ_Accuracy_ML\Step16_2_GHPQ_Accuracy_ML.xlsx
+2026-12-24 22:57:32,273 | INFO | STEP 16.2 COMPLETED in 132 s
+===== Step16_2b_SHAP_RF_vs_XGBoost =====
+2026-12-23 22:55:30,874 | INFO | ==============================================================================
+2026-12-23 22:55:30,874 | INFO | STEP 16.2b — SHAP importance of random forest and XGBoost separately
+2026-12-23 22:55:30,875 | INFO | ==============================================================================
+2026-12-23 22:55:30,987 | INFO | Rocks: 88 | publications: 44
+2026-12-23 22:55:30,996 | INFO | Failed (implausible) outputs excluded: 0
+2026-12-23 22:55:30,997 | INFO | Inputs and model settings taken from Step16_2_GHPQ_Accuracy_and_ML_Error_Analysis.py
+2026-12-23 22:55:39,540 | INFO | GHPQ89: RF vs XGBoost importance rho = 0.79 | top-3 RF: An (Pl), Grs (Grt), Na (Hbl) | top-3 XGB: An (Pl), Grs (Grt), Na (Hbl)
+2026-12-23 22:55:43,032 | INFO | GHPQ90: RF vs XGBoost importance rho = 0.94 | top-3 RF: An (Pl), Si (Hbl), Na (Hbl) | top-3 XGB: An (Pl), Si (Hbl), Na (Hbl)
+2026-12-23 22:55:45,865 | INFO | GHPQ00: RF vs XGBoost importance rho = 0.92 | top-3 RF: Al (Hbl), Mn (Hbl), Prp (Grt) | top-3 XGB: Al (Hbl), Ca (Hbl), Mn (Hbl)
+2026-12-23 22:55:46,229 | INFO | Check against Step 16.2 (ensemble = mean of RF and XGB):
+Version  Max_abs_diff_kbar  Reproduces_Step16_2
+ GHPQ00       2.775558e-17                 True
+ GHPQ89       4.440892e-16                 True
+ GHPQ90       2.775558e-17                 True
+2026-12-23 22:55:47,634 | INFO | Saved figure and workbook in D:\DS project\DS_Pipeline\outputs\Step16_2b_SHAP_RF_vs_XGBoost | 17 s
+===== Step16_3_GHPQ_ML_Correction =====
+2026-12-23 22:55:51,444 | INFO | ==============================================================================
+2026-12-23 22:55:51,445 | INFO | STEP 16.3 — PART 3: ML-CORRECTED GHPQ89 / GHPQ90 / GHPQ00 PRESSURES
+2026-12-23 22:55:51,445 | INFO | ==============================================================================
+2026-12-23 22:55:51,537 | INFO | Rocks: 88 | publications: 44
+2026-12-23 22:55:51,538 | INFO | GBPQ reference uncertainty (Step 16.1, RMSE vs GASP in S4 window): 0.444 kbar
+2026-12-23 22:56:42,117 | INFO | GHPQ89 corrected (86 rocks) in 51 s
+2026-12-23 22:57:32,711 | INFO | GHPQ90 corrected (88 rocks) in 51 s
+2026-12-23 22:58:42,601 | INFO | GHPQ00 corrected (87 rocks) in 70 s
+2026-12-23 22:58:43,100 | INFO | Correction ladder (vs GBPQ):
+Version                 Method  N   Bias    SD   MAE  MAE_CI_low  MAE_CI_high  RMSE  Lin_CCC  Within_1kbar_pct
+ GHPQ89           Conventional 86  2.051 4.993 4.310       3.203        5.509 5.371   -0.493            18.605
+ GHPQ89        Bias correction 86 -0.002 5.201 4.035       2.898        5.549 5.171   -0.624            16.279
+ GHPQ89   Linear recalibration 86  0.003 1.544 1.201       0.964        1.500 1.535    0.628            46.512
+ GHPQ89     Ridge (all inputs) 86  0.094 1.431 0.926       0.661        1.254 1.426    0.733            69.767
+ GHPQ89 ML correction (RF+XGB) 86 -0.289 2.272 1.476       0.925        2.323 2.277    0.248            53.488
+ GHPQ90           Conventional 88 -1.223 1.373 1.433       1.090        1.906 1.833    0.735            52.273
+ GHPQ90        Bias correction 88  0.002 1.393 1.097       0.895        1.351 1.385    0.829            60.227
+ GHPQ90   Linear recalibration 88 -0.021 1.141 0.897       0.735        1.098 1.135    0.826            61.364
+ GHPQ90     Ridge (all inputs) 88 -0.100 1.073 0.682       0.514        0.907 1.072    0.865            81.818
+ GHPQ90 ML correction (RF+XGB) 88 -0.060 0.767 0.525       0.387        0.693 0.765    0.932            86.364
+ GHPQ00           Conventional 87 -1.231 1.593 1.614       1.198        2.118 2.006    0.609            37.931
+ GHPQ00        Bias correction 87  0.031 1.734 1.419       1.030        1.763 1.724    0.667            37.931
+ GHPQ00   Linear recalibration 87  0.061 1.691 1.405       1.031        1.752 1.682    0.601            37.931
+ GHPQ00     Ridge (all inputs) 87 -0.065 1.591 1.205       0.860        1.570 1.583    0.692            49.425
+ GHPQ00 ML correction (RF+XGB) 87 -0.058 1.190 0.903       0.691        1.157 1.185    0.833            67.816
+2026-12-23 22:58:43,104 | INFO | Paired tests (ML correction minus other; negative = ML better):
+Version                            Comparison  MAE_ML  MAE_other  MAE_difference  Diff_CI_low  Diff_CI_high  p_value  p_Holm  ML_significantly_better
+ GHPQ89         ML correction vs Conventional  1.4755     4.3104         -2.8349      -3.7635       -2.0733   0.0000  0.0000                     True
+ GHPQ89      ML correction vs Bias correction  1.4755     4.0354         -2.5598      -3.3545       -1.8542   0.0000  0.0000                     True
+ GHPQ89 ML correction vs Linear recalibration  1.4755     1.2012          0.2744      -0.3152        1.1690   0.5356  0.5356                    False
+ GHPQ89   ML correction vs Ridge (all inputs)  1.4755     0.9260          0.5496       0.0405        1.1742   0.0708  0.1416                    False
+ GHPQ90         ML correction vs Conventional  0.5246     1.4335         -0.9089      -1.2686       -0.6428   0.0000  0.0000                     True
+ GHPQ90      ML correction vs Bias correction  0.5246     1.0965         -0.5719      -0.7273       -0.4082   0.0000  0.0000                     True
+ GHPQ90 ML correction vs Linear recalibration  0.5246     0.8974         -0.3729      -0.5092       -0.2552   0.0000  0.0000                     True
+ GHPQ90   ML correction vs Ridge (all inputs)  0.5246     0.6817         -0.1572      -0.3273       -0.0215   0.0427  0.1280                    False
+ GHPQ00         ML correction vs Conventional  0.9025     1.6138         -0.7113      -1.0558       -0.3633   0.0001  0.0005                     True
+ GHPQ00      ML correction vs Bias correction  0.9025     1.4194         -0.5169      -0.7585       -0.2565   0.0001  0.0007                     True
+ GHPQ00 ML correction vs Linear recalibration  0.9025     1.4055         -0.5029      -0.6981       -0.2589   0.0000  0.0001                     True
+ GHPQ00   ML correction vs Ridge (all inputs)  0.9025     1.2054         -0.3029      -0.5029       -0.0860   0.0055  0.0219                     True
+2026-12-23 22:58:43,233 | INFO | Common rocks (N=86):
+                         Method  N   MAE  MAE_CI_low  MAE_CI_high  P_best_after_ML_correction
+GHPQ90 | ML correction (RF+XGB) 86 0.531       0.394        0.706                         1.0
+GHPQ00 | ML correction (RF+XGB) 86 0.889       0.685        1.117                         0.0
+          GHPQ90 | Conventional 86 1.453       1.095        1.906                         NaN
+GHPQ89 | ML correction (RF+XGB) 86 1.476       0.920        2.333                         0.0
+          GHPQ00 | Conventional 86 1.585       1.209        2.053                         NaN
+          GHPQ89 | Conventional 86 4.310       3.231        5.610                         NaN
+2026-12-23 22:58:49,808 | INFO | Figures saved: D:\DS project\DS_Pipeline\outputs\Step16_3_GHPQ_ML_Correction\figures
+2026-12-23 22:58:49,822 | INFO | FINDING: GHPQ89: MAE 4.31 -> 1.48 kbar after ML correction (66% lower; p_Holm 1.53e-09); rocks within 1 kbar 19% -> 53%. A simple bias correction alone gives MAE 4.04; ML adds a further 2.56 kbar (p_Holm 3.07e-10).
+2026-12-23 22:58:49,822 | INFO | FINDING: GHPQ90: MAE 1.43 -> 0.52 kbar after ML correction (63% lower; p_Holm 9.21e-08); rocks within 1 kbar 52% -> 86%. A simple bias correction alone gives MAE 1.10; ML adds a further 0.57 kbar (p_Holm 2.9e-11).
+2026-12-23 22:58:49,822 | INFO | FINDING: GHPQ00: MAE 1.61 -> 0.90 kbar after ML correction (44% lower; p_Holm 0.000478); rocks within 1 kbar 38% -> 68%. A simple bias correction alone gives MAE 1.42; ML adds a further 0.52 kbar (p_Holm 0.000703).
+2026-12-23 22:58:49,822 | INFO | FINDING: After ML correction the most accurate version on the 86 common rocks is GHPQ90 (MAE 0.53 kbar, probability best 1.00).
+2026-12-23 22:58:49,823 | INFO | FINDING: The GBPQ reference itself carries ~0.44 kbar uncertainty (Step 16.1); MAE values close to this cannot be distinguished from perfect agreement.
+2026-12-23 22:58:50,135 | INFO | Workbook saved: D:\DS project\DS_Pipeline\outputs\Step16_3_GHPQ_ML_Correction\Step16_3_GHPQ_ML_Correction.xlsx
+2026-12-23 22:58:50,135 | INFO | STEP 16.3 COMPLETED in 179 s
+===== Step16_4_GHPQ_Applicability =====
+2026-12-23 22:58:55,376 | INFO | ==============================================================================
+2026-12-23 22:58:55,376 | INFO | STEP 16.4 — PART 4: WHEN CAN EACH GHPQ VERSION BE TRUSTED? (reliable = within 1.0 kbar)
+2026-12-23 22:58:55,376 | INFO | ==============================================================================
+2026-12-23 22:58:55,446 | INFO | Rocks: 88 | publications: 44
+2026-12-23 22:59:05,225 | INFO | GHPQ89: 19% reliable | out-of-publication AUC 0.81 (CI 0.68-0.93) | 10 s
+2026-12-23 22:59:14,792 | INFO | GHPQ90: 52% reliable | out-of-publication AUC 0.81 (CI 0.69-0.93) | 10 s
+2026-12-23 22:59:24,042 | INFO | GHPQ00: 38% reliable | out-of-publication AUC 0.69 (CI 0.55-0.82) | 9 s
+2026-12-23 22:59:24,047 | INFO | Rule quality (out-of-publication):
+Version  N  N_publications  Pct_reliable_overall   AUC  AUC_CI_low  AUC_CI_high  Balanced_accuracy  Better_than_chance
+ GHPQ89 86              44                18.605 0.807       0.685        0.933              0.754                True
+ GHPQ90 88              44                52.273 0.806       0.689        0.929              0.764                True
+ GHPQ00 87              44                37.931 0.693       0.547        0.816              0.652                True
+2026-12-23 22:59:24,049 | INFO | Published limits vs ML-derived domain:
+Version                                      Domain  N  Pct_within  MAE
+ GHPQ89                                   All rocks 86       18.60 4.31
+ GHPQ89         Inside PUBLISHED calibration limits 24       29.17 3.69
+ GHPQ89                    Outside published limits 62       14.52 4.55
+ GHPQ89 ML: predicted reliable (out-of-publication) 29       41.38 1.88
+ GHPQ89                  ML: predicted NOT reliable 57        7.02 5.55
+ GHPQ90                                   All rocks 88       52.27 1.43
+ GHPQ90         Inside PUBLISHED calibration limits 39       48.72 1.23
+ GHPQ90                    Outside published limits 49       55.10 1.59
+ GHPQ90 ML: predicted reliable (out-of-publication) 39       82.05 0.70
+ GHPQ90                  ML: predicted NOT reliable 49       28.57 2.02
+ GHPQ00                                   All rocks 87       37.93 1.61
+ GHPQ00         Inside PUBLISHED calibration limits 79       39.24 1.56
+ GHPQ00                    Outside published limits  8       25.00 2.12
+ GHPQ00 ML: predicted reliable (out-of-publication) 39       53.85 1.17
+ GHPQ00                  ML: predicted NOT reliable 48       25.00 1.97
+2026-12-23 22:59:24,053 | INFO | Applicability rules (final trees):
+Version                                                         Rule  N  Pct_reliable  MAE_kbar    Predicted  Tree_depth  Min_leaf
+ GHPQ89                          P(GHPQ) <= 11.3 AND P(GHPQ) <= 8.85 17          0.00      5.05 NOT reliable           3         6
+ GHPQ89       P(GHPQ) <= 11.3 AND P(GHPQ) > 8.85 AND Al(Hbl) <= 3.18 20         70.00      1.12     RELIABLE           3         6
+ GHPQ89        P(GHPQ) <= 11.3 AND P(GHPQ) > 8.85 AND Al(Hbl) > 3.18  6         16.67      2.16 NOT reliable           3         6
+ GHPQ89                          P(GHPQ) > 11.3 AND Na(Hbl) <= 0.446 37          0.00      6.05 NOT reliable           3         6
+ GHPQ89                           P(GHPQ) > 11.3 AND Na(Hbl) > 0.446  6         16.67      4.31 NOT reliable           3         6
+ GHPQ90   Prp(Grt) <= 0.128 AND Si(Hbl) <= 6.42 AND Na(Hbl) <= 0.427  9         66.67      0.85     RELIABLE           3         6
+ GHPQ90    Prp(Grt) <= 0.128 AND Si(Hbl) <= 6.42 AND Na(Hbl) > 0.427 34        100.00      0.52     RELIABLE           3         6
+ GHPQ90                         Prp(Grt) <= 0.128 AND Si(Hbl) > 6.42 11         18.18      2.29 NOT reliable           3         6
+ GHPQ90                          Prp(Grt) > 0.128 AND Si(Hbl) <= 6.3  6         50.00      1.25 NOT reliable           3         6
+ GHPQ90     Prp(Grt) > 0.128 AND Si(Hbl) > 6.3 AND Ti(Hbl) <= 0.0445  6         16.67      1.97 NOT reliable           3         6
+ GHPQ90      Prp(Grt) > 0.128 AND Si(Hbl) > 6.3 AND Ti(Hbl) > 0.0445 22          0.00      2.56 NOT reliable           3         6
+ GHPQ00  Al(Hbl) <= 2.68 AND Sps(Grt) <= 0.0309 AND Na(Hbl) <= 0.435 10         80.00      0.70     RELIABLE           3         6
+ GHPQ00   Al(Hbl) <= 2.68 AND Sps(Grt) <= 0.0309 AND Na(Hbl) > 0.435  6         16.67      1.85 NOT reliable           3         6
+ GHPQ00 Al(Hbl) <= 2.68 AND Sps(Grt) > 0.0309 AND Prp(Grt) <= 0.0989 23          0.00      2.68 NOT reliable           3         6
+ GHPQ00  Al(Hbl) <= 2.68 AND Sps(Grt) > 0.0309 AND Prp(Grt) > 0.0989 18         16.67      2.06 NOT reliable           3         6
+ GHPQ00       Al(Hbl) > 2.68 AND Al(Hbl) <= 3.27 AND P(GHPQ) <= 6.05  6         50.00      1.22     RELIABLE           3         6
+ GHPQ00        Al(Hbl) > 2.68 AND Al(Hbl) <= 3.27 AND P(GHPQ) > 6.05 16        100.00      0.54     RELIABLE           3         6
+ GHPQ00                            Al(Hbl) > 2.68 AND Al(Hbl) > 3.27  8         25.00      0.96 NOT reliable           3         6
+2026-12-23 22:59:32,455 | INFO | Figures saved: D:\DS project\DS_Pipeline\outputs\Step16_4_GHPQ_Applicability\figures
+2026-12-23 22:59:32,490 | INFO | FINDING: GHPQ89: 19% of all rocks within 1 kbar; inside the published limits 29% (n=24); in the ML-predicted reliable domain 41% (n=29). Rule AUC 0.81 (CI 0.68-0.93, better than chance); best rule: P(GHPQ) <= 11.3 AND P(GHPQ) > 8.85 AND Al(Hbl) <= 3.18 (70% reliable, n=20; in-sample).
+2026-12-23 22:59:32,490 | INFO | FINDING: GHPQ90: 52% of all rocks within 1 kbar; inside the published limits 49% (n=39); in the ML-predicted reliable domain 82% (n=39). Rule AUC 0.81 (CI 0.69-0.93, better than chance); best rule: Prp(Grt) <= 0.128 AND Si(Hbl) <= 6.42 AND Na(Hbl) > 0.427 (100% reliable, n=34; in-sample).
+2026-12-23 22:59:32,490 | INFO | FINDING: GHPQ00: 38% of all rocks within 1 kbar; inside the published limits 39% (n=79); in the ML-predicted reliable domain 54% (n=39). Rule AUC 0.69 (CI 0.55-0.82, better than chance); best rule: Al(Hbl) > 2.68 AND Al(Hbl) <= 3.27 AND P(GHPQ) > 6.05 (100% reliable, n=16; in-sample).
+2026-12-23 22:59:32,975 | INFO | Workbook saved: D:\DS project\DS_Pipeline\outputs\Step16_4_GHPQ_Applicability\Step16_4_GHPQ_Applicability.xlsx
+2026-12-23 22:59:32,975 | INFO | STEP 16.4 COMPLETED in 38 s
+===== Step17_PH_Hbl_Barometers =====
+2026-12-23 22:59:37,693 | INFO | ==============================================================================
+2026-12-23 22:59:37,693 | INFO | STEP 17 — Hbl-Pl07, Hbl-Pl15 AND Hbl97 BAROMETERS AGAINST GBPQ (PARTS 1-4)
+2026-12-23 22:59:37,694 | INFO | ==============================================================================
+2026-12-23 22:59:38,269 | INFO | Rocks: 88 | publications: 44 | implausible outputs removed: 6
+2026-12-23 22:59:38,741 | INFO | PART 1 — accuracy/precision vs GBPQ:
+ Version  N  Pearson_r   Bias  Bias_CI_low  Bias_CI_high    SD   MAE  MAE_CI_low  MAE_CI_high  RMSE  Lin_CCC  OLS_slope  Within_1kbar_pct
+Hbl-Pl07 74     -0.430 -0.381       -2.523         1.720 5.535 4.260       2.968        5.745 5.511   -0.333     -0.896            17.568
+Hbl-Pl15 75     -0.140 -0.614       -2.672         1.104 4.144 3.387       2.458        4.548 4.162   -0.124     -0.220            17.333
+   Hbl97 88     -0.176 -3.996       -5.022        -3.021 3.140 4.396       3.482        5.316 5.071   -0.060     -0.167             7.955
+2026-12-23 22:59:38,742 | INFO | PART 1 — inside vs outside published limits:
+ Version                   Domain  N   Bias   MAE  RMSE  Within_1kbar_pct
+Hbl-Pl07  Inside published limits 33  0.089 3.876 4.970            15.152
+Hbl-Pl07 Outside published limits 41 -0.760 4.569 5.910            19.512
+Hbl-Pl15  Inside published limits 34 -0.783 2.542 3.013            23.529
+Hbl-Pl15 Outside published limits 41 -0.475 4.088 4.915            12.195
+   Hbl97  Inside published limits 87 -4.006 4.411 5.089             8.046
+   Hbl97 Outside published limits  1    NaN   NaN   NaN               NaN
+2026-12-23 23:01:00,054 | INFO | Hbl-Pl07: ML error model + correction done (74 rocks) in 81 s
+2026-12-23 23:01:57,774 | INFO | Hbl-Pl15: ML error model + correction done (75 rocks) in 58 s
+2026-12-23 23:03:49,190 | INFO | Hbl97: ML error model + correction done (88 rocks) in 111 s
+2026-12-23 23:03:49,201 | INFO | PART 2 — ML skill (1 - MSE/MSE constant bias):
+ Version                  Model  Skill  Skill_CI_low  Skill_CI_high  Spearman_pred_vs_error
+Hbl-Pl07   Linear recalibration  0.886         0.748          0.939                   0.902
+Hbl-Pl07     Ridge (all inputs)  0.862         0.736          0.922                   0.903
+Hbl-Pl07           RandomForest  0.840         0.750          0.881                   0.908
+Hbl-Pl07                XGBoost  0.879         0.784          0.919                   0.912
+Hbl-Pl07 ML correction (RF+XGB)  0.864         0.773          0.903                   0.908
+Hbl-Pl15   Linear recalibration  0.734         0.485          0.813                   0.833
+Hbl-Pl15     Ridge (all inputs)  0.781         0.559          0.853                   0.868
+Hbl-Pl15           RandomForest  0.710         0.603          0.823                   0.862
+Hbl-Pl15                XGBoost  0.767         0.681          0.847                   0.887
+Hbl-Pl15 ML correction (RF+XGB)  0.744         0.655          0.843                   0.879
+   Hbl97   Linear recalibration  0.556         0.351          0.706                   0.701
+   Hbl97     Ridge (all inputs)  0.600         0.372          0.780                   0.759
+   Hbl97           RandomForest  0.638         0.537          0.726                   0.726
+   Hbl97                XGBoost  0.725         0.623          0.810                   0.798
+   Hbl97 ML correction (RF+XGB)  0.691         0.589          0.775                   0.771
+2026-12-23 23:03:49,203 | INFO | PART 2 — error budget:
+ Version  MSE_total  Bias_sq_pct  ML_explained_pct  Unexplained_pct
+Hbl-Pl07       30.4          0.5              85.1             14.4
+Hbl-Pl15       17.3          2.2              68.1             29.7
+   Hbl97       25.7         62.1              25.2             12.7
+2026-12-23 23:03:49,208 | INFO | PART 2 — top SHAP controls Hbl-Pl07:
+         Feature  Share_pct                      Direction
+    P(barometer)       45.9 higher value -> P reads higher
+          An(Pl)       20.3 higher value -> P reads higher
+         Na(Hbl)        9.0  higher value -> P reads lower
+P outside calib.        5.3 higher value -> P reads higher
+         Al(Hbl)        3.4 higher value -> P reads higher
+2026-12-23 23:03:49,212 | INFO | PART 2 — top SHAP controls Hbl-Pl15:
+        Feature  Share_pct                      Direction
+   P(barometer)       48.6 higher value -> P reads higher
+         An(Pl)       20.4 higher value -> P reads higher
+        Al(Hbl)        6.6 higher value -> P reads higher
+        Ti(Hbl)        5.9  higher value -> P reads lower
+Fe/(Fe+Mg)(Hbl)        5.2                   mixed / weak
+2026-12-23 23:03:49,218 | INFO | PART 2 — top SHAP controls Hbl97:
+        Feature  Share_pct                      Direction
+        Al(Hbl)       24.5 higher value -> P reads higher
+   P(barometer)       22.5 higher value -> P reads higher
+         An(Pl)       21.0 higher value -> P reads higher
+        T(GB00)        9.6  higher value -> P reads lower
+Fe/(Fe+Mg)(Hbl)        5.2 higher value -> P reads higher
+2026-12-23 23:03:50,072 | INFO | PART 3 — correction ladder:
+ Version                 Method  N   Bias    SD   MAE  MAE_CI_low  MAE_CI_high  RMSE  Lin_CCC  Within_1kbar_pct
+Hbl-Pl07           Conventional 74 -0.381 5.535 4.260       2.982        5.766 5.511   -0.333            17.568
+Hbl-Pl07    Mean-pressure guess 74 -0.021 2.131 1.742       1.371        2.173 2.116   -0.055            31.081
+Hbl-Pl07        Bias correction 74 -0.022 5.717 4.353       3.017        5.942 5.678   -0.337            18.919
+Hbl-Pl07   Linear recalibration 74 -0.033 1.928 1.502       1.234        1.882 1.915    0.258            40.541
+Hbl-Pl07     Ridge (all inputs) 74 -0.213 2.114 1.660       1.308        2.130 2.110    0.353            35.135
+Hbl-Pl07 ML correction (RF+XGB) 74  0.068 2.105 1.555       1.107        2.065 2.092    0.199            50.000
+Hbl-Pl15           Conventional 75 -0.614 4.144 3.387       2.441        4.571 4.162   -0.124            17.333
+Hbl-Pl15    Mean-pressure guess 75 -0.010 2.198 1.739       1.306        2.230 2.183   -0.089            40.000
+Hbl-Pl15        Bias correction 75  0.057 4.514 3.709       2.622        4.882 4.485   -0.153            12.000
+Hbl-Pl15   Linear recalibration 75 -0.199 2.322 1.845       1.384        2.390 2.315   -0.174            36.000
+Hbl-Pl15     Ridge (all inputs) 75 -0.401 2.072 1.651       1.229        2.150 2.097    0.405            37.333
+Hbl-Pl15 ML correction (RF+XGB) 75 -0.269 2.268 1.731       1.210        2.441 2.269    0.269            36.000
+   Hbl97           Conventional 88 -3.996 3.140 4.396       3.536        5.335 5.071   -0.060             7.955
+   Hbl97    Mean-pressure guess 88  0.003 2.184 1.776       1.377        2.240 2.171   -0.079            34.091
+   Hbl97        Bias correction 88  0.036 3.266 2.718       2.324        3.105 3.248   -0.221            17.045
+   Hbl97   Linear recalibration 88 -0.022 2.178 1.773       1.390        2.228 2.165   -0.033            32.955
+   Hbl97     Ridge (all inputs) 88 -0.246 2.051 1.600       1.193        2.065 2.054    0.351            39.773
+   Hbl97 ML correction (RF+XGB) 88 -0.238 1.800 1.477       1.255        1.724 1.806    0.413            40.909
+2026-12-23 23:03:50,077 | INFO | PART 3 — paired tests (negative = ML better):
+ Version                            Comparison  MAE_ML  MAE_other  MAE_difference  Diff_CI_low  Diff_CI_high  p_value  p_Holm  ML_significantly_better
+Hbl-Pl07         ML correction vs Conventional  1.5548     4.2603         -2.7055      -3.9001       -1.6550   0.0000  0.0000                     True
+Hbl-Pl07  ML correction vs Mean-pressure guess  1.5548     1.7419         -0.1871      -0.4289        0.0798   0.1701  1.0000                    False
+Hbl-Pl07      ML correction vs Bias correction  1.5548     4.3533         -2.7985      -4.0754       -1.6856   0.0000  0.0000                     True
+Hbl-Pl07 ML correction vs Linear recalibration  1.5548     1.5024          0.0524      -0.3097        0.4478   0.7626  1.0000                    False
+Hbl-Pl07   ML correction vs Ridge (all inputs)  1.5548     1.6603         -0.1055      -0.4253        0.2567   0.5790  1.0000                    False
+Hbl-Pl15         ML correction vs Conventional  1.7307     3.3869         -1.6562      -2.2361       -0.9982   0.0000  0.0000                     True
+Hbl-Pl15  ML correction vs Mean-pressure guess  1.7307     1.7394         -0.0087      -0.3739        0.3645   0.9088  1.0000                    False
+Hbl-Pl15      ML correction vs Bias correction  1.7307     3.7087         -1.9780      -2.6257       -1.1638   0.0000  0.0000                     True
+Hbl-Pl15 ML correction vs Linear recalibration  1.7307     1.8452         -0.1145      -0.4367        0.1987   0.4533  1.0000                    False
+Hbl-Pl15   ML correction vs Ridge (all inputs)  1.7307     1.6513          0.0794      -0.2751        0.4291   0.6921  1.0000                    False
+   Hbl97         ML correction vs Conventional  1.4768     4.3960         -2.9193      -3.7965       -2.0909   0.0000  0.0000                     True
+   Hbl97  ML correction vs Mean-pressure guess  1.4768     1.7756         -0.2988      -0.6427       -0.0047   0.0649  0.5441                    False
+   Hbl97      ML correction vs Bias correction  1.4768     2.7178         -1.2410      -1.5970       -0.8969   0.0000  0.0000                     True
+   Hbl97 ML correction vs Linear recalibration  1.4768     1.7728         -0.2961      -0.6296       -0.0117   0.0605  0.5441                    False
+   Hbl97   ML correction vs Ridge (all inputs)  1.4768     1.6003         -0.1235      -0.4492        0.1828   0.4771  1.0000                    False
+2026-12-23 23:04:23,475 | INFO | PART 4 — rule quality (out-of-publication):
+ Version  N  Pct_reliable   AUC  AUC_CI_low  AUC_CI_high  Balanced_accuracy  Better_than_chance
+Hbl-Pl07 74        17.568 0.684       0.460        0.849              0.718               False
+Hbl-Pl15 75        17.333 0.340       0.201        0.499              0.398               False
+   Hbl97 88         7.955 0.803       0.592        0.949              0.734                True
+2026-12-23 23:04:23,480 | INFO | PART 4 — published limits vs ML domain:
+ Version                     Domain  N  Pct_within  MAE
+Hbl-Pl07                  All rocks 74       17.57 4.26
+Hbl-Pl07    Inside published limits 33       15.15 3.88
+Hbl-Pl07     ML: predicted reliable 19       42.11 1.69
+Hbl-Pl07 ML: predicted NOT reliable 55        9.09 5.15
+Hbl-Pl15                  All rocks 75       17.33 3.39
+Hbl-Pl15    Inside published limits 34       23.53 2.54
+Hbl-Pl15     ML: predicted reliable 30       10.00 3.92
+Hbl-Pl15 ML: predicted NOT reliable 45       22.22 3.03
+   Hbl97                  All rocks 88        7.95 4.40
+   Hbl97    Inside published limits 87        8.05 4.41
+   Hbl97     ML: predicted reliable 25       20.00 1.99
+   Hbl97 ML: predicted NOT reliable 63        3.17 5.35
+2026-12-23 23:04:23,484 | INFO | PART 4 — rules (final trees; leaf percentages are in-sample):
+ Version                                                    Rule  N  Pct_reliable_in_sample  MAE_kbar    Predicted  Tree_depth  Min_leaf
+Hbl-Pl07                                    P(barometer) <= 7.74 27                    0.00      5.83 NOT reliable           1         6
+Hbl-Pl07                                     P(barometer) > 7.74 47                   27.66      3.36     RELIABLE           1         6
+Hbl-Pl15                                         Ca(Hbl) <= 1.72 15                    0.00      3.54 NOT reliable           3         6
+Hbl-Pl15 Ca(Hbl) > 1.72 AND Mn(Hbl) <= 0.0413 AND T(GB00) <= 607 20                   10.00      4.60 NOT reliable           3         6
+Hbl-Pl15  Ca(Hbl) > 1.72 AND Mn(Hbl) <= 0.0413 AND T(GB00) > 607 28                   39.29      2.24     RELIABLE           3         6
+Hbl-Pl15                     Ca(Hbl) > 1.72 AND Mn(Hbl) > 0.0413 12                    0.00      3.84 NOT reliable           3         6
+   Hbl97                                         Al(Hbl) <= 2.77 61                    0.00      5.51 NOT reliable           1         6
+   Hbl97                                          Al(Hbl) > 2.77 27                   25.93      1.87     RELIABLE           1         6
+2026-12-23 23:04:45,184 | INFO | Figures saved: D:\DS project\DS_Pipeline\outputs\Step17_PH_Hbl_Barometers\figures
+2026-12-23 23:04:45,239 | INFO | FINDING: PART 1 Hbl-Pl07: bias -0.38 kbar (CI -2.52 to +1.72), SD 5.54, MAE 4.26, CCC -0.33, slope -0.90, 18% within 1 kbar (N=74).
+2026-12-23 23:04:45,239 | INFO | FINDING: PART 1 Hbl-Pl15: bias -0.61 kbar (CI -2.67 to +1.10), SD 4.14, MAE 3.39, CCC -0.12, slope -0.22, 17% within 1 kbar (N=75).
+2026-12-23 23:04:45,240 | INFO | FINDING: PART 1 Hbl97: bias -4.00 kbar (CI -5.02 to -3.02), SD 3.14, MAE 4.40, CCC -0.06, slope -0.17, 8% within 1 kbar (N=88).
+2026-12-23 23:04:45,240 | INFO | FINDING: PART 2 Hbl-Pl07: ML skill 0.86 (CI 0.77-0.90); top controls: P(barometer) (higher value -> P reads higher); An(Pl) (higher value -> P reads higher); Na(Hbl) (higher value -> P reads lower).
+2026-12-23 23:04:45,240 | INFO | FINDING: PART 2 Hbl-Pl15: ML skill 0.74 (CI 0.65-0.84); top controls: P(barometer) (higher value -> P reads higher); An(Pl) (higher value -> P reads higher); Al(Hbl) (higher value -> P reads higher).
+2026-12-23 23:04:45,240 | INFO | FINDING: PART 2 Hbl97: ML skill 0.69 (CI 0.59-0.78); top controls: Al(Hbl) (higher value -> P reads higher); P(barometer) (higher value -> P reads higher); An(Pl) (higher value -> P reads higher).
+2026-12-23 23:04:45,240 | INFO | FINDING: PART 3 Hbl-Pl07: guessing the mean GBPQ pressure for every rock (no barometer) gives MAE 1.74 kbar; ML-corrected 1.55 kbar (difference -0.19, p_Holm 1) -> the corrected barometer is NOT better than ignoring it.
+2026-12-23 23:04:45,240 | INFO | FINDING: PART 3 Hbl-Pl07: MAE 4.26 -> 1.55 kbar after ML correction (bias correction alone 4.35; ML vs bias p_Holm 4.6e-05); within 1 kbar 18% -> 50%. Lowest MAE: Linear recalibration.
+2026-12-23 23:04:45,240 | INFO | FINDING: PART 3 Hbl-Pl15: guessing the mean GBPQ pressure for every rock (no barometer) gives MAE 1.74 kbar; ML-corrected 1.73 kbar (difference -0.01, p_Holm 1) -> the corrected barometer is NOT better than ignoring it.
+2026-12-23 23:04:45,240 | INFO | FINDING: PART 3 Hbl-Pl15: MAE 3.39 -> 1.73 kbar after ML correction (bias correction alone 3.71; ML vs bias p_Holm 4.46e-06); within 1 kbar 17% -> 36%. Lowest MAE: Ridge (all inputs).
+2026-12-23 23:04:45,241 | INFO | FINDING: PART 3 Hbl97: guessing the mean GBPQ pressure for every rock (no barometer) gives MAE 1.78 kbar; ML-corrected 1.48 kbar (difference -0.30, p_Holm 0.544) -> the corrected barometer is NOT better than ignoring it.
+2026-12-23 23:04:45,242 | INFO | FINDING: PART 3 Hbl97: MAE 4.40 -> 1.48 kbar after ML correction (bias correction alone 2.72; ML vs bias p_Holm 5.96e-11); within 1 kbar 8% -> 41%. Lowest MAE: ML correction (RF+XGB).
+2026-12-23 23:04:45,242 | INFO | FINDING: PART 4 Hbl-Pl07: rule AUC 0.68 (CI 0.46-0.85); within 1 kbar: all 18%, inside published limits 15% (n=33), ML-reliable 42% (n=19).
+2026-12-23 23:04:45,242 | INFO | FINDING: PART 4 Hbl-Pl15: rule AUC 0.34 (CI 0.20-0.50); within 1 kbar: all 17%, inside published limits 24% (n=34), ML-reliable 10% (n=30).
+2026-12-23 23:04:45,242 | INFO | FINDING: PART 4 Hbl97: rule AUC 0.80 (CI 0.59-0.95); within 1 kbar: all 8%, inside published limits 8% (n=87), ML-reliable 20% (n=25).
+2026-12-23 23:04:46,272 | INFO | Workbook saved: D:\DS project\DS_Pipeline\outputs\Step17_PH_Hbl_Barometers\Step17_PH_Hbl_Barometers.xlsx
+2026-12-23 23:04:46,272 | INFO | STEP 17 COMPLETED in 309 s
+===== Step17_1_Reliability_Checks =====
+2026-12-23 23:04:51,172 | Rocks 88; with Hbl + Pl oxide analyses: 76
+2026-12-23 23:04:51,235 | IMPLEMENTATION CHECK (recomputed - S4, kbar; tolerance 0.05):
+Barometer  N_compared  Mean_diff  Median_abs_diff  Max_abs_diff  Pct_within_tol   r
+ Hbl-Pl15          76      0.000              0.0         0.000           100.0 1.0
+    Hbl97          76      0.001              0.0         0.006           100.0 1.0
+2026-12-23 23:04:51,242 | AGREEMENT WITH GBPQ (all formulations):
+                                Version  N      r   Bias   MAE    CCC  Within_1kbar_pct
+ Hbl97 as in S4 (calculator, at T GB00) 88 -0.176 -3.996 4.396 -0.060             7.955
+Hbl97 recomputed (calculator equations) 76 -0.111 -4.328 4.655 -0.034             6.579
+Gerya authors' V3 (natural calibration) 76 -0.087 -2.345 2.940 -0.037            14.474
+                      Gerya authors' V4 76 -0.065 -3.646 3.831 -0.012            10.526
+            Gerya authors' V2 (no Fe3+) 76 -0.052 -3.787 3.931 -0.009             9.211
+                      Hbl-Pl15 as in S4 75 -0.140 -0.614 3.387 -0.124            17.333
+                    Hbl-Pl15 recomputed 75 -0.140 -0.614 3.387 -0.124            17.333
+2026-12-23 23:04:53,240 | Saved: D:\DS project\DS_Pipeline\outputs\Step17_1_Reliability_Checks
+===== Step18_1_Experimental_Validation =====
+2026-12-23 23:04:55,492 | S1: 39 experiments from 7 studies; T 700-1025 C, P 8.0-15.0 kbar
+2026-12-23 23:04:55,493 | S2: 90 experiments from 24 studies; T 650-1050 C, P 1.0-15.0 kbar
+2026-12-23 23:04:55,494 | S4 natural rocks: 88; T(GB00) 500-804 C, P(GBPQ) 4.5-13.4 kbar
+2026-12-23 23:04:58,364 | ACCURACY AGAINST EXPERIMENTS (band: +/-50 C, +/-1 kbar):
+     Method Quantity  N  N_studies     r    Bias     SD    MAE  MAE_CI_low  MAE_CI_high   CCC  Within_band_pct  MAE_mean_guess  Beats_mean_guess  N_independent  MAE_independent
+  Grt-Hbl84        T 39          7  0.69  -35.41  60.68  53.27       28.93        82.50  0.62            56.41           71.98             False             39            53.27
+Grt-Hbl85Pe        T 39          7  0.81 -125.40  56.40 126.75      102.38       152.61  0.40             7.69           71.98             False             39           126.75
+Grt-Hbl85Po        T 39          7  0.68  -44.73  62.73  59.81       34.27        91.61  0.58            48.72           71.98             False             39            59.81
+  Grt-Hbl90        T 39          7  0.83  -81.99 109.72 116.82       95.10       152.86  0.55            25.64           71.98             False             31           106.45
+ Grt-Hbl00D        T 39          7  0.85   14.86  64.56  52.99       40.76        66.00  0.79            56.41           71.98             False              6            44.24
+ Grt-Hbl00R        T 39          7  0.81  -20.85  70.44  55.04       38.39        81.08  0.74            56.41           71.98             False              6            50.50
+   Hbl-Pl90        T 90         24  0.57   30.37  99.84  81.11       60.93       100.65  0.55            38.89          100.44             False             85            77.92
+   Hbl-Pl94        T 90         24  0.87    4.31  63.87  48.24       32.44        67.64  0.86            65.56          100.44              True             62            45.05
+   Hbl-Pl21        T 65         19  0.85   52.52  50.37  61.40       47.44        76.87  0.72            49.23           72.39             False              0              NaN
+    Hbl97-T        T 90         24  0.74 -210.94  88.52 210.94      170.20       248.68  0.11             6.67          100.44             False             55           246.17
+ Hbl-Pl07-P        P 90         24 -0.03    5.16   6.46   6.49        4.56         8.70 -0.01            12.22            3.35             False             14             7.55
+ Hbl-Pl15-P        P 65         19  0.81    2.17   2.28   2.44        1.74         3.21  0.67            26.15            3.10             False              0              NaN
+    Hbl97-P        P 90         24  0.82   -4.41   2.16   4.41        3.52         5.34  0.37             0.00            3.35             False             55             4.92
+2026-12-23 23:04:58,365 | Implausible outputs removed: 0
+2026-12-23 23:04:58,388 | COVERAGE (share of S4 natural rocks inside the experimental range):
+       Variable Experiments  Exp_min  Exp_max  Exp_median  Natural_min  Natural_max  Natural_median  Pct_natural_inside_exp_range
+Temperature (C)          S1   700.00  1025.00      900.00       499.55       803.59          623.93                         23.86
+Temperature (C)          S2   650.00  1050.00      855.00       499.55       803.59          623.93                         40.91
+Pressure (kbar)          S1     8.00    15.00       15.00         4.55        13.38            9.53                         67.05
+Pressure (kbar)          S2     1.00    15.00        3.94         4.55        13.38            9.53                        100.00
+   Si(Hbl) apfu          S1     6.01     6.90        6.35         5.97         7.12            6.33                         94.32
+   Si(Hbl) apfu          S2     5.93     7.18        6.48         5.97         7.12            6.33                        100.00
+   Al(Hbl) apfu          S1     1.35     2.96        2.47         1.30         3.63            2.52                         80.68
+   Al(Hbl) apfu          S2     1.18     3.41        2.06         1.30         3.63            2.52                         97.73
+ Fe/(Fe+Mg) Hbl          S1     0.32     0.65        0.45         0.31         0.84            0.52                         80.68
+ Fe/(Fe+Mg) Hbl          S2     0.17     0.60        0.37         0.31         0.84            0.52                         73.86
+         An(Pl)          S2     0.14     0.89        0.54         0.10         0.94            0.32                         89.77
+       Grs(Grt)          S1     0.17     0.39        0.24         0.04         0.40            0.21                         65.91
+       Sps(Grt)          S1     0.01     0.07        0.02         0.00         0.21            0.05                         61.36
+2026-12-23 23:05:13,606 | Figures saved: D:\DS project\DS_Pipeline\outputs\Step18_1_Experimental_Validation\figures
+2026-12-23 23:05:13,617 | FINDING: Hbl-Pl94: MAE 48 C (CI 32-68), bias +4, CCC 0.86, 66% within +/-50 C; mean-guess MAE 100 -> significantly better than guessing; independent studies only (n=62): MAE 45.
+2026-12-23 23:05:13,617 | FINDING: Grt-Hbl00D: MAE 53 C (CI 41-66), bias +15, CCC 0.79, 56% within +/-50 C; mean-guess MAE 72 -> not significantly better than guessing; independent studies only (n=6): MAE 44.
+2026-12-23 23:05:13,617 | FINDING: Grt-Hbl84: MAE 53 C (CI 29-83), bias -35, CCC 0.62, 56% within +/-50 C; mean-guess MAE 72 -> not significantly better than guessing; independent studies only (n=39): MAE 53.
+2026-12-23 23:05:13,617 | FINDING: Grt-Hbl00R: MAE 55 C (CI 38-81), bias -21, CCC 0.74, 56% within +/-50 C; mean-guess MAE 72 -> not significantly better than guessing; independent studies only (n=6): MAE 51.
+2026-12-23 23:05:13,618 | FINDING: Grt-Hbl85Po: MAE 60 C (CI 34-92), bias -45, CCC 0.58, 49% within +/-50 C; mean-guess MAE 72 -> not significantly better than guessing; independent studies only (n=39): MAE 60.
+2026-12-23 23:05:13,618 | FINDING: Hbl-Pl21: MAE 61 C (CI 47-77), bias +53, CCC 0.72, 49% within +/-50 C; mean-guess MAE 72 -> not significantly better than guessing.
+2026-12-23 23:05:13,618 | FINDING: Hbl-Pl90: MAE 81 C (CI 61-101), bias +30, CCC 0.55, 39% within +/-50 C; mean-guess MAE 100 -> not significantly better than guessing; independent studies only (n=85): MAE 78.
+2026-12-23 23:05:13,618 | FINDING: Grt-Hbl90: MAE 117 C (CI 95-153), bias -82, CCC 0.55, 26% within +/-50 C; mean-guess MAE 72 -> not significantly better than guessing; independent studies only (n=31): MAE 106.
+2026-12-23 23:05:13,619 | FINDING: Grt-Hbl85Pe: MAE 127 C (CI 102-153), bias -125, CCC 0.40, 8% within +/-50 C; mean-guess MAE 72 -> not significantly better than guessing; independent studies only (n=39): MAE 127.
+2026-12-23 23:05:13,619 | FINDING: Hbl97-T: MAE 211 C (CI 170-249), bias -211, CCC 0.11, 7% within +/-50 C; mean-guess MAE 100 -> not significantly better than guessing; independent studies only (n=55): MAE 246.
+2026-12-23 23:05:13,619 | FINDING: Hbl-Pl15-P: MAE 2.44 kbar (CI 1.74-3.21), bias +2.17, CCC 0.67, 26% within +/-1 kbar; mean-guess MAE 3.10 -> not significantly better than guessing.
+2026-12-23 23:05:13,619 | FINDING: Hbl97-P: MAE 4.41 kbar (CI 3.52-5.34), bias -4.41, CCC 0.37, 0% within +/-1 kbar; mean-guess MAE 3.35 -> not significantly better than guessing; 43 negative (impossible) pressures; independent studies only (n=55): MAE 4.92.
+2026-12-23 23:05:13,619 | FINDING: Hbl-Pl07-P: MAE 6.49 kbar (CI 4.56-8.70), bias +5.16, CCC -0.01, 12% within +/-1 kbar; mean-guess MAE 3.35 -> not significantly better than guessing; independent studies only (n=14): MAE 7.55.
+2026-12-23 23:05:14,242 | Workbook saved: D:\DS project\DS_Pipeline\outputs\Step18_1_Experimental_Validation
+===== Step18_2_GrtHbl_Thermometers =====
+2026-12-23 23:05:19,966 | INFO | ==============================================================================
+2026-12-23 23:05:19,967 | INFO | STEP 18.2 — GARNET-HORNBLENDE THERMOMETERS AGAINST GB00 (PARTS 1-4)
+2026-12-23 23:05:19,967 | INFO | ==============================================================================
+2026-12-23 23:05:20,127 | INFO | Rocks: 88 | publications: 44 | implausible outputs removed: 2 | T(GB00) 500-804 C
+2026-12-23 23:05:22,234 | INFO | PART 1 — accuracy/precision vs GB00 (and in experiments, Step 18.1):
+    Version  N  Pearson_r   Bias  Bias_CI_low  Bias_CI_high    SD    MAE  MAE_CI_low  MAE_CI_high  Lin_CCC  OLS_slope  Within_band_pct  Lab_MAE_vs_experiment  Lab_bias_vs_experiment
+  Grt-Hbl84 88       0.55  -2.27       -24.88         24.67 67.22  50.68       37.11        67.43     0.55       0.57            63.64                  53.27                  -35.41
+Grt-Hbl85Pe 88       0.67 -46.46       -61.44        -32.68 56.47  60.18       49.54        74.05     0.54       0.66            44.32                 126.75                 -125.40
+Grt-Hbl85Po 88       0.54 -23.84       -47.82          3.03 70.43  58.46       44.61        72.27     0.51       0.58            53.41                  59.81                  -44.73
+  Grt-Hbl90 87       0.77 -97.73      -113.11        -80.38 62.90 104.31       88.74       118.07     0.43       1.07            17.24                 116.82                  -81.99
+ Grt-Hbl00D 88       0.79 -24.40       -38.25        -11.23 51.39  42.91       34.66        53.31     0.74       0.93            69.32                  52.99                   14.86
+ Grt-Hbl00R 87       0.58 -65.55       -89.38        -39.40 80.25  85.59       72.72       101.63     0.42       0.79            29.89                  55.04                  -20.85
+2026-12-23 23:09:01,573 | INFO | Grt-Hbl84: ML error model + correction done (88 rocks) in 219 s
+2026-12-23 23:12:57,633 | INFO | Grt-Hbl85Pe: ML error model + correction done (88 rocks) in 236 s
+2026-12-23 23:16:11,695 | INFO | Grt-Hbl85Po: ML error model + correction done (88 rocks) in 194 s
+2026-12-23 23:20:44,018 | INFO | Grt-Hbl90: ML error model + correction done (87 rocks) in 272 s
+2026-12-23 23:23:27,398 | INFO | Grt-Hbl00D: ML error model + correction done (88 rocks) in 163 s
+2026-12-23 23:25:50,051 | INFO | Grt-Hbl00R: ML error model + correction done (87 rocks) in 143 s
+2026-12-23 23:25:50,073 | INFO | PART 2 — ML skill (1 - MSE/MSE constant bias):
+    Version                  Model  Skill  Skill_CI_low  Skill_CI_high
+  Grt-Hbl84   Linear recalibration  0.188        -0.124          0.328
+  Grt-Hbl84     Ridge (all inputs)  0.666         0.457          0.764
+  Grt-Hbl84           RandomForest  0.515         0.272          0.626
+  Grt-Hbl84                XGBoost  0.602         0.321          0.735
+  Grt-Hbl84 ML correction (RF+XGB)  0.571         0.326          0.687
+Grt-Hbl85Pe   Linear recalibration  0.118        -0.080          0.232
+Grt-Hbl85Pe     Ridge (all inputs)  0.509         0.262          0.682
+Grt-Hbl85Pe           RandomForest  0.425         0.274          0.542
+Grt-Hbl85Pe                XGBoost  0.520         0.372          0.624
+Grt-Hbl85Pe ML correction (RF+XGB)  0.489         0.344          0.596
+Grt-Hbl85Po   Linear recalibration  0.244        -0.088          0.382
+Grt-Hbl85Po     Ridge (all inputs)  0.694         0.493          0.783
+Grt-Hbl85Po           RandomForest  0.527         0.288          0.629
+Grt-Hbl85Po                XGBoost  0.587         0.315          0.714
+Grt-Hbl85Po ML correction (RF+XGB)  0.568         0.323          0.677
+  Grt-Hbl90   Linear recalibration  0.467         0.287          0.626
+  Grt-Hbl90     Ridge (all inputs)  0.612         0.439          0.737
+  Grt-Hbl90           RandomForest  0.561         0.439          0.677
+  Grt-Hbl90                XGBoost  0.605         0.465          0.719
+  Grt-Hbl90 ML correction (RF+XGB)  0.592         0.463          0.704
+ Grt-Hbl00D   Linear recalibration  0.262        -0.089          0.451
+ Grt-Hbl00D     Ridge (all inputs)  0.166        -0.068          0.345
+ Grt-Hbl00D           RandomForest  0.075        -0.064          0.143
+ Grt-Hbl00D                XGBoost  0.103        -0.174          0.215
+ Grt-Hbl00D ML correction (RF+XGB)  0.106        -0.089          0.190
+ Grt-Hbl00R   Linear recalibration  0.462         0.313          0.561
+ Grt-Hbl00R     Ridge (all inputs)  0.657         0.438          0.777
+ Grt-Hbl00R           RandomForest  0.629         0.496          0.706
+ Grt-Hbl00R                XGBoost  0.686         0.524          0.777
+ Grt-Hbl00R ML correction (RF+XGB)  0.669         0.528          0.747
+2026-12-23 23:25:50,077 | INFO | PART 2 — error budget:
+    Version  MSE_total  Bias_sq_pct  ML_explained_pct  Unexplained_pct
+  Grt-Hbl84     4471.8          0.1              52.7             47.2
+Grt-Hbl85Pe     5311.3         40.6              27.9             31.5
+Grt-Hbl85Po     5472.5         10.4              46.8             42.8
+  Grt-Hbl90    13462.4         70.9              16.6             12.4
+ Grt-Hbl00D     3206.6         18.6               5.1             76.3
+ Grt-Hbl00R    10662.9         40.3              38.4             21.3
+2026-12-23 23:25:50,090 | INFO | PART 2 — top SHAP controls Grt-Hbl84:
+        Feature  Share_pct                      Direction
+       Prp(Grt)       23.1  higher value -> T reads lower
+ T(thermometer)       16.0 higher value -> T reads higher
+       Grs(Grt)       12.1 higher value -> T reads higher
+        Si(Hbl)       10.5  higher value -> T reads lower
+Fe/(Fe+Mg)(Hbl)       10.2 higher value -> T reads higher
+2026-12-23 23:25:50,095 | INFO | PART 2 — top SHAP controls Grt-Hbl85Pe:
+       Feature  Share_pct                      Direction
+       Si(Hbl)       19.6  higher value -> T reads lower
+T(thermometer)       16.0 higher value -> T reads higher
+ P used (GBPQ)       10.0  higher value -> T reads lower
+       Ti(Hbl)        9.6  higher value -> T reads lower
+      Grs(Grt)        8.7  higher value -> T reads lower
+2026-12-23 23:25:50,108 | INFO | PART 2 — top SHAP controls Grt-Hbl85Po:
+        Feature  Share_pct                      Direction
+       Prp(Grt)       23.1  higher value -> T reads lower
+ T(thermometer)       15.5 higher value -> T reads higher
+       Grs(Grt)       14.5 higher value -> T reads higher
+        Si(Hbl)       10.4  higher value -> T reads lower
+Fe/(Fe+Mg)(Hbl)       10.1 higher value -> T reads higher
+2026-12-23 23:25:50,140 | INFO | PART 2 — top SHAP controls Grt-Hbl90:
+        Feature  Share_pct                      Direction
+ T(thermometer)       42.2 higher value -> T reads higher
+        Ti(Hbl)        8.8  higher value -> T reads lower
+Fe/(Fe+Mg)(Hbl)        8.5 higher value -> T reads higher
+        Si(Hbl)        6.7  higher value -> T reads lower
+       Sps(Grt)        5.5  higher value -> T reads lower
+2026-12-23 23:25:50,151 | INFO | PART 2 — top SHAP controls Grt-Hbl00D:
+       Feature  Share_pct                      Direction
+T(thermometer)       29.4 higher value -> T reads higher
+       Ti(Hbl)       10.9  higher value -> T reads lower
+       Na(Hbl)        8.3 higher value -> T reads higher
+      Prp(Grt)        7.5  higher value -> T reads lower
+       Si(Hbl)        6.7  higher value -> T reads lower
+2026-12-23 23:25:50,159 | INFO | PART 2 — top SHAP controls Grt-Hbl00R:
+        Feature  Share_pct                      Direction
+ T(thermometer)       41.3 higher value -> T reads higher
+        Si(Hbl)       12.7  higher value -> T reads lower
+        Ti(Hbl)        9.4  higher value -> T reads lower
+Fe/(Fe+Mg)(Hbl)        8.0 higher value -> T reads higher
+       Prp(Grt)        7.1  higher value -> T reads lower
+2026-12-23 23:25:52,010 | INFO | PART 3 — correction ladder:
+    Version                             Method  N   Bias    SD    MAE  MAE_CI_low  MAE_CI_high  Lin_CCC  Within_band_pct
+  Grt-Hbl84                       Conventional 88  -2.27 67.22  50.68       36.64        67.37     0.55            63.64
+  Grt-Hbl84             Mean-temperature guess 88   0.60 71.24  59.48       51.05        70.19    -0.04            46.59
+  Grt-Hbl84 Chemistry-only ML (no thermometer) 88   1.02 45.54  33.22       25.37        42.66     0.71            75.00
+  Grt-Hbl84                    Bias correction 88  -0.07 70.56  52.14       36.42        71.99     0.52            63.64
+  Grt-Hbl84               Linear recalibration 88   2.00 63.55  48.80       36.52        64.52     0.39            63.64
+  Grt-Hbl84                 Ridge (all inputs) 88   2.96 40.69  29.57       21.83        38.04     0.82            77.27
+  Grt-Hbl84             ML correction (RF+XGB) 88   6.90 45.69  33.64       26.49        41.27     0.77            75.00
+Grt-Hbl85Pe                       Conventional 88 -46.46 56.47  60.18       49.57        73.62     0.54            44.32
+Grt-Hbl85Pe             Mean-temperature guess 88   0.60 71.24  59.48       51.18        69.57    -0.04            46.59
+Grt-Hbl85Pe Chemistry-only ML (no thermometer) 88   1.02 45.54  33.22       25.57        42.81     0.71            75.00
+Grt-Hbl85Pe                    Bias correction 88   0.00 57.50  42.56       32.89        53.52     0.66            69.32
+Grt-Hbl85Pe               Linear recalibration 88  -0.02 54.01  41.95       33.84        50.85     0.59            64.77
+Grt-Hbl85Pe                 Ridge (all inputs) 88   1.77 40.23  29.08       21.21        37.27     0.82            81.82
+Grt-Hbl85Pe             ML correction (RF+XGB) 88   2.36 41.05  30.22       21.93        38.81     0.82            81.82
+Grt-Hbl85Po                       Conventional 88 -23.84 70.43  58.46       44.75        72.60     0.51            53.41
+Grt-Hbl85Po             Mean-temperature guess 88   0.60 71.24  59.48       51.22        69.72    -0.04            46.59
+Grt-Hbl85Po Chemistry-only ML (no thermometer) 88   1.02 45.54  33.22       24.82        42.87     0.71            75.00
+Grt-Hbl85Po                    Bias correction 88  -0.11 73.99  54.71       38.21        74.09     0.50            62.50
+Grt-Hbl85Po               Linear recalibration 88   2.11 64.29  49.66       37.49        64.08     0.37            61.36
+Grt-Hbl85Po                 Ridge (all inputs) 88   3.05 40.83  29.80       21.73        38.19     0.81            77.27
+Grt-Hbl85Po             ML correction (RF+XGB) 88   6.92 48.16  35.71       27.91        43.80     0.75            75.00
+  Grt-Hbl90                       Conventional 87 -97.73 62.90 104.31       88.72       119.90     0.43            17.24
+  Grt-Hbl90             Mean-temperature guess 87   0.67 71.55  59.81       51.32        70.23    -0.04            44.83
+  Grt-Hbl90 Chemistry-only ML (no thermometer) 87   0.92 45.99  33.82       25.97        43.36     0.71            77.01
+  Grt-Hbl90                    Bias correction 87  -0.80 64.38  49.42       40.53        58.07     0.72            62.07
+  Grt-Hbl90               Linear recalibration 87  -0.03 47.00  35.12       27.38        43.55     0.72            78.16
+  Grt-Hbl90                 Ridge (all inputs) 87   2.70 39.99  30.01       22.68        37.68     0.83            79.31
+  Grt-Hbl90             ML correction (RF+XGB) 87   2.78 41.04  28.95       21.87        37.16     0.82            83.91
+ Grt-Hbl00D                       Conventional 88 -24.40 51.39  42.91       34.86        53.75     0.74            69.32
+ Grt-Hbl00D             Mean-temperature guess 88   0.60 71.24  59.48       50.76        70.15    -0.04            46.59
+ Grt-Hbl00D Chemistry-only ML (no thermometer) 88   1.02 45.54  33.22       25.19        42.34     0.71            75.00
+ Grt-Hbl00D                    Bias correction 88   0.05 52.63  36.66       27.60        47.23     0.77            78.41
+ Grt-Hbl00D               Linear recalibration 88   0.12 45.22  34.60       27.46        41.82     0.74            76.14
+ Grt-Hbl00D                 Ridge (all inputs) 88   2.46 47.99  34.46       26.33        43.32     0.77            73.86
+ Grt-Hbl00D             ML correction (RF+XGB) 88   3.59 49.62  37.00       29.05        45.87     0.76            75.00
+ Grt-Hbl00R                       Conventional 87 -65.55 80.25  85.59       73.07       101.46     0.42            29.89
+ Grt-Hbl00R             Mean-temperature guess 87   0.62 71.67  60.07       51.48        70.64    -0.04            45.98
+ Grt-Hbl00R Chemistry-only ML (no thermometer) 87   1.54 46.05  33.65       25.76        43.32     0.71            77.01
+ Grt-Hbl00R                    Bias correction 87  -0.21 83.26  66.86       52.86        81.45     0.52            39.08
+ Grt-Hbl00R               Linear recalibration 87   0.79 61.05  47.08       36.77        58.92     0.44            59.77
+ Grt-Hbl00R                 Ridge (all inputs) 87   3.14 48.64  35.71       27.64        44.36     0.75            70.11
+ Grt-Hbl00R             ML correction (RF+XGB) 87   5.10 47.62  37.36       31.51        43.79     0.75            73.56
+2026-12-23 23:25:52,028 | INFO | PART 3 — paired tests (negative difference = first method better):
+    Version                                          Comparison  MAE_ML  MAE_other  MAE_difference  Diff_CI_low  Diff_CI_high  p_value  p_Holm  Significantly_better
+  Grt-Hbl84                       ML correction vs Conventional 33.6375    50.6836        -17.0461     -28.3335       -7.6572   0.0012  0.0303                  True
+  Grt-Hbl84             ML correction vs Mean-temperature guess 33.6375    59.4826        -25.8451     -39.1048      -15.6416   0.0000  0.0005                  True
+  Grt-Hbl84 ML correction vs Chemistry-only ML (no thermometer) 33.6375    33.2208          0.4166      -8.2768        7.3719   0.9823  1.0000                 False
+  Grt-Hbl84                    ML correction vs Bias correction 33.6375    52.1377        -18.5002     -32.3568       -7.5747   0.0040  0.0905                 False
+  Grt-Hbl84               ML correction vs Linear recalibration 33.6375    48.8011        -15.1636     -26.3909       -5.5622   0.0036  0.0870                 False
+  Grt-Hbl84                 ML correction vs Ridge (all inputs) 33.6375    29.5717          4.0658      -0.1276        7.9486   0.0494  0.7910                 False
+  Grt-Hbl84              Conventional vs Mean-temperature guess     NaN    59.4826         -8.7990     -24.6334        8.4384   0.2877  1.0000                 False
+Grt-Hbl85Pe                       ML correction vs Conventional 30.2233    60.1797        -29.9563     -40.6529      -18.0139   0.0000  0.0000                  True
+Grt-Hbl85Pe             ML correction vs Mean-temperature guess 30.2233    59.4826        -29.2592     -41.4621      -17.0519   0.0000  0.0001                  True
+Grt-Hbl85Pe ML correction vs Chemistry-only ML (no thermometer) 30.2233    33.2208         -2.9975     -11.7927        3.9464   0.4191  1.0000                 False
+Grt-Hbl85Pe                    ML correction vs Bias correction 30.2233    42.5558        -12.3325     -18.1658       -6.7542   0.0000  0.0007                  True
+Grt-Hbl85Pe               ML correction vs Linear recalibration 30.2233    41.9475        -11.7242     -17.7723       -5.7635   0.0001  0.0041                  True
+Grt-Hbl85Pe                 ML correction vs Ridge (all inputs) 30.2233    29.0785          1.1449      -2.3465        5.4195   0.5683  1.0000                 False
+Grt-Hbl85Pe              Conventional vs Mean-temperature guess     NaN    59.4826          0.6971     -13.3117       16.3991   0.9304  1.0000                 False
+Grt-Hbl85Po                       ML correction vs Conventional 35.7104    58.4579        -22.7475     -32.4756      -13.7459   0.0000  0.0001                  True
+Grt-Hbl85Po             ML correction vs Mean-temperature guess 35.7104    59.4826        -23.7722     -36.9103      -13.0858   0.0001  0.0031                  True
+Grt-Hbl85Po ML correction vs Chemistry-only ML (no thermometer) 35.7104    33.2208          2.4896      -7.3980        9.5949   0.6311  1.0000                 False
+Grt-Hbl85Po                    ML correction vs Bias correction 35.7104    54.7137        -19.0033     -32.6018       -7.2588   0.0039  0.0905                 False
+Grt-Hbl85Po               ML correction vs Linear recalibration 35.7104    49.6596        -13.9492     -24.2149       -4.5633   0.0057  0.1207                 False
+Grt-Hbl85Po                 ML correction vs Ridge (all inputs) 35.7104    29.8001          5.9103       1.6735        9.5704   0.0034  0.0855                 False
+Grt-Hbl85Po              Conventional vs Mean-temperature guess     NaN    59.4826         -1.0247     -16.5653       14.6782   0.8986  1.0000                 False
+  Grt-Hbl90                       ML correction vs Conventional 28.9465   104.3066        -75.3601     -94.0815      -56.9094   0.0000  0.0000                  True
+  Grt-Hbl90             ML correction vs Mean-temperature guess 28.9465    59.8077        -30.8612     -43.5125      -19.1712   0.0000  0.0000                  True
+  Grt-Hbl90 ML correction vs Chemistry-only ML (no thermometer) 28.9465    33.8235         -4.8770     -13.4794        2.3617   0.2134  1.0000                 False
+  Grt-Hbl90                    ML correction vs Bias correction 28.9465    49.4226        -20.4760     -27.6483      -12.4219   0.0000  0.0000                  True
+  Grt-Hbl90               ML correction vs Linear recalibration 28.9465    35.1160         -6.1695     -12.1025       -0.5866   0.0258  0.4905                 False
+  Grt-Hbl90                 ML correction vs Ridge (all inputs) 28.9465    30.0132         -1.0667      -5.4401        4.5374   0.7279  1.0000                 False
+  Grt-Hbl90              Conventional vs Mean-temperature guess     NaN    59.8077         44.4989      23.7314       63.5835   0.0000  0.0006                 False
+ Grt-Hbl00D                       ML correction vs Conventional 37.0011    42.9126         -5.9115     -11.5650       -0.1179   0.0436  0.7418                 False
+ Grt-Hbl00D             ML correction vs Mean-temperature guess 37.0011    59.4826        -22.4815     -34.9891      -10.1823   0.0002  0.0063                  True
+ Grt-Hbl00D ML correction vs Chemistry-only ML (no thermometer) 37.0011    33.2208          3.7803      -5.6236       13.1784   0.4294  1.0000                 False
+ Grt-Hbl00D                    ML correction vs Bias correction 37.0011    36.6633          0.3378      -3.1948        4.6438   0.8110  1.0000                 False
+ Grt-Hbl00D               ML correction vs Linear recalibration 37.0011    34.5979          2.4032      -2.1074        7.7628   0.3129  1.0000                 False
+ Grt-Hbl00D                 ML correction vs Ridge (all inputs) 37.0011    34.4617          2.5395      -0.8718        6.5279   0.1674  1.0000                 False
+ Grt-Hbl00D              Conventional vs Mean-temperature guess     NaN    59.4826        -16.5700     -29.6458       -2.4705   0.0135  0.2706                 False
+ Grt-Hbl00R                       ML correction vs Conventional 37.3588    85.5947        -48.2359     -63.3042      -35.5365   0.0000  0.0000                  True
+ Grt-Hbl00R             ML correction vs Mean-temperature guess 37.3588    60.0651        -22.7063     -32.6724      -14.2026   0.0000  0.0001                  True
+ Grt-Hbl00R ML correction vs Chemistry-only ML (no thermometer) 37.3588    33.6492          3.7096      -5.2951       10.3058   0.3987  1.0000                 False
+ Grt-Hbl00R                    ML correction vs Bias correction 37.3588    66.8632        -29.5044     -41.5996      -18.3167   0.0000  0.0000                  True
+ Grt-Hbl00R               ML correction vs Linear recalibration 37.3588    47.0812         -9.7224     -18.1039       -1.3093   0.0289  0.5205                 False
+ Grt-Hbl00R                 ML correction vs Ridge (all inputs) 37.3588    35.7147          1.6441      -3.9805        7.1135   0.5609  1.0000                 False
+ Grt-Hbl00R              Conventional vs Mean-temperature guess     NaN    60.0651         25.5296      11.6970       40.5917   0.0006  0.0151                 False
+2026-12-23 23:26:53,875 | INFO | PART 4 — rule quality (out-of-publication):
+    Version  N  Pct_reliable   AUC  AUC_CI_low  AUC_CI_high  Balanced_accuracy  Better_than_chance
+  Grt-Hbl84 88        63.636 0.670       0.489        0.818              0.567               False
+Grt-Hbl85Pe 88        44.318 0.694       0.554        0.819              0.680                True
+Grt-Hbl85Po 88        53.409 0.606       0.457        0.759              0.636               False
+  Grt-Hbl90 87        17.241 0.838       0.740        0.929              0.762                True
+ Grt-Hbl00D 88        69.318 0.468       0.355        0.592              0.497               False
+ Grt-Hbl00R 87        29.885 0.751       0.655        0.891              0.729                True
+2026-12-23 23:26:53,879 | INFO | PART 4 — ML domain:
+    Version                     Domain  N  Pct_within   MAE
+  Grt-Hbl84                  All rocks 88        63.6  50.7
+  Grt-Hbl84     ML: predicted reliable 57        68.4  48.4
+  Grt-Hbl84 ML: predicted NOT reliable 31        54.8  54.9
+Grt-Hbl85Pe                  All rocks 88        44.3  60.2
+Grt-Hbl85Pe     ML: predicted reliable 41        63.4  42.5
+Grt-Hbl85Pe ML: predicted NOT reliable 47        27.7  75.6
+Grt-Hbl85Po                  All rocks 88        53.4  58.5
+Grt-Hbl85Po     ML: predicted reliable 60        63.3  50.9
+Grt-Hbl85Po ML: predicted NOT reliable 28        32.1  74.6
+  Grt-Hbl90                  All rocks 87        17.2 104.3
+  Grt-Hbl90     ML: predicted reliable 26        42.3  64.9
+  Grt-Hbl90 ML: predicted NOT reliable 61         6.6 121.1
+ Grt-Hbl00D                  All rocks 88        69.3  42.9
+ Grt-Hbl00D     ML: predicted reliable 55        69.1  43.3
+ Grt-Hbl00D ML: predicted NOT reliable 33        69.7  42.3
+ Grt-Hbl00R                  All rocks 87        29.9  85.6
+ Grt-Hbl00R     ML: predicted reliable 39        51.3  55.4
+ Grt-Hbl00R ML: predicted NOT reliable 48        12.5 110.1
+2026-12-23 23:26:53,886 | INFO | PART 4 — rules (final trees; leaf percentages are in-sample):
+    Version                                                           Rule  N  Pct_reliable_in_sample  MAE_C    Predicted  Tree_depth  Min_leaf
+  Grt-Hbl84       K(Hbl) <= 0.167 AND Grs(Grt) <= 0.165 AND Si(Hbl) <= 6.4 10                    80.0   40.3     RELIABLE           3         6
+  Grt-Hbl84        K(Hbl) <= 0.167 AND Grs(Grt) <= 0.165 AND Si(Hbl) > 6.4  9                    22.2   76.0 NOT reliable           3         6
+  Grt-Hbl84       K(Hbl) <= 0.167 AND Grs(Grt) > 0.165 AND Ca(Hbl) <= 1.83 29                   100.0   23.7     RELIABLE           3         6
+  Grt-Hbl84        K(Hbl) <= 0.167 AND Grs(Grt) > 0.165 AND Ca(Hbl) > 1.83  6                    83.3   34.3     RELIABLE           3         6
+  Grt-Hbl84  K(Hbl) > 0.167 AND Ti(Hbl) <= 0.108 AND T(thermometer) <= 650  6                    50.0   50.9 NOT reliable           3         6
+  Grt-Hbl84   K(Hbl) > 0.167 AND Ti(Hbl) <= 0.108 AND T(thermometer) > 650 13                     0.0  115.4 NOT reliable           3         6
+  Grt-Hbl84        K(Hbl) > 0.167 AND Ti(Hbl) > 0.108 AND Na(Hbl) <= 0.407  7                    28.6   58.9 NOT reliable           3         6
+  Grt-Hbl84         K(Hbl) > 0.167 AND Ti(Hbl) > 0.108 AND Na(Hbl) > 0.407  8                    87.5   32.5     RELIABLE           3         6
+Grt-Hbl85Pe                                                Si(Hbl) <= 6.24 29                    79.3   36.3     RELIABLE           2        15
+Grt-Hbl85Pe                            Si(Hbl) > 6.24 AND Grs(Grt) <= 0.18 24                    54.2   47.3     RELIABLE           2        15
+Grt-Hbl85Pe                             Si(Hbl) > 6.24 AND Grs(Grt) > 0.18 35                     8.6   88.7 NOT reliable           2        15
+Grt-Hbl85Po                          Grs(Grt) <= 0.174 AND Ca(Hbl) <= 1.81 18                     5.6   80.9 NOT reliable           3        10
+Grt-Hbl85Po                           Grs(Grt) <= 0.174 AND Ca(Hbl) > 1.81 11                    45.5   79.8 NOT reliable           3        10
+Grt-Hbl85Po   Grs(Grt) > 0.174 AND P used (GBPQ) <= 11 AND Al(Hbl) <= 2.48 19                    63.2   52.6     RELIABLE           3        10
+Grt-Hbl85Po    Grs(Grt) > 0.174 AND P used (GBPQ) <= 11 AND Al(Hbl) > 2.48 27                    96.3   26.7     RELIABLE           3        10
+Grt-Hbl85Po                        Grs(Grt) > 0.174 AND P used (GBPQ) > 11 13                    23.1   83.7 NOT reliable           3        10
+  Grt-Hbl90                                          T(thermometer) <= 517 39                     0.0  141.5 NOT reliable           3        10
+  Grt-Hbl90                     T(thermometer) > 517 AND Ti(Hbl) <= 0.0783 16                    68.8   49.2     RELIABLE           3        10
+  Grt-Hbl90 T(thermometer) > 517 AND Ti(Hbl) > 0.0783 AND Na(Hbl) <= 0.407 15                     0.0   94.5 NOT reliable           3        10
+  Grt-Hbl90  T(thermometer) > 517 AND Ti(Hbl) > 0.0783 AND Na(Hbl) > 0.407 17                    23.5   79.6     RELIABLE           3        10
+ Grt-Hbl00D  Si(Hbl) <= 6.32 AND P used (GBPQ) <= 10.2 AND Al(Hbl) <= 3.18 12                   100.0   33.3     RELIABLE           3        10
+ Grt-Hbl00D   Si(Hbl) <= 6.32 AND P used (GBPQ) <= 10.2 AND Al(Hbl) > 3.18 10                    90.0   20.4     RELIABLE           3        10
+ Grt-Hbl00D                       Si(Hbl) <= 6.32 AND P used (GBPQ) > 10.2 19                    68.4   36.5 NOT reliable           3        10
+ Grt-Hbl00D Si(Hbl) > 6.32 AND Mn(Hbl) <= 0.0308 AND P used (GBPQ) <= 9.55 16                    62.5   48.3 NOT reliable           3        10
+ Grt-Hbl00D  Si(Hbl) > 6.32 AND Mn(Hbl) <= 0.0308 AND P used (GBPQ) > 9.55 12                    16.7   91.9 NOT reliable           3        10
+ Grt-Hbl00D                            Si(Hbl) > 6.32 AND Mn(Hbl) > 0.0308 19                    78.9   31.8     RELIABLE           3        10
+ Grt-Hbl00R                                          T(thermometer) <= 568 46                     6.5  115.8 NOT reliable           1         6
+ Grt-Hbl00R                                           T(thermometer) > 568 41                    56.1   51.7     RELIABLE           1         6
+2026-12-23 23:27:27,255 | INFO | Figures saved: D:\DS project\DS_Pipeline\outputs\Step18_2_GrtHbl_Thermometers\figures
+2026-12-23 23:27:27,335 | INFO | FINDING: PART 1 Grt-Hbl84: bias -2 C (CI -25 to +25), SD 67, MAE 51, r 0.55, CCC 0.55, 64% within 50 C (N=88); in experiments (Step 18.1) MAE 53 C.
+2026-12-23 23:27:27,336 | INFO | FINDING: PART 1 Grt-Hbl85Pe: bias -46 C (CI -61 to -33), SD 56, MAE 60, r 0.67, CCC 0.54, 44% within 50 C (N=88); in experiments (Step 18.1) MAE 127 C.
+2026-12-23 23:27:27,336 | INFO | FINDING: PART 1 Grt-Hbl85Po: bias -24 C (CI -48 to +3), SD 70, MAE 58, r 0.54, CCC 0.51, 53% within 50 C (N=88); in experiments (Step 18.1) MAE 60 C.
+2026-12-23 23:27:27,336 | INFO | FINDING: PART 1 Grt-Hbl90: bias -98 C (CI -113 to -80), SD 63, MAE 104, r 0.77, CCC 0.43, 17% within 50 C (N=87); in experiments (Step 18.1) MAE 117 C.
+2026-12-23 23:27:27,336 | INFO | FINDING: PART 1 Grt-Hbl00D: bias -24 C (CI -38 to -11), SD 51, MAE 43, r 0.79, CCC 0.74, 69% within 50 C (N=88); in experiments (Step 18.1) MAE 53 C.
+2026-12-23 23:27:27,336 | INFO | FINDING: PART 1 Grt-Hbl00R: bias -66 C (CI -89 to -39), SD 80, MAE 86, r 0.58, CCC 0.42, 30% within 50 C (N=87); in experiments (Step 18.1) MAE 55 C.
+2026-12-23 23:27:27,336 | INFO | FINDING: PART 2 Grt-Hbl84: ML skill 0.57 (CI 0.33-0.69); top controls: Prp(Grt) (higher value -> T reads lower); T(thermometer) (higher value -> T reads higher); Grs(Grt) (higher value -> T reads higher).
+2026-12-23 23:27:27,337 | INFO | FINDING: PART 2 Grt-Hbl85Pe: ML skill 0.49 (CI 0.34-0.60); top controls: Si(Hbl) (higher value -> T reads lower); T(thermometer) (higher value -> T reads higher); P used (GBPQ) (higher value -> T reads lower).
+2026-12-23 23:27:27,337 | INFO | FINDING: PART 2 Grt-Hbl85Po: ML skill 0.57 (CI 0.32-0.68); top controls: Prp(Grt) (higher value -> T reads lower); T(thermometer) (higher value -> T reads higher); Grs(Grt) (higher value -> T reads higher).
+2026-12-23 23:27:27,337 | INFO | FINDING: PART 2 Grt-Hbl90: ML skill 0.59 (CI 0.46-0.70); top controls: T(thermometer) (higher value -> T reads higher); Ti(Hbl) (higher value -> T reads lower); Fe/(Fe+Mg)(Hbl) (higher value -> T reads higher).
+2026-12-23 23:27:27,337 | INFO | FINDING: PART 2 Grt-Hbl00D: ML skill 0.11 (CI -0.09-0.19); top controls: T(thermometer) (higher value -> T reads higher); Ti(Hbl) (higher value -> T reads lower); Na(Hbl) (higher value -> T reads higher).
+2026-12-23 23:27:27,337 | INFO | FINDING: PART 2 Grt-Hbl00R: ML skill 0.67 (CI 0.53-0.75); top controls: T(thermometer) (higher value -> T reads higher); Si(Hbl) (higher value -> T reads lower); Ti(Hbl) (higher value -> T reads lower).
+2026-12-23 23:27:27,337 | INFO | FINDING: PART 3 Grt-Hbl84: chemistry-only ML (never sees the thermometer) MAE 33 C vs ML-corrected thermometer 34 C (difference +0, p_Holm 1) -> the thermometer adds no significant information beyond mineral chemistry.
+2026-12-23 23:27:27,337 | INFO | FINDING: PART 3 Grt-Hbl84: MAE conventional 51 -> ML-corrected 34 C; mean-T guess 59 C. Conventional does NOT beat the guess; ML-corrected beats the guess. Lowest MAE: Ridge (all inputs).
+2026-12-23 23:27:27,337 | INFO | FINDING: PART 3 Grt-Hbl85Pe: chemistry-only ML (never sees the thermometer) MAE 33 C vs ML-corrected thermometer 30 C (difference -3, p_Holm 1) -> the thermometer adds no significant information beyond mineral chemistry.
+2026-12-23 23:27:27,338 | INFO | FINDING: PART 3 Grt-Hbl85Pe: MAE conventional 60 -> ML-corrected 30 C; mean-T guess 59 C. Conventional does NOT beat the guess; ML-corrected beats the guess. Lowest MAE: Ridge (all inputs).
+2026-12-23 23:27:27,338 | INFO | FINDING: PART 3 Grt-Hbl85Po: chemistry-only ML (never sees the thermometer) MAE 33 C vs ML-corrected thermometer 36 C (difference +2, p_Holm 1) -> the thermometer adds no significant information beyond mineral chemistry.
+2026-12-23 23:27:27,338 | INFO | FINDING: PART 3 Grt-Hbl85Po: MAE conventional 58 -> ML-corrected 36 C; mean-T guess 59 C. Conventional does NOT beat the guess; ML-corrected beats the guess. Lowest MAE: Ridge (all inputs).
+2026-12-23 23:27:27,338 | INFO | FINDING: PART 3 Grt-Hbl90: chemistry-only ML (never sees the thermometer) MAE 34 C vs ML-corrected thermometer 29 C (difference -5, p_Holm 1) -> the thermometer adds no significant information beyond mineral chemistry.
+2026-12-23 23:27:27,338 | INFO | FINDING: PART 3 Grt-Hbl90: MAE conventional 104 -> ML-corrected 29 C; mean-T guess 60 C. Conventional does NOT beat the guess; ML-corrected beats the guess. Lowest MAE: ML correction (RF+XGB).
+2026-12-23 23:27:27,338 | INFO | FINDING: PART 3 Grt-Hbl00D: chemistry-only ML (never sees the thermometer) MAE 33 C vs ML-corrected thermometer 37 C (difference +4, p_Holm 1) -> the thermometer adds no significant information beyond mineral chemistry.
+2026-12-23 23:27:27,338 | INFO | FINDING: PART 3 Grt-Hbl00D: MAE conventional 43 -> ML-corrected 37 C; mean-T guess 59 C. Conventional does NOT beat the guess; ML-corrected beats the guess. Lowest MAE: Chemistry-only ML (no thermometer).
+2026-12-23 23:27:27,339 | INFO | FINDING: PART 3 Grt-Hbl00R: chemistry-only ML (never sees the thermometer) MAE 34 C vs ML-corrected thermometer 37 C (difference +4, p_Holm 1) -> the thermometer adds no significant information beyond mineral chemistry.
+2026-12-23 23:27:27,339 | INFO | FINDING: PART 3 Grt-Hbl00R: MAE conventional 86 -> ML-corrected 37 C; mean-T guess 60 C. Conventional does NOT beat the guess; ML-corrected beats the guess. Lowest MAE: Chemistry-only ML (no thermometer).
+2026-12-23 23:27:27,339 | INFO | FINDING: PART 4 Grt-Hbl84: rule AUC 0.67 (CI 0.49-0.82, not better than chance); within 50 C: all 64%, ML-reliable 68% (n=57).
+2026-12-23 23:27:27,339 | INFO | FINDING: PART 4 Grt-Hbl85Pe: rule AUC 0.69 (CI 0.55-0.82); within 50 C: all 44%, ML-reliable 63% (n=41).
+2026-12-23 23:27:27,340 | INFO | FINDING: PART 4 Grt-Hbl85Po: rule AUC 0.61 (CI 0.46-0.76, not better than chance); within 50 C: all 53%, ML-reliable 63% (n=60).
+2026-12-23 23:27:27,340 | INFO | FINDING: PART 4 Grt-Hbl90: rule AUC 0.84 (CI 0.74-0.93); within 50 C: all 17%, ML-reliable 42% (n=26).
+2026-12-23 23:27:27,340 | INFO | FINDING: PART 4 Grt-Hbl00D: rule AUC 0.47 (CI 0.36-0.59, not better than chance); within 50 C: all 69%, ML-reliable 69% (n=55).
+2026-12-23 23:27:27,341 | INFO | FINDING: PART 4 Grt-Hbl00R: rule AUC 0.75 (CI 0.66-0.89); within 50 C: all 30%, ML-reliable 51% (n=39).
+2026-12-23 23:27:27,766 | INFO | Workbook saved: D:\DS project\DS_Pipeline\outputs\Step18_2_GrtHbl_Thermometers\Step18_2_GrtHbl_Thermometers.xlsx
+2026-12-23 23:27:27,766 | INFO | STEP 18.2 COMPLETED in 1328 s
+===== Step18_3_HblPl_Thermometers =====
+2026-12-23 23:27:36,496 | INFO | ==============================================================================
+2026-12-23 23:27:36,496 | INFO | STEP 18.3 — HORNBLENDE-PLAGIOCLASE THERMOMETERS AGAINST GB00 (PARTS 1-4)
+2026-12-23 23:27:36,496 | INFO | ==============================================================================
+2026-12-23 23:27:36,646 | INFO | Rocks: 88 | publications: 44 | implausible outputs removed: 1 | T(GB00) 500-804 C
+2026-12-23 23:27:38,143 | INFO | PART 1 — accuracy/precision vs GB00 (and in experiments, Step 18.1):
+ Version  N  Pearson_r   Bias  Bias_CI_low  Bias_CI_high     SD    MAE  MAE_CI_low  MAE_CI_high  Lin_CCC  OLS_slope  Within_band_pct  Lab_MAE_vs_experiment  Lab_bias_vs_experiment
+Hbl-Pl90 88       0.01 101.82        73.72        127.16 107.91 117.23       94.08       139.84     0.01       0.01            25.00                  81.11                   30.37
+Hbl-Pl94 79       0.52  42.91        22.13         65.96  68.38  62.56       45.69        83.44     0.43       0.48            53.16                  48.24                    4.31
+Hbl-Pl21 73       0.07   2.41       -37.94         32.89 103.22  88.05       75.31       104.74     0.07       0.07            23.29                  61.40                   52.52
+   Hbl97 88      -0.27 -22.52       -52.71          1.29  81.71  68.24       56.44        84.27    -0.17      -0.11            50.00                 210.94                 -210.94
+2026-12-23 23:30:36,733 | INFO | Hbl-Pl90: ML error model + correction done (88 rocks) in 179 s
+2026-12-23 23:32:57,332 | INFO | Hbl-Pl94: ML error model + correction done (79 rocks) in 141 s
+2026-12-23 23:35:52,976 | INFO | Hbl-Pl21: ML error model + correction done (73 rocks) in 176 s
+2026-12-23 23:39:00,553 | INFO | Hbl97: ML error model + correction done (88 rocks) in 188 s
+2026-12-23 23:39:00,562 | INFO | PART 2 — ML skill (1 - MSE/MSE constant bias):
+ Version                  Model  Skill  Skill_CI_low  Skill_CI_high
+Hbl-Pl90   Linear recalibration  0.571         0.365          0.711
+Hbl-Pl90     Ridge (all inputs)  0.772         0.661          0.847
+Hbl-Pl90           RandomForest  0.713         0.626          0.790
+Hbl-Pl90                XGBoost  0.742         0.644          0.817
+Hbl-Pl90 ML correction (RF+XGB)  0.734         0.647          0.811
+Hbl-Pl94   Linear recalibration  0.167        -0.125          0.334
+Hbl-Pl94     Ridge (all inputs)  0.230         0.018          0.406
+Hbl-Pl94           RandomForest  0.109        -0.096          0.264
+Hbl-Pl94                XGBoost  0.285         0.037          0.442
+Hbl-Pl94 ML correction (RF+XGB)  0.225         0.017          0.372
+Hbl-Pl21   Linear recalibration  0.455         0.229          0.616
+Hbl-Pl21     Ridge (all inputs)  0.646         0.454          0.789
+Hbl-Pl21           RandomForest  0.626         0.474          0.754
+Hbl-Pl21                XGBoost  0.669         0.530          0.782
+Hbl-Pl21 ML correction (RF+XGB)  0.657         0.514          0.777
+   Hbl97   Linear recalibration  0.296         0.112          0.463
+   Hbl97     Ridge (all inputs)  0.557         0.367          0.705
+   Hbl97           RandomForest  0.588         0.452          0.709
+   Hbl97                XGBoost  0.577         0.423          0.703
+   Hbl97 ML correction (RF+XGB)  0.592         0.449          0.717
+2026-12-23 23:39:00,564 | INFO | PART 2 — error budget:
+ Version  MSE_total  Bias_sq_pct  ML_explained_pct  Unexplained_pct
+Hbl-Pl90    21880.6         47.4              38.1             14.5
+Hbl-Pl94     6457.5         28.5              12.0             59.5
+Hbl-Pl21    10514.5          0.1              63.3             36.7
+   Hbl97     7107.9          7.1              53.5             39.4
+2026-12-23 23:39:00,568 | INFO | PART 2 — top SHAP controls Hbl-Pl90:
+       Feature  Share_pct                      Direction
+       Al(Hbl)       29.8 higher value -> T reads higher
+T(thermometer)       22.8 higher value -> T reads higher
+ P used (GBPQ)       21.7  higher value -> T reads lower
+       Ti(Hbl)        4.8  higher value -> T reads lower
+        An(Pl)        4.5 higher value -> T reads higher
+2026-12-23 23:39:00,571 | INFO | PART 2 — top SHAP controls Hbl-Pl94:
+        Feature  Share_pct                      Direction
+Fe/(Fe+Mg)(Hbl)       19.2 higher value -> T reads higher
+ T(thermometer)       16.9 higher value -> T reads higher
+         An(Pl)       14.8  higher value -> T reads lower
+        Na(Hbl)       11.3 higher value -> T reads higher
+        Ti(Hbl)        7.5  higher value -> T reads lower
+2026-12-23 23:39:00,574 | INFO | PART 2 — top SHAP controls Hbl-Pl21:
+       Feature  Share_pct                      Direction
+T(thermometer)       33.2 higher value -> T reads higher
+       Ca(Hbl)       19.2  higher value -> T reads lower
+       Ti(Hbl)        9.1  higher value -> T reads lower
+ P used (GBPQ)        7.7  higher value -> T reads lower
+        K(Hbl)        7.5  higher value -> T reads lower
+2026-12-23 23:39:00,577 | INFO | PART 2 — top SHAP controls Hbl97:
+       Feature  Share_pct                      Direction
+       Al(Hbl)       30.2 higher value -> T reads higher
+       Ti(Hbl)       14.1  higher value -> T reads lower
+T(thermometer)       12.2 higher value -> T reads higher
+        An(Pl)        7.8  higher value -> T reads lower
+ P used (GBPQ)        7.0  higher value -> T reads lower
+2026-12-23 23:39:01,262 | INFO | PART 3 — correction ladder:
+ Version                             Method  N   Bias     SD    MAE  MAE_CI_low  MAE_CI_high  Lin_CCC  Within_band_pct
+Hbl-Pl90                       Conventional 88 101.82 107.91 117.23       93.87       139.47     0.01            25.00
+Hbl-Pl90             Mean-temperature guess 88   0.60  71.24  59.48       51.05        70.19    -0.04            46.59
+Hbl-Pl90 Chemistry-only ML (no thermometer) 88   2.39  52.02  40.41       31.99        50.04     0.62            75.00
+Hbl-Pl90                    Bias correction 88   0.67 109.80  82.84       67.93       102.58    -0.00            42.05
+Hbl-Pl90               Linear recalibration 88   0.85  71.94  60.10       51.54        70.86    -0.06            45.45
+Hbl-Pl90                 Ridge (all inputs) 88   0.67  52.41  39.34       30.84        49.61     0.63            71.59
+Hbl-Pl90             ML correction (RF+XGB) 88   2.56  56.56  42.55       33.88        53.85     0.59            71.59
+Hbl-Pl94                       Conventional 79  42.91  68.38  62.56       45.39        82.22     0.43            53.16
+Hbl-Pl94             Mean-temperature guess 79   1.48  73.78  63.04       54.91        72.75    -0.05            40.51
+Hbl-Pl94 Chemistry-only ML (no thermometer) 79   0.85  56.05  42.89       32.79        54.73     0.59            65.82
+Hbl-Pl94                    Bias correction 79   0.10  70.85  53.56       39.83        68.63     0.49            58.23
+Hbl-Pl94               Linear recalibration 79   1.66  64.64  52.06       39.71        64.89     0.36            56.96
+Hbl-Pl94                 Ridge (all inputs) 79   8.11  61.65  48.03       36.01        61.88     0.53            59.49
+Hbl-Pl94             ML correction (RF+XGB) 79   4.65  62.21  46.49       34.48        60.08     0.58            64.56
+Hbl-Pl21                       Conventional 73   2.41 103.22  88.05       74.81       105.24     0.07            23.29
+Hbl-Pl21             Mean-temperature guess 73   2.56  77.30  66.21       56.14        76.56    -0.09            32.88
+Hbl-Pl21 Chemistry-only ML (no thermometer) 73   3.84  57.81  44.84       35.31        56.40     0.55            65.75
+Hbl-Pl21                    Bias correction 73   2.54 106.79  91.17       77.12       108.14     0.03            23.29
+Hbl-Pl21               Linear recalibration 73   2.04  78.81  67.85       57.67        78.32    -0.12            30.14
+Hbl-Pl21                 Ridge (all inputs) 73   7.17  63.14  47.89       36.45        60.97     0.52            67.12
+Hbl-Pl21             ML correction (RF+XGB) 73   2.00  62.48  46.02       35.05        60.22     0.53            64.38
+   Hbl97                       Conventional 88 -22.52  81.71  68.24       56.35        84.29    -0.17            50.00
+   Hbl97             Mean-temperature guess 88   0.60  71.24  59.48       50.98        69.98    -0.04            46.59
+   Hbl97 Chemistry-only ML (no thermometer) 88   2.39  52.02  40.41       31.91        50.73     0.62            75.00
+   Hbl97                    Bias correction 88   0.73  83.36  70.41       61.55        80.91    -0.22            35.23
+   Hbl97               Linear recalibration 88   1.25  69.93  57.88       48.56        69.68     0.08            46.59
+   Hbl97                 Ridge (all inputs) 88   0.48  55.48  42.26       32.37        53.41     0.57            72.73
+   Hbl97             ML correction (RF+XGB) 88   2.31  53.17  39.91       30.99        51.23     0.60            71.59
+2026-12-23 23:39:01,269 | INFO | PART 3 — paired tests (negative difference = first method better):
+ Version                                          Comparison  MAE_ML  MAE_other  MAE_difference  Diff_CI_low  Diff_CI_high  p_value  p_Holm  Significantly_better
+Hbl-Pl90                       ML correction vs Conventional 42.5492   117.2259        -74.6767     -97.9852      -48.5512   0.0000  0.0000                  True
+Hbl-Pl90             ML correction vs Mean-temperature guess 42.5492    59.4826        -16.9334     -26.6125       -5.8612   0.0013  0.0242                  True
+Hbl-Pl90 ML correction vs Chemistry-only ML (no thermometer) 42.5492    40.4107          2.1386      -3.9989        9.0512   0.5174  1.0000                 False
+Hbl-Pl90                    ML correction vs Bias correction 42.5492    82.8434        -40.2942     -56.0424      -27.2006   0.0000  0.0000                  True
+Hbl-Pl90               ML correction vs Linear recalibration 42.5492    60.1013        -17.5521     -27.1521       -6.5757   0.0008  0.0145                  True
+Hbl-Pl90                 ML correction vs Ridge (all inputs) 42.5492    39.3418          3.2074      -2.3553        9.4237   0.2761  1.0000                 False
+Hbl-Pl90              Conventional vs Mean-temperature guess     NaN    59.4826         57.7433      28.1634       84.0826   0.0000  0.0009                 False
+Hbl-Pl94                       ML correction vs Conventional 46.4906    62.5633        -16.0728     -27.8095       -4.7441   0.0085  0.1278                 False
+Hbl-Pl94             ML correction vs Mean-temperature guess 46.4906    63.0393        -16.5488     -31.8055       -0.8004   0.0317  0.4118                 False
+Hbl-Pl94 ML correction vs Chemistry-only ML (no thermometer) 46.4906    42.8949          3.5956      -5.3590       13.7446   0.4639  1.0000                 False
+Hbl-Pl94                    ML correction vs Bias correction 46.4906    53.5631         -7.0726     -13.3598       -0.3302   0.0363  0.4357                 False
+Hbl-Pl94               ML correction vs Linear recalibration 46.4906    52.0615         -5.5709     -13.8514        3.4559   0.1873  1.0000                 False
+Hbl-Pl94                 ML correction vs Ridge (all inputs) 46.4906    48.0275         -1.5370      -8.6829        7.2098   0.7263  1.0000                 False
+Hbl-Pl94              Conventional vs Mean-temperature guess     NaN    63.0393         -0.4760     -21.4401       19.9209   0.9537  1.0000                 False
+Hbl-Pl21                       ML correction vs Conventional 46.0236    88.0471        -42.0235     -56.0340      -28.0613   0.0000  0.0000                  True
+Hbl-Pl21             ML correction vs Mean-temperature guess 46.0236    66.2086        -20.1850     -31.5387       -4.2406   0.0043  0.0688                 False
+Hbl-Pl21 ML correction vs Chemistry-only ML (no thermometer) 46.0236    44.8351          1.1885      -7.6741       12.1993   0.7807  1.0000                 False
+Hbl-Pl21                    ML correction vs Bias correction 46.0236    91.1744        -45.1507     -59.5302      -30.0357   0.0000  0.0000                  True
+Hbl-Pl21               ML correction vs Linear recalibration 46.0236    67.8478        -21.8242     -33.2694       -5.9560   0.0022  0.0366                  True
+Hbl-Pl21                 ML correction vs Ridge (all inputs) 46.0236    47.8856         -1.8619     -11.0539        8.6114   0.7483  1.0000                 False
+Hbl-Pl21              Conventional vs Mean-temperature guess     NaN    66.2086         21.8385       5.7104       42.8476   0.0190  0.2665                 False
+   Hbl97                       ML correction vs Conventional 39.9132    68.2381        -28.3249     -41.3957      -16.6766   0.0000  0.0002                  True
+   Hbl97             ML correction vs Mean-temperature guess 39.9132    59.4826        -19.5694     -28.8066      -10.5065   0.0000  0.0006                  True
+   Hbl97 ML correction vs Chemistry-only ML (no thermometer) 39.9132    40.4107         -0.4975      -3.8451        3.0283   0.7990  1.0000                 False
+   Hbl97                    ML correction vs Bias correction 39.9132    70.4135        -30.5003     -40.0286      -20.3257   0.0000  0.0000                  True
+   Hbl97               ML correction vs Linear recalibration 39.9132    57.8838        -17.9706     -27.5958       -8.8182   0.0002  0.0047                  True
+   Hbl97                 ML correction vs Ridge (all inputs) 39.9132    42.2636         -2.3504      -8.1606        3.7913   0.4807  1.0000                 False
+   Hbl97              Conventional vs Mean-temperature guess     NaN    59.4826          8.7555       0.5927       18.9281   0.0467  0.5136                 False
+2026-12-23 23:39:31,606 | INFO | PART 4 — rule quality (out-of-publication):
+ Version  N  Pct_reliable   AUC  AUC_CI_low  AUC_CI_high  Balanced_accuracy  Better_than_chance
+Hbl-Pl90 88        25.000 0.723       0.555        0.863              0.735                True
+Hbl-Pl94 79        53.165 0.671       0.514        0.794              0.665                True
+Hbl-Pl21 73        23.288 0.463       0.324        0.614              0.444               False
+   Hbl97 88        50.000 0.776       0.653        0.880              0.750                True
+2026-12-23 23:39:31,609 | INFO | PART 4 — ML domain:
+ Version                     Domain  N  Pct_within   MAE
+Hbl-Pl90                  All rocks 88        25.0 117.2
+Hbl-Pl90     ML: predicted reliable 37        45.9  65.9
+Hbl-Pl90 ML: predicted NOT reliable 51         9.8 154.5
+Hbl-Pl94                  All rocks 79        53.2  62.6
+Hbl-Pl94     ML: predicted reliable 48        66.7  49.0
+Hbl-Pl94 ML: predicted NOT reliable 31        32.3  83.6
+Hbl-Pl21                  All rocks 73        23.3  88.0
+Hbl-Pl21     ML: predicted reliable 32        18.8  86.9
+Hbl-Pl21 ML: predicted NOT reliable 41        26.8  89.0
+   Hbl97                  All rocks 88        50.0  68.2
+   Hbl97     ML: predicted reliable 40        77.5  48.9
+   Hbl97 ML: predicted NOT reliable 48        27.1  84.4
+2026-12-23 23:39:31,612 | INFO | PART 4 — rules (final trees; leaf percentages are in-sample):
+ Version                                          Rule  N  Pct_reliable_in_sample  MAE_C    Predicted  Tree_depth  Min_leaf
+Hbl-Pl90     Al(Hbl) <= 2.41 AND P used (GBPQ) <= 9.62 20                    35.0   79.4     RELIABLE           2        15
+Hbl-Pl90      Al(Hbl) <= 2.41 AND P used (GBPQ) > 9.62 16                    75.0   39.6     RELIABLE           2        15
+Hbl-Pl90      Al(Hbl) > 2.41 AND T(thermometer) <= 719 15                    20.0   83.1 NOT reliable           2        15
+Hbl-Pl90       Al(Hbl) > 2.41 AND T(thermometer) > 719 37                     0.0  185.1 NOT reliable           2        15
+Hbl-Pl94 Fe/(Fe+Mg)(Hbl) <= 0.699 AND Na(Hbl) <= 0.316 13                    15.4  106.4 NOT reliable           2         6
+Hbl-Pl94  Fe/(Fe+Mg)(Hbl) <= 0.699 AND Na(Hbl) > 0.316 54                    74.1   40.1     RELIABLE           2         6
+Hbl-Pl94                       Fe/(Fe+Mg)(Hbl) > 0.699 12                     0.0  116.2 NOT reliable           2         6
+Hbl-Pl21                               K(Hbl) <= 0.082 17                     0.0  103.6 NOT reliable           2        15
+Hbl-Pl21            K(Hbl) > 0.082 AND Ca(Hbl) <= 1.82 25                    48.0   63.5     RELIABLE           2        15
+Hbl-Pl21             K(Hbl) > 0.082 AND Ca(Hbl) > 1.82 31                    16.1   99.4 NOT reliable           2        15
+   Hbl97         Al(Hbl) <= 2.44 AND Ti(Hbl) <= 0.0958 17                    41.2   86.2 NOT reliable           2         6
+   Hbl97          Al(Hbl) <= 2.44 AND Ti(Hbl) > 0.0958 21                     4.8  108.0 NOT reliable           2         6
+   Hbl97          Al(Hbl) > 2.44 AND Ti(Hbl) <= 0.0399 10                    20.0   83.0 NOT reliable           2         6
+   Hbl97           Al(Hbl) > 2.44 AND Ti(Hbl) > 0.0399 40                    85.0   36.0     RELIABLE           2         6
+2026-12-23 23:39:47,860 | INFO | Figures saved: D:\DS project\DS_Pipeline\outputs\Step18_3_HblPl_Thermometers\figures
+2026-12-23 23:39:47,897 | INFO | FINDING: PART 1 Hbl-Pl90: bias +102 C (CI +74 to +127), SD 108, MAE 117, r 0.01, CCC 0.01, 25% within 50 C (N=88); in experiments (Step 18.1) MAE 81 C.
+2026-12-23 23:39:47,897 | INFO | FINDING: PART 1 Hbl-Pl94: bias +43 C (CI +22 to +66), SD 68, MAE 63, r 0.52, CCC 0.43, 53% within 50 C (N=79); in experiments (Step 18.1) MAE 48 C.
+2026-12-23 23:39:47,897 | INFO | FINDING: PART 1 Hbl-Pl21: bias +2 C (CI -38 to +33), SD 103, MAE 88, r 0.07, CCC 0.07, 23% within 50 C (N=73); 1 impossible outputs removed; in experiments (Step 18.1) MAE 61 C.
+2026-12-23 23:39:47,897 | INFO | FINDING: PART 1 Hbl97: bias -23 C (CI -53 to +1), SD 82, MAE 68, r -0.27, CCC -0.17, 50% within 50 C (N=88); in experiments (Step 18.1) MAE 211 C.
+2026-12-23 23:39:47,897 | INFO | FINDING: PART 2 Hbl-Pl90: ML skill 0.73 (CI 0.65-0.81); top controls: Al(Hbl) (higher value -> T reads higher); T(thermometer) (higher value -> T reads higher); P used (GBPQ) (higher value -> T reads lower).
+2026-12-23 23:39:47,897 | INFO | FINDING: PART 2 Hbl-Pl94: ML skill 0.22 (CI 0.02-0.37); top controls: Fe/(Fe+Mg)(Hbl) (higher value -> T reads higher); T(thermometer) (higher value -> T reads higher); An(Pl) (higher value -> T reads lower).
+2026-12-23 23:39:47,897 | INFO | FINDING: PART 2 Hbl-Pl21: ML skill 0.66 (CI 0.51-0.78); top controls: T(thermometer) (higher value -> T reads higher); Ca(Hbl) (higher value -> T reads lower); Ti(Hbl) (higher value -> T reads lower).
+2026-12-23 23:39:47,897 | INFO | FINDING: PART 2 Hbl97: ML skill 0.59 (CI 0.45-0.72); top controls: Al(Hbl) (higher value -> T reads higher); Ti(Hbl) (higher value -> T reads lower); T(thermometer) (higher value -> T reads higher).
+2026-12-23 23:39:47,898 | INFO | FINDING: PART 3 Hbl-Pl90: chemistry-only ML (never sees the thermometer) MAE 40 C vs ML-corrected thermometer 43 C (difference +2, p_Holm 1) -> the thermometer adds no significant information beyond mineral chemistry.
+2026-12-23 23:39:47,898 | INFO | FINDING: PART 3 Hbl-Pl90: MAE conventional 117 -> ML-corrected 43 C; mean-T guess 59 C. Conventional does NOT beat the guess; ML-corrected beats the guess. Lowest MAE: Ridge (all inputs).
+2026-12-23 23:39:47,898 | INFO | FINDING: PART 3 Hbl-Pl94: chemistry-only ML (never sees the thermometer) MAE 43 C vs ML-corrected thermometer 46 C (difference +4, p_Holm 1) -> the thermometer adds no significant information beyond mineral chemistry.
+2026-12-23 23:39:47,898 | INFO | FINDING: PART 3 Hbl-Pl94: MAE conventional 63 -> ML-corrected 46 C; mean-T guess 63 C. Conventional does NOT beat the guess; ML-corrected does NOT beat the guess. Lowest MAE: Chemistry-only ML (no thermometer).
+2026-12-23 23:39:47,898 | INFO | FINDING: PART 3 Hbl-Pl21: chemistry-only ML (never sees the thermometer) MAE 45 C vs ML-corrected thermometer 46 C (difference +1, p_Holm 1) -> the thermometer adds no significant information beyond mineral chemistry.
+2026-12-23 23:39:47,898 | INFO | FINDING: PART 3 Hbl-Pl21: MAE conventional 88 -> ML-corrected 46 C; mean-T guess 66 C. Conventional does NOT beat the guess; ML-corrected does NOT beat the guess. Lowest MAE: Chemistry-only ML (no thermometer).
+2026-12-23 23:39:47,898 | INFO | FINDING: PART 3 Hbl97: chemistry-only ML (never sees the thermometer) MAE 40 C vs ML-corrected thermometer 40 C (difference -0, p_Holm 1) -> the thermometer adds no significant information beyond mineral chemistry.
+2026-12-23 23:39:47,898 | INFO | FINDING: PART 3 Hbl97: MAE conventional 68 -> ML-corrected 40 C; mean-T guess 59 C. Conventional does NOT beat the guess; ML-corrected beats the guess. Lowest MAE: ML correction (RF+XGB).
+2026-12-23 23:39:47,898 | INFO | FINDING: PART 4 Hbl-Pl90: rule AUC 0.72 (CI 0.55-0.86); within 50 C: all 25%, ML-reliable 46% (n=37).
+2026-12-23 23:39:47,898 | INFO | FINDING: PART 4 Hbl-Pl94: rule AUC 0.67 (CI 0.51-0.79); within 50 C: all 53%, ML-reliable 67% (n=48).
+2026-12-23 23:39:47,898 | INFO | FINDING: PART 4 Hbl-Pl21: rule AUC 0.46 (CI 0.32-0.61, not better than chance); within 50 C: all 23%, ML-reliable 19% (n=32).
+2026-12-23 23:39:47,898 | INFO | FINDING: PART 4 Hbl97: rule AUC 0.78 (CI 0.65-0.88); within 50 C: all 50%, ML-reliable 78% (n=40).
+2026-12-23 23:39:48,155 | INFO | Workbook saved: D:\DS project\DS_Pipeline\outputs\Step18_3_HblPl_Thermometers\Step18_3_HblPl_Thermometers.xlsx
+2026-12-23 23:39:48,155 | INFO | STEP 18.3 COMPLETED in 732 s
+===== Step18_4_Synthesis_All_Methods =====
+2026-12-23 23:39:54,599 | INFO | ==============================================================================
+2026-12-23 23:39:54,600 | INFO | STEP 18.4 — SYNTHESIS OF ALL 16 GEOTHERMOBAROMETERS
+2026-12-23 23:39:54,600 | INFO | ==============================================================================
+2026-12-23 23:39:55,421 | INFO | Rocks: 88 | publications: 44
+2026-12-23 23:41:24,780 | INFO | GHPQ89: controls computed (86 rocks) in 89 s
+2026-12-23 23:42:34,567 | INFO | GHPQ90: controls computed (88 rocks) in 70 s
+2026-12-23 23:43:33,742 | INFO | GHPQ00: controls computed (87 rocks) in 59 s
+2026-12-23 23:45:27,894 | INFO | Hbl-Pl07: controls computed (74 rocks) in 114 s
+2026-12-23 23:46:42,512 | INFO | Hbl-Pl15: controls computed (75 rocks) in 75 s
+2026-12-23 23:47:38,888 | INFO | Hbl97-P: controls computed (88 rocks) in 56 s
+2026-12-23 23:47:41,555 | INFO | PART B — paired tests (Holm over 48 tests):
+     Method                        Comparison  MAE_first  MAE_second  Difference  Diff_CI_low  Diff_CI_high  p_value  p_Holm  Significantly_better  Significantly_worse
+     GHPQ89        Conventional vs mean guess      4.310       1.763       2.547        1.741         3.387    0.000   0.000                 False                 True
+     GHPQ89        ML-corrected vs mean guess      1.476       1.763      -0.288       -0.700         0.237    0.224   1.000                 False                False
+     GHPQ89 ML-corrected vs chemistry-only ML      1.476       0.934       0.541        0.147         1.198    0.075   1.000                 False                False
+     GHPQ90        Conventional vs mean guess      1.433       1.776      -0.342       -0.989         0.215    0.280   1.000                 False                False
+     GHPQ90        ML-corrected vs mean guess      0.525       1.776      -1.251       -1.757        -0.847    0.000   0.000                  True                False
+     GHPQ90 ML-corrected vs chemistry-only ML      0.525       0.912      -0.387       -0.618        -0.178    0.001   0.022                  True                False
+     GHPQ00        Conventional vs mean guess      1.614       1.783      -0.169       -0.546         0.194    0.349   1.000                 False                False
+     GHPQ00        ML-corrected vs mean guess      0.903       1.783      -0.881       -1.258        -0.512    0.000   0.000                  True                False
+     GHPQ00 ML-corrected vs chemistry-only ML      0.903       0.928      -0.026       -0.227         0.157    0.744   1.000                 False                False
+   Hbl-Pl07        Conventional vs mean guess      4.260       1.742       2.518        1.486         3.755    0.000   0.001                 False                 True
+   Hbl-Pl07        ML-corrected vs mean guess      1.555       1.742      -0.187       -0.429         0.095    0.173   1.000                 False                False
+   Hbl-Pl07 ML-corrected vs chemistry-only ML      1.555       1.281       0.274       -0.009         0.586    0.066   1.000                 False                False
+   Hbl-Pl15        Conventional vs mean guess      3.387       1.739       1.647        0.806         2.505    0.000   0.007                 False                 True
+   Hbl-Pl15        ML-corrected vs mean guess      1.731       1.739      -0.009       -0.368         0.346    0.927   1.000                 False                False
+   Hbl-Pl15 ML-corrected vs chemistry-only ML      1.731       1.252       0.478        0.057         1.016    0.072   1.000                 False                False
+    Hbl97-P        Conventional vs mean guess      4.396       1.776       2.620        1.855         3.463    0.000   0.000                 False                 True
+    Hbl97-P        ML-corrected vs mean guess      1.477       1.776      -0.299       -0.640         0.013    0.074   1.000                 False                False
+    Hbl97-P ML-corrected vs chemistry-only ML      1.477       1.235       0.242        0.098         0.372    0.001   0.021                 False                 True
+  Grt-Hbl84        Conventional vs mean guess     50.684      59.483      -8.799      -24.564         8.315    0.300   1.000                 False                False
+  Grt-Hbl84        ML-corrected vs mean guess     33.637      59.483     -25.845      -38.445       -15.305    0.000   0.001                  True                False
+  Grt-Hbl84 ML-corrected vs chemistry-only ML     33.637      33.221       0.417       -8.836         7.393    0.971   1.000                 False                False
+Grt-Hbl85Pe        Conventional vs mean guess     60.180      59.483       0.697      -12.453        15.846    0.889   1.000                 False                False
+Grt-Hbl85Pe        ML-corrected vs mean guess     30.223      59.483     -29.259      -40.253       -17.881    0.000   0.000                  True                False
+Grt-Hbl85Pe ML-corrected vs chemistry-only ML     30.223      33.221      -2.997      -10.921         3.780    0.411   1.000                 False                False
+Grt-Hbl85Po        Conventional vs mean guess     58.458      59.483      -1.025      -15.844        14.112    0.913   1.000                 False                False
+Grt-Hbl85Po        ML-corrected vs mean guess     35.710      59.483     -23.772      -37.270       -12.042    0.000   0.005                  True                False
+Grt-Hbl85Po ML-corrected vs chemistry-only ML     35.710      33.221       2.490       -6.650        10.323    0.607   1.000                 False                False
+  Grt-Hbl90        Conventional vs mean guess    104.307      59.808      44.499       24.343        63.691    0.000   0.001                 False                 True
+  Grt-Hbl90        ML-corrected vs mean guess     28.947      59.808     -30.861      -43.114       -19.983    0.000   0.000                  True                False
+  Grt-Hbl90 ML-corrected vs chemistry-only ML     28.947      33.823      -4.877      -13.301         2.216    0.199   1.000                 False                False
+ Grt-Hbl00D        Conventional vs mean guess     42.913      59.483     -16.570      -29.203        -1.895    0.017   0.476                 False                False
+ Grt-Hbl00D        ML-corrected vs mean guess     37.001      59.483     -22.481      -34.626        -9.354    0.000   0.012                  True                False
+ Grt-Hbl00D ML-corrected vs chemistry-only ML     37.001      33.221       3.780       -5.641        12.709    0.421   1.000                 False                False
+ Grt-Hbl00R        Conventional vs mean guess     85.595      60.065      25.530       10.533        41.186    0.001   0.025                 False                 True
+ Grt-Hbl00R        ML-corrected vs mean guess     37.359      60.065     -22.706      -32.458       -14.401    0.000   0.000                  True                False
+ Grt-Hbl00R ML-corrected vs chemistry-only ML     37.359      33.649       3.710       -4.583        10.425    0.360   1.000                 False                False
+   Hbl-Pl90        Conventional vs mean guess    117.226      59.483      57.743       28.781        82.338    0.000   0.001                 False                 True
+   Hbl-Pl90        ML-corrected vs mean guess     42.549      59.483     -16.933      -26.736        -6.184    0.001   0.044                  True                False
+   Hbl-Pl90 ML-corrected vs chemistry-only ML     42.549      40.411       2.139       -4.249         9.103    0.535   1.000                 False                False
+   Hbl-Pl94        Conventional vs mean guess     62.563      63.039      -0.476      -20.954        21.378    0.974   1.000                 False                False
+   Hbl-Pl94        ML-corrected vs mean guess     46.491      63.039     -16.549      -30.315        -0.145    0.041   1.000                 False                False
+   Hbl-Pl94 ML-corrected vs chemistry-only ML     46.491      42.895       3.596       -4.805        13.927    0.444   1.000                 False                False
+   Hbl-Pl21        Conventional vs mean guess     88.047      66.209      21.838        5.164        42.181    0.019   0.515                 False                False
+   Hbl-Pl21        ML-corrected vs mean guess     46.024      66.209     -20.185      -31.277        -5.200    0.004   0.109                 False                False
+   Hbl-Pl21 ML-corrected vs chemistry-only ML     46.024      44.835       1.189       -7.560        11.526    0.823   1.000                 False                False
+    Hbl97-T        Conventional vs mean guess     68.238      59.483       8.756        0.742        18.934    0.044   1.000                 False                False
+    Hbl97-T        ML-corrected vs mean guess     39.913      59.483     -19.569      -27.692       -10.909    0.000   0.001                  True                False
+    Hbl97-T ML-corrected vs chemistry-only ML     39.913      40.411      -0.497       -3.714         2.737    0.751   1.000                 False                False
+2026-12-23 23:47:41,933 | INFO | PART C — synthesis:
+     Method  N  Pearson_r  MAE_conventional  MAE_mean_guess  MAE_chemistry_only  MAE_ML_corrected  RelErr_conventional  RelErr_ML_corrected  ML_skill  Rule_AUC  Lab_RelErr Verdict
+     GHPQ89 86      -0.70              4.31            1.76                0.93              1.48                 2.44                 0.84      0.73      0.81         NaN       C
+     GHPQ90 88       0.85              1.43            1.78                0.91              0.52                 0.81                 0.30      0.70      0.81         NaN       B
+     GHPQ00 87       0.71              1.61            1.78                0.93              0.90                 0.90                 0.51      0.51      0.69         NaN       C
+   Hbl-Pl07 74      -0.43              4.26            1.74                1.28              1.55                 2.45                 0.89      0.86      0.68        1.94       D
+   Hbl-Pl15 75      -0.14              3.39            1.74                1.25              1.73                 1.95                 0.99      0.74      0.34        0.79       D
+    Hbl97-P 88      -0.18              4.40            1.78                1.23              1.48                 2.48                 0.83      0.69      0.80        1.32       C
+  Grt-Hbl84 88       0.55             50.68           59.48               33.22             33.64                 0.85                 0.57      0.57      0.67        0.74       D
+Grt-Hbl85Pe 88       0.67             60.18           59.48               33.22             30.22                 1.01                 0.51      0.49      0.69        1.76       C
+Grt-Hbl85Po 88       0.54             58.46           59.48               33.22             35.71                 0.98                 0.60      0.57      0.61        0.83       D
+  Grt-Hbl90 87       0.77            104.31           59.81               33.82             28.95                 1.74                 0.48      0.59      0.84        1.62       C
+ Grt-Hbl00D 88       0.79             42.91           59.48               33.22             37.00                 0.72                 0.62      0.11      0.47        0.74       D
+ Grt-Hbl00R 87       0.58             85.59           60.07               33.65             37.36                 1.43                 0.62      0.67      0.75        0.76       C
+   Hbl-Pl90 88       0.01            117.23           59.48               40.41             42.55                 1.97                 0.72      0.73      0.72        0.81       C
+   Hbl-Pl94 79       0.52             62.56           63.04               42.89             46.49                 0.99                 0.74      0.22      0.67        0.48       C
+   Hbl-Pl21 73       0.07             88.05           66.21               44.84             46.02                 1.33                 0.70      0.66      0.46        0.85       D
+    Hbl97-T 88      -0.27             68.24           59.48               40.41             39.91                 1.15                 0.67      0.59      0.78        2.10       C
+2026-12-23 23:47:41,937 | INFO | PART C — flags:
+     Method Lab_beats_guess  Tracks_reference  Conventional_beats_guess  CCC_ok  ML_corrected_beats_guess  Method_adds_info_beyond_chemistry  Rule_better_than_chance Verdict
+     GHPQ89             NaN             False                     False   False                     False                              False                     True       C
+     GHPQ90             NaN              True                     False    True                      True                               True                     True       B
+     GHPQ00             NaN              True                     False    True                      True                              False                     True       C
+   Hbl-Pl07           False             False                     False   False                     False                              False                    False       D
+   Hbl-Pl15           False             False                     False   False                     False                              False                    False       D
+    Hbl97-P           False             False                     False   False                     False                              False                     True       C
+  Grt-Hbl84           False              True                     False   False                      True                              False                    False       D
+Grt-Hbl85Pe           False              True                     False   False                      True                              False                     True       C
+Grt-Hbl85Po           False              True                     False   False                      True                              False                    False       D
+  Grt-Hbl90           False              True                     False   False                      True                              False                     True       C
+ Grt-Hbl00D           False              True                     False    True                      True                              False                    False       D
+ Grt-Hbl00R           False              True                     False   False                      True                              False                     True       C
+   Hbl-Pl90           False             False                     False   False                      True                              False                     True       C
+   Hbl-Pl94            True              True                     False   False                     False                              False                     True       C
+   Hbl-Pl21           False             False                     False   False                     False                              False                    False       D
+    Hbl97-T           False             False                     False   False                      True                              False                     True       C
+2026-12-23 23:47:48,409 | INFO | Figures saved: D:\DS project\DS_Pipeline\outputs\Step18_4_Synthesis_All_Methods\figures
+2026-12-23 23:47:48,423 | INFO | FINDING: A  Usable as published: none.
+2026-12-23 23:47:48,423 | INFO | FINDING: B  Correctable with ML: GHPQ90.
+2026-12-23 23:47:48,423 | INFO | FINDING: C  Usable only inside ML domain: GHPQ89, GHPQ00, Hbl97-P, Grt-Hbl85Pe, Grt-Hbl90, Grt-Hbl00R, Hbl-Pl90, Hbl-Pl94, Hbl97-T.
+2026-12-23 23:47:48,423 | INFO | FINDING: D  No demonstrated skill: Hbl-Pl07, Hbl-Pl15, Grt-Hbl84, Grt-Hbl85Po, Grt-Hbl00D, Hbl-Pl21.
+2026-12-23 23:47:48,423 | INFO | FINDING: GHPQ89: relative error conventional 2.44, chemistry-only 0.53, ML-corrected 0.84; verdict C.
+2026-12-23 23:47:48,423 | INFO | FINDING: GHPQ90: relative error conventional 0.81, chemistry-only 0.51, ML-corrected 0.30; verdict B.
+2026-12-23 23:47:48,423 | INFO | FINDING: GHPQ00: relative error conventional 0.90, chemistry-only 0.52, ML-corrected 0.51; verdict C.
+2026-12-23 23:47:48,423 | INFO | FINDING: Hbl-Pl07: relative error conventional 2.45, chemistry-only 0.74, ML-corrected 0.89; experiments 1.94; verdict D.
+2026-12-23 23:47:48,424 | INFO | FINDING: Hbl-Pl15: relative error conventional 1.95, chemistry-only 0.72, ML-corrected 0.99; experiments 0.79; verdict D.
+2026-12-23 23:47:48,424 | INFO | FINDING: Hbl97-P: relative error conventional 2.48, chemistry-only 0.70, ML-corrected 0.83; experiments 1.32; verdict C.
+2026-12-23 23:47:48,424 | INFO | FINDING: Grt-Hbl84: relative error conventional 0.85, chemistry-only 0.56, ML-corrected 0.57; experiments 0.74; verdict D.
+2026-12-23 23:47:48,424 | INFO | FINDING: Grt-Hbl85Pe: relative error conventional 1.01, chemistry-only 0.56, ML-corrected 0.51; experiments 1.76; verdict C.
+2026-12-23 23:47:48,424 | INFO | FINDING: Grt-Hbl85Po: relative error conventional 0.98, chemistry-only 0.56, ML-corrected 0.60; experiments 0.83; verdict D.
+2026-12-23 23:47:48,424 | INFO | FINDING: Grt-Hbl90: relative error conventional 1.74, chemistry-only 0.57, ML-corrected 0.48; experiments 1.62; verdict C.
+2026-12-23 23:47:48,424 | INFO | FINDING: Grt-Hbl00D: relative error conventional 0.72, chemistry-only 0.56, ML-corrected 0.62; experiments 0.74; verdict D.
+2026-12-23 23:47:48,424 | INFO | FINDING: Grt-Hbl00R: relative error conventional 1.43, chemistry-only 0.56, ML-corrected 0.62; experiments 0.76; verdict C.
+2026-12-23 23:47:48,426 | INFO | FINDING: Hbl-Pl90: relative error conventional 1.97, chemistry-only 0.68, ML-corrected 0.72; experiments 0.81; verdict C.
+2026-12-23 23:47:48,426 | INFO | FINDING: Hbl-Pl94: relative error conventional 0.99, chemistry-only 0.68, ML-corrected 0.74; experiments 0.48; verdict C.
+2026-12-23 23:47:48,426 | INFO | FINDING: Hbl-Pl21: relative error conventional 1.33, chemistry-only 0.68, ML-corrected 0.70; experiments 0.85; verdict D.
+2026-12-23 23:47:48,426 | INFO | FINDING: Hbl97-T: relative error conventional 1.15, chemistry-only 0.68, ML-corrected 0.67; experiments 2.10; verdict C.
+2026-12-23 23:47:48,647 | INFO | Workbook saved: D:\DS project\DS_Pipeline\outputs\Step18_4_Synthesis_All_Methods\Step18_4_Synthesis_All_Methods.xlsx
+2026-12-23 23:47:48,647 | INFO | STEP 18.4 COMPLETED in 474 s
+===== Step18_5_Calibration_Characteristics =====
+2026-12-23 23:47:54,589 | INFO | ==============================================================================
+2026-12-23 23:47:54,591 | INFO | STEP 18.5 — CALIBRATION CHARACTERISTICS THAT CONTROL PERFORMANCE
+2026-12-23 23:47:54,591 | INFO | ==============================================================================
+2026-12-23 23:47:55,835 | INFO | Rocks: 88 | publications: 44 | methods: 16
+2026-12-23 23:47:55,874 | INFO | PART 1 — calibration table:
+     Method  Year                    Calibration_type  N_calibrants P_range_kbar   T_range_C        Stated_uncertainty
+     GHPQ89  1989                 Empirical (natural)          19.0  3.5 to 14.0  520 to 800   not stated as one value
+     GHPQ90  1990                 Empirical (natural)          37.0  2.5 to 13.0  500 to 800   not stated as one value
+     GHPQ00  2000 Thermodynamic (natural assemblages)          74.0  4.0 to 13.0  500 to 800   not stated as one value
+   Hbl-Pl07  2007                              VERIFY           NaN  1.0 to 15.0  650 to 950     1 sigma ~0.8-2.0 kbar
+   Hbl-Pl15  2015                        Experimental           NaN            - 650 to 1050     1 sigma ~1.5-2.3 kbar
+    Hbl97-P  1997     Experimental + natural (VERIFY)           NaN            -           -               +/-1.2 kbar
+  Grt-Hbl84  1984                 Empirical (natural)           NaN            -      to 850   not stated as one value
+Grt-Hbl85Pe  1985                 Empirical (natural)           NaN            -     500 to                 not stated
+Grt-Hbl85Po  1985                 Empirical (natural)           NaN            -      to 850                not stated
+  Grt-Hbl90  1990                        Experimental           NaN            -           -                 not found
+ Grt-Hbl00D  2000 Thermodynamic (natural assemblages)          74.0  4.0 to 13.0  500 to 800   not stated as one value
+ Grt-Hbl00R  2000              Experimental + natural           NaN            -           -                 not found
+   Hbl-Pl90  1990              Experimental + natural           NaN  1.0 to 23.0 500 to 1100          +/-75 C (stated)
+   Hbl-Pl94  1994              Experimental + natural           NaN  1.0 to 15.0 400 to 1000       +/-35-40 C (stated)
+   Hbl-Pl21  2021                        Experimental           NaN            -           - +/-50 C, 1 sigma (stated)
+    Hbl97-T  1997     Experimental + natural (VERIFY)           NaN            -           -          not found (scan)
+2026-12-23 23:47:55,878 | INFO | PART 2 — coverage of S4 rocks:
+     Method  N  Pct_inside_PT  Pct_inside_composition  Pct_inside_both        Limits_known
+     GHPQ89 86           96.5                    29.1             27.9 P-T and composition
+     GHPQ90 88           94.3                    45.5             44.3 P-T and composition
+     GHPQ00 87           94.3                    96.6             90.8 P-T and composition
+   Hbl-Pl07 74           44.6                     NaN             44.6            P-T only
+   Hbl-Pl15 75           46.7                    94.7             45.3 P-T and composition
+    Hbl97-P 88            NaN                    98.9             98.9    composition only
+  Grt-Hbl84 88          100.0                    78.4             78.4 P-T and composition
+Grt-Hbl85Pe 88           98.9                    78.4             77.3 P-T and composition
+Grt-Hbl85Po 88          100.0                    78.4             78.4 P-T and composition
+  Grt-Hbl90 87            NaN                     NaN              NaN                none
+ Grt-Hbl00D 88           94.3                    96.6             90.9 P-T and composition
+ Grt-Hbl00R 87            NaN                     NaN              NaN                none
+   Hbl-Pl90 88           98.9                    96.6             95.5 P-T and composition
+   Hbl-Pl94 79          100.0                    93.7             93.7 P-T and composition
+   Hbl-Pl21 73            NaN                    67.1             67.1    composition only
+    Hbl97-T 88            NaN                    98.9             98.9    composition only
+2026-12-23 23:47:58,900 | INFO | PART 3 — inside vs outside published calibration (conventional error):
+     Method Quantity  N  N_inside  N_outside  MAE_inside  MAE_outside  MAE_difference  Diff_CI_low  Diff_CI_high  Within_band_inside_pct  Within_band_outside_pct Inside_significantly_better  Within_band_all_pct  Within_band_ML_domain_pct  N_ML_domain                                      Note
+     GHPQ89        P 86        24         62        3.69         4.55           -0.87        -2.48          1.19                   29.17                    14.52                       False                18.60                      41.38           29                                       NaN
+     GHPQ90        P 88        39         49        1.23         1.59           -0.36        -0.98          0.34                   48.72                    55.10                       False                52.27                      82.05           39                                       NaN
+     GHPQ00        P 87        79          8        1.56         2.12           -0.55        -1.38          0.43                   39.24                    25.00                       False                37.93                      53.85           39                                       NaN
+   Hbl-Pl07        P 74        33         41        3.88         4.57           -0.69        -3.56          1.35                   15.15                    19.51                       False                17.57                      42.11           19                                       NaN
+   Hbl-Pl15        P 75        34         41        2.54         4.09           -1.55        -3.57          0.10                   23.53                    12.20                       False                17.33                      10.00           30                                       NaN
+    Hbl97-P        P 88        87          1        4.41          NaN             NaN          NaN           NaN                    8.05                      NaN                         NaN                 7.95                      20.00           25 fewer than 5 rocks in one domain: no test
+  Grt-Hbl84        T 88        69         19       48.54        58.46           -9.92       -31.11         14.82                   68.12                    47.37                       False                63.64                      68.42           57                                       NaN
+Grt-Hbl85Pe        T 88        68         20       59.30        63.16           -3.86       -30.39         20.46                   45.59                    40.00                       False                44.32                      63.41           41                                       NaN
+Grt-Hbl85Po        T 88        69         19       57.20        63.02           -5.82       -22.44         16.60                   53.62                    52.63                       False                53.41                      63.33           60                                       NaN
+  Grt-Hbl90        T 87        87          0      104.31          NaN             NaN          NaN           NaN                   17.24                      NaN                         NaN                17.24                      42.31           26 fewer than 5 rocks in one domain: no test
+ Grt-Hbl00D        T 88        80          8       43.28        39.27            4.01       -38.19         32.92                   67.50                    87.50                       False                69.32                      69.09           55                                       NaN
+ Grt-Hbl00R        T 87        87          0       85.59          NaN             NaN          NaN           NaN                   29.89                      NaN                         NaN                29.89                      51.28           39 fewer than 5 rocks in one domain: no test
+   Hbl-Pl90        T 88        84          4      112.66          NaN             NaN          NaN           NaN                   26.19                      NaN                         NaN                25.00                      45.95           37 fewer than 5 rocks in one domain: no test
+   Hbl-Pl94        T 79        74          5       55.90       161.22         -105.32      -144.91        -47.29                   56.76                     0.00                        True                53.16                      66.67           48                                       NaN
+   Hbl-Pl21        T 73        49         24       87.72        88.71           -0.99       -46.44         29.68                   24.49                    20.83                       False                23.29                      18.75           32                                       NaN
+    Hbl97-T        T 88        87          1       68.37          NaN             NaN          NaN           NaN                   50.57                      NaN                         NaN                50.00                      77.50           40 fewer than 5 rocks in one domain: no test
+2026-12-23 23:47:59,010 | INFO | PART 4 — by calibration type:
+                         Type_group  N_methods                                             Methods  Median_RelErr_nature  Median_RelErr_lab  Median_lab_to_nature_gap  Median_r_with_reference
+                Empirical (natural)          5 GHPQ89, GHPQ90, Grt-Hbl84, Grt-Hbl85Pe, Grt-Hbl85Po                  0.98               0.83                      0.11                     0.55
+                       Experimental          3                       Hbl-Pl15, Grt-Hbl90, Hbl-Pl21                  1.74               0.85                      0.48                     0.07
+             Experimental + natural          5    Hbl97-P, Grt-Hbl00R, Hbl-Pl90, Hbl-Pl94, Hbl97-T                  1.43               0.81                      0.66                     0.01
+Thermodynamic (natural assemblages)          2                                  GHPQ00, Grt-Hbl00D                  0.81               0.74                     -0.01                     0.75
+                            Unknown          1                                            Hbl-Pl07                  2.45               1.94                      0.51                    -0.43
+2026-12-23 23:47:59,014 | INFO | PART 4 — correlations across methods (descriptive; 16 methods):
+                    Characteristic                Performance  N_methods  Spearman_rho  p_value
+ Coverage of S4 by calibration (%)   Relative error in nature         14        -0.020    0.946
+ Coverage of S4 by calibration (%) Correlation with reference         14         0.015    0.958
+Coverage by composition limits (%)   Relative error in nature         13         0.152    0.619
+Coverage by composition limits (%) Correlation with reference         13        -0.199    0.514
+               Year of calibration   Relative error in nature         16         0.234    0.383
+               Year of calibration Correlation with reference         16        -0.178    0.510
+2026-12-23 23:48:05,544 | INFO | Figures saved: D:\DS project\DS_Pipeline\outputs\Step18_5_Calibration_Characteristics\figures
+2026-12-23 23:48:05,556 | INFO | FINDING: GHPQ89: 28% of S4 rocks inside its published calibration (P-T and composition).
+2026-12-23 23:48:05,558 | INFO | FINDING: GHPQ90: 44% of S4 rocks inside its published calibration (P-T and composition).
+2026-12-23 23:48:05,558 | INFO | FINDING: GHPQ00: 91% of S4 rocks inside its published calibration (P-T and composition).
+2026-12-23 23:48:05,558 | INFO | FINDING: Hbl-Pl07: 45% of S4 rocks inside its published calibration (P-T only).
+2026-12-23 23:48:05,558 | INFO | FINDING: Hbl-Pl15: 45% of S4 rocks inside its published calibration (P-T and composition).
+2026-12-23 23:48:05,559 | INFO | FINDING: Hbl97-P: 99% of S4 rocks inside its published calibration (composition only).
+2026-12-23 23:48:05,559 | INFO | FINDING: Grt-Hbl84: 78% of S4 rocks inside its published calibration (P-T and composition).
+2026-12-23 23:48:05,559 | INFO | FINDING: Grt-Hbl85Pe: 77% of S4 rocks inside its published calibration (P-T and composition).
+2026-12-23 23:48:05,559 | INFO | FINDING: Grt-Hbl85Po: 78% of S4 rocks inside its published calibration (P-T and composition).
+2026-12-23 23:48:05,559 | INFO | FINDING: Grt-Hbl90: no published limits available to test.
+2026-12-23 23:48:05,559 | INFO | FINDING: Grt-Hbl00D: 91% of S4 rocks inside its published calibration (P-T and composition).
+2026-12-23 23:48:05,560 | INFO | FINDING: Grt-Hbl00R: no published limits available to test.
+2026-12-23 23:48:05,560 | INFO | FINDING: Hbl-Pl90: 95% of S4 rocks inside its published calibration (P-T and composition).
+2026-12-23 23:48:05,560 | INFO | FINDING: Hbl-Pl94: 94% of S4 rocks inside its published calibration (P-T and composition).
+2026-12-23 23:48:05,562 | INFO | FINDING: Hbl-Pl21: 67% of S4 rocks inside its published calibration (composition only).
+2026-12-23 23:48:05,562 | INFO | FINDING: Hbl97-T: 99% of S4 rocks inside its published calibration (composition only).
+2026-12-23 23:48:05,562 | INFO | FINDING: GHPQ89: MAE inside 3.69 vs outside 4.55 (difference CI -2.48 to 1.19); within band: inside 29%, ML domain 41%.
+2026-12-23 23:48:05,562 | INFO | FINDING: GHPQ90: MAE inside 1.23 vs outside 1.59 (difference CI -0.98 to 0.34); within band: inside 49%, ML domain 82%.
+2026-12-23 23:48:05,562 | INFO | FINDING: GHPQ00: MAE inside 1.56 vs outside 2.12 (difference CI -1.38 to 0.43); within band: inside 39%, ML domain 54%.
+2026-12-23 23:48:05,562 | INFO | FINDING: Hbl-Pl07: MAE inside 3.88 vs outside 4.57 (difference CI -3.56 to 1.35); within band: inside 15%, ML domain 42%.
+2026-12-23 23:48:05,562 | INFO | FINDING: Hbl-Pl15: MAE inside 2.54 vs outside 4.09 (difference CI -3.57 to 0.10); within band: inside 24%, ML domain 10%.
+2026-12-23 23:48:05,562 | INFO | FINDING: Grt-Hbl84: MAE inside 48.54 vs outside 58.46 (difference CI -31.11 to 14.82); within band: inside 68%, ML domain 68%.
+2026-12-23 23:48:05,563 | INFO | FINDING: Grt-Hbl85Pe: MAE inside 59.30 vs outside 63.16 (difference CI -30.39 to 20.46); within band: inside 46%, ML domain 63%.
+2026-12-23 23:48:05,563 | INFO | FINDING: Grt-Hbl85Po: MAE inside 57.20 vs outside 63.02 (difference CI -22.44 to 16.60); within band: inside 54%, ML domain 63%.
+2026-12-23 23:48:05,564 | INFO | FINDING: Grt-Hbl00D: MAE inside 43.28 vs outside 39.27 (difference CI -38.19 to 32.92); within band: inside 68%, ML domain 69%.
+2026-12-23 23:48:05,564 | INFO | FINDING: Hbl-Pl94: MAE inside 55.90 vs outside 161.22 (difference CI -144.91 to -47.29); within band: inside 57%, ML domain 67%.
+2026-12-23 23:48:05,564 | INFO | FINDING: Hbl-Pl21: MAE inside 87.72 vs outside 88.71 (difference CI -46.44 to 29.68); within band: inside 24%, ML domain 19%.
+2026-12-23 23:48:05,564 | INFO | FINDING: Type 'Empirical (natural)' (5 methods): median relative error nature 0.98, lab 0.83.
+2026-12-23 23:48:05,564 | INFO | FINDING: Type 'Experimental' (3 methods): median relative error nature 1.74, lab 0.85.
+2026-12-23 23:48:05,564 | INFO | FINDING: Type 'Experimental + natural' (5 methods): median relative error nature 1.43, lab 0.81.
+2026-12-23 23:48:05,564 | INFO | FINDING: Type 'Thermodynamic (natural assemblages)' (2 methods): median relative error nature 0.81, lab 0.74.
+2026-12-23 23:48:05,564 | INFO | FINDING: Type 'Unknown' (1 methods): median relative error nature 2.45, lab 1.94.
+2026-12-23 23:48:05,767 | INFO | Workbook saved: D:\DS project\DS_Pipeline\outputs\Step18_5_Calibration_Characteristics\Step18_5_Calibration_Characteristics.xlsx
+2026-12-23 23:48:05,768 | INFO | STEP 18.5 COMPLETED in 11 s
+===== Step18_6_Robustness_Checks =====
+2026-12-23 23:48:10,202 | INFO | ==============================================================================
+2026-12-23 23:48:10,203 | INFO | STEP 18.6 — ROBUSTNESS CHECKS
+2026-12-23 23:48:10,203 | INFO | ==============================================================================
+2026-12-23 23:48:11,399 | INFO | Rocks: 88 | publications: 44 | methods: 16
+2026-12-23 23:54:43,113 | INFO | R1 GHPQ89       MAE with method 0.930 | shuffled median 0.943 | p = 0.051  (392 s)
+2026-12-24 00:03:46,755 | INFO | R1 GHPQ90       MAE with method 0.775 | shuffled median 0.936 | p = 0.001  (544 s)
+2026-12-24 00:12:33,912 | INFO | R1 GHPQ00       MAE with method 0.935 | shuffled median 0.944 | p = 0.099  (527 s)
+2026-12-24 00:20:16,384 | INFO | R1 Hbl-Pl07     MAE with method 1.473 | shuffled median 1.464 | p = 0.703  (462 s)
+2026-12-24 00:28:40,088 | INFO | R1 Hbl-Pl15     MAE with method 1.248 | shuffled median 1.238 | p = 0.737  (504 s)
+2026-12-24 00:36:56,542 | INFO | R1 Hbl97-P      MAE with method 1.207 | shuffled median 1.210 | p = 0.412  (496 s)
+2026-12-24 00:42:12,596 | INFO | R1 Grt-Hbl84    MAE with method 31.694 | shuffled median 33.645 | p = 0.001  (316 s)
+2026-12-24 00:47:58,546 | INFO | R1 Grt-Hbl85Pe  MAE with method 31.196 | shuffled median 33.653 | p = 0.001  (346 s)
+2026-12-24 00:53:26,175 | INFO | R1 Grt-Hbl85Po  MAE with method 31.917 | shuffled median 33.647 | p = 0.001  (328 s)
+2026-12-24 00:58:43,085 | INFO | R1 Grt-Hbl90    MAE with method 30.810 | shuffled median 34.109 | p = 0.001  (317 s)
+2026-12-24 01:04:08,958 | INFO | R1 Grt-Hbl00D   MAE with method 31.946 | shuffled median 33.652 | p = 0.002  (326 s)
+2026-12-24 01:12:12,525 | INFO | R1 Grt-Hbl00R   MAE with method 32.842 | shuffled median 33.928 | p = 0.009  (484 s)
+2026-12-24 01:20:47,997 | INFO | R1 Hbl-Pl90     MAE with method 39.334 | shuffled median 39.966 | p = 0.137  (515 s)
+2026-12-24 01:29:08,970 | INFO | R1 Hbl-Pl94     MAE with method 44.472 | shuffled median 44.543 | p = 0.442  (501 s)
+2026-12-24 09:58:16,185 | INFO | R1 Hbl-Pl21     MAE with method 46.420 | shuffled median 46.991 | p = 0.159  (30547 s)202026-12-24 10:02:27,276 | INFO | R1 Hbl97-T      MAE with method 40.463 | shuffled median 40.012 | p = 0.841  (251 s)
+2026-12-24 10:02:27,295 | INFO | R1 — permutation test (999 shuffles, Holm over 16):
+     Method Quantity  N  MAE_mean_guess  MAE_with_method  MAE_chemistry_only  MAE_shuffled_median  MAE_shuffled_2_5  Gain_vs_shuffled_pct  p_permutation  p_permutation_Holm  Adds_information_perm  Adds_information_bootstrap_18_4
+     GHPQ89        P 86           1.763            0.930               0.941                0.943             0.925                 1.364          0.051               0.459                  False                            False
+     GHPQ90        P 88           1.776            0.775               0.931                0.936             0.921                17.222          0.001               0.016                   True                             True
+     GHPQ00        P 87           1.783            0.935               0.941                0.944             0.927                 0.985          0.099               0.792                  False                            False
+   Hbl-Pl07        P 74           1.742            1.473               1.469                1.464             1.420                -0.591          0.703               1.000                  False                            False
+   Hbl-Pl15        P 75           1.739            1.248               1.237                1.238             1.205                -0.823          0.737               1.000                  False                            False
+    Hbl97-P        P 88           1.776            1.207               1.194                1.210             1.179                 0.205          0.412               1.000                  False                            False
+  Grt-Hbl84        T 88          59.483           31.694              33.509               33.645            32.863                 5.797          0.001               0.016                   True                            False
+Grt-Hbl85Pe        T 88          59.483           31.196              33.509               33.653            32.895                 7.301          0.001               0.016                   True                            False
+Grt-Hbl85Po        T 88          59.483           31.917              33.509               33.647            32.913                 5.142          0.001               0.016                   True                            False
+  Grt-Hbl90        T 87          59.808           30.810              33.751               34.109            33.290                 9.673          0.001               0.016                   True                            False
+ Grt-Hbl00D        T 88          59.483           31.946              33.509               33.652            32.930                 5.070          0.002               0.022                   True                            False
+ Grt-Hbl00R        T 87          60.065           32.842              33.517               33.928            33.087                 3.203          0.009               0.090                  False                            False
+   Hbl-Pl90        T 88          59.483           39.334              40.107               39.966            38.502                 1.580          0.137               0.959                  False                            False
+   Hbl-Pl94        T 79          63.039           44.472              44.715               44.543            43.138                 0.159          0.442               1.000                  False                            False
+   Hbl-Pl21        T 73          66.209           46.420              46.633               46.991            45.533                 1.216          0.159               0.959                  False                            False
+    Hbl97-T        T 88          59.483           40.463              40.107               40.012            38.589                -1.128          0.841               1.000                  False                            False
+2026-12-24 10:02:29,570 | INFO | R2 — reference uncertainty (1000 draws):
+     Method Noise_SD  RelErr_conventional_main  RelErr_conventional_median  RelErr_conventional_2_5  RelErr_conventional_97_5  Pct_draws_conventional_better_than_guess  Pct_draws_ML_better_than_chemistry_only  Pct_draws_ML_better_than_guess
+     GHPQ89 0.5 kbar                      2.44                        2.42                     2.30                      2.52                                       0.0                                      0.0                           100.0
+     GHPQ90 0.5 kbar                      0.81                        0.82                     0.76                      0.89                                     100.0                                    100.0                           100.0
+     GHPQ00 0.5 kbar                      0.90                        0.92                     0.85                      0.98                                      99.3                                     71.4                           100.0
+   Hbl-Pl07 0.5 kbar                      2.45                        2.42                     2.30                      2.53                                       0.0                                      0.0                           100.0
+   Hbl-Pl15 0.5 kbar                      1.95                        1.91                     1.80                      2.02                                       0.0                                      0.0                            55.7
+    Hbl97-P 0.5 kbar                      2.48                        2.44                     2.31                      2.56                                       0.0                                      0.0                           100.0
+  Grt-Hbl84    25 °C                      0.85                        0.88                     0.80                      0.96                                      99.7                                     42.4                           100.0
+Grt-Hbl85Pe    25 °C                      1.01                        1.01                     0.91                      1.12                                      39.5                                     94.3                           100.0
+Grt-Hbl85Po    25 °C                      0.98                        1.00                     0.90                      1.09                                      52.9                                     17.5                           100.0
+  Grt-Hbl90    25 °C                      1.74                        1.69                     1.53                      1.87                                       0.0                                     98.6                           100.0
+ Grt-Hbl00D    25 °C                      0.72                        0.76                     0.68                      0.86                                     100.0                                     12.6                           100.0
+ Grt-Hbl00R    25 °C                      1.43                        1.41                     1.28                      1.56                                       0.0                                     15.5                           100.0
+   Hbl-Pl90    25 °C                      1.97                        1.92                     1.80                      2.06                                       0.0                                      7.8                           100.0
+   Hbl-Pl94    25 °C                      0.99                        1.01                     0.93                      1.10                                      39.3                                      1.4                           100.0
+   Hbl-Pl21    25 °C                      1.33                        1.31                     1.22                      1.41                                       0.0                                     12.4                           100.0
+    Hbl97-T    25 °C                      1.15                        1.14                     1.09                      1.19                                       0.0                                     37.2                           100.0
+     GHPQ89   1 kbar                      2.44                        2.29                     2.13                      2.47                                       0.0                                      0.0                            99.6
+     GHPQ90   1 kbar                      0.81                        0.85                     0.74                      0.97                                      99.2                                     99.9                           100.0
+     GHPQ00   1 kbar                      0.90                        0.93                     0.83                      1.04                                      89.3                                     59.9                           100.0
+   Hbl-Pl07   1 kbar                      2.45                        2.30                     2.11                      2.49                                       0.0                                      0.0                            91.8
+   Hbl-Pl15   1 kbar                      1.95                        1.80                     1.63                      1.96                                       0.0                                      0.0                            53.0
+    Hbl97-P   1 kbar                      2.48                        2.30                     2.10                      2.51                                       0.0                                      0.0                           100.0
+  Grt-Hbl84    50 °C                      0.85                        0.93                     0.82                      1.05                                      86.2                                     46.3                           100.0
+Grt-Hbl85Pe    50 °C                      1.01                        1.01                     0.88                      1.15                                      46.0                                     80.4                           100.0
+Grt-Hbl85Po    50 °C                      0.98                        1.01                     0.88                      1.15                                      44.6                                     30.2                           100.0
+  Grt-Hbl90    50 °C                      1.74                        1.54                     1.32                      1.78                                       0.0                                     82.8                           100.0
+ Grt-Hbl00D    50 °C                      0.72                        0.84                     0.72                      0.97                                      99.1                                     27.9                           100.0
+ Grt-Hbl00R    50 °C                      1.43                        1.34                     1.15                      1.55                                       0.0                                     35.0                           100.0
+   Hbl-Pl90    50 °C                      1.97                        1.76                     1.59                      1.97                                       0.0                                     20.0                            99.9
+   Hbl-Pl94    50 °C                      0.99                        1.03                     0.92                      1.17                                      35.5                                      8.6                            99.0
+   Hbl-Pl21    50 °C                      1.33                        1.26                     1.14                      1.39                                       0.0                                     21.0                           100.0
+    Hbl97-T    50 °C                      1.15                        1.12                     1.06                      1.18                                       0.0                                     33.5                           100.0
+2026-12-24 10:02:29,572 | INFO | R2 — ranking stability:
+Quantity Noise_SD  Spearman_rank_vs_main Best_method_main Best_method_with_noise
+       P 0.5 kbar                  1.000           GHPQ90                 GHPQ90
+       T    25 °C                  1.000       Grt-Hbl00D             Grt-Hbl00D
+       P   1 kbar                  0.943           GHPQ90                 GHPQ90
+       T    50 °C                  0.964       Grt-Hbl00D             Grt-Hbl00D
+2026-12-24 10:02:29,603 | INFO | R3 — leave-one-publication-out:
+     Method  N_publications  RelErr_conventional_main  RelErr_conventional_min  RelErr_conventional_max  RelErr_ML_main  RelErr_ML_min  RelErr_ML_max  Sign_conv_vs_guess_ever_flips  Sign_ML_vs_chem_ever_flips Most_influential_publication
+     GHPQ89              44                     2.445                    2.388                    2.525           0.837          0.677          0.860                          False                       False                 doughty_2007
+     GHPQ90              44                     0.807                    0.770                    0.955           0.295          0.274          0.339                          False                       False                    zhao_1999
+     GHPQ00              44                     0.905                    0.869                    0.932           0.506          0.469          0.522                          False                        True                    zhao_1999
+   Hbl-Pl07              37                     2.446                    2.321                    2.525           0.893          0.854          0.931                          False                       False                    zhao_1999
+   Hbl-Pl15              36                     1.947                    1.784                    2.020           0.995          0.891          1.035                          False                       False                    zhao_1999
+    Hbl97-P              44                     2.476                    2.360                    2.588           0.832          0.785          0.879                          False                       False                  thomas_2008
+  Grt-Hbl84              44                     0.852                    0.740                    0.913           0.566          0.526          0.607                          False                        True                    zhao_1999
+Grt-Hbl85Pe              44                     1.012                    0.966                    1.063           0.508          0.474          0.548                           True                       False                  thomas_2008
+Grt-Hbl85Po              44                     0.983                    0.911                    1.053           0.600          0.554          0.646                           True                       False                    zhao_1999
+  Grt-Hbl90              44                     1.744                    1.590                    1.848           0.484          0.464          0.524                          False                       False                   boyle_1992
+ Grt-Hbl00D              44                     0.721                    0.648                    0.755           0.622          0.574          0.659                          False                       False                   brown_1993
+ Grt-Hbl00R              44                     1.425                    1.387                    1.495           0.622          0.601          0.646                          False                       False                  thomas_2008
+   Hbl-Pl90              44                     1.971                    1.824                    2.152           0.715          0.669          0.750                          False                       False                  thomas_2008
+   Hbl-Pl94              38                     0.992                    0.881                    1.074           0.737          0.683          0.806                           True                       False                    zhao_1999
+   Hbl-Pl21              35                     1.330                    1.281                    1.417           0.695          0.648          0.762                          False                        True                  thomas_2008
+    Hbl97-T              44                     1.147                    1.118                    1.196           0.671          0.644          0.712                          False                        True                    zhao_1999
+2026-12-24 10:02:29,868 | INFO | R4 — main setting reproduces all 16 verdicts of Step 18.4
+2026-12-24 10:02:29,882 | INFO | R4 — verdict stability over 72 settings:
+     Method Verdict_18_4  Pct_settings_same_verdict  Pct_A  Pct_B  Pct_C  Pct_D Best_possible Worst_possible
+     GHPQ89            C                      100.0    0.0    0.0  100.0    0.0             C              C
+     GHPQ90            B                       83.3    0.0   83.3   16.7    0.0             B              C
+     GHPQ00            C                       91.7    0.0    8.3   91.7    0.0             B              C
+   Hbl-Pl07            D                      100.0    0.0    0.0    0.0  100.0             D              D
+   Hbl-Pl15            D                      100.0    0.0    0.0    0.0  100.0             D              D
+    Hbl97-P            C                      100.0    0.0    0.0  100.0    0.0             C              C
+  Grt-Hbl84            D                       58.3    0.0   41.7    0.0   58.3             B              D
+Grt-Hbl85Pe            C                       58.3    0.0   41.7   58.3    0.0             B              C
+Grt-Hbl85Po            D                       58.3    0.0   41.7    0.0   58.3             B              D
+  Grt-Hbl90            C                       58.3    0.0   41.7   58.3    0.0             B              C
+ Grt-Hbl00D            D                       41.7   33.3   25.0    0.0   41.7             A              D
+ Grt-Hbl00R            C                       66.7    0.0   33.3   66.7    0.0             B              C
+   Hbl-Pl90            C                      100.0    0.0    0.0  100.0    0.0             C              C
+   Hbl-Pl94            C                      100.0    0.0    0.0  100.0    0.0             C              C
+   Hbl-Pl21            D                      100.0    0.0    0.0    0.0  100.0             D              D
+    Hbl97-T            C                      100.0    0.0    0.0  100.0    0.0             C              C
+2026-12-24 10:02:30,178 | INFO | R5 — GHPQ ladder with controls:
+Version                 Method  N  MAE  MAE_CI_low  MAE_CI_high  Within_1kbar_pct
+ GHPQ89           Conventional 86 4.31        3.23         5.50             18.60
+ GHPQ89    Mean-pressure guess 86 1.76        1.36         2.21             31.40
+ GHPQ89      Chemistry-only ML 86 0.93        0.74         1.15             62.79
+ GHPQ89        Bias correction 86 4.04        2.88         5.47             16.28
+ GHPQ89   Linear recalibration 86 1.20        0.96         1.51             46.51
+ GHPQ89     Ridge (all inputs) 86 0.93        0.66         1.24             69.77
+ GHPQ89 ML correction (RF+XGB) 86 1.48        0.92         2.25             53.49
+ GHPQ90           Conventional 88 1.43        1.07         1.87             52.27
+ GHPQ90    Mean-pressure guess 88 1.78        1.37         2.23             34.09
+ GHPQ90      Chemistry-only ML 88 0.91        0.71         1.14             62.50
+ GHPQ90        Bias correction 88 1.10        0.90         1.34             60.23
+ GHPQ90   Linear recalibration 88 0.90        0.74         1.10             61.36
+ GHPQ90     Ridge (all inputs) 88 0.68        0.51         0.91             81.82
+ GHPQ90 ML correction (RF+XGB) 88 0.52        0.39         0.70             86.36
+ GHPQ00           Conventional 87 1.61        1.22         2.09             37.93
+ GHPQ00    Mean-pressure guess 87 1.78        1.35         2.23             34.48
+ GHPQ00      Chemistry-only ML 87 0.93        0.72         1.16             63.22
+ GHPQ00        Bias correction 87 1.42        1.01         1.78             37.93
+ GHPQ00   Linear recalibration 87 1.41        1.02         1.76             37.93
+ GHPQ00     Ridge (all inputs) 87 1.21        0.84         1.57             49.43
+ GHPQ00 ML correction (RF+XGB) 87 0.90        0.68         1.14             67.82
+2026-12-24 10:02:33,568 | INFO | Figures saved: D:\DS project\DS_Pipeline\outputs\Step18_6_Robustness_Checks\figures
+2026-12-24 10:02:33,571 | INFO | FINDING: R1: the method's own value adds significant information beyond chemistry (permutation, Holm p < 0.05) for: GHPQ90, Grt-Hbl84, Grt-Hbl85Pe, Grt-Hbl85Po, Grt-Hbl90, Grt-Hbl00D.
+2026-12-24 10:02:33,571 | INFO | FINDING: R1 GHPQ89: MAE with method 0.93 vs shuffled 0.94 kbar (gain 1%, p = 0.051, Holm 0.459).
+2026-12-24 10:02:33,571 | INFO | FINDING: R1 GHPQ90: MAE with method 0.77 vs shuffled 0.94 kbar (gain 17%, p = 0.001, Holm 0.016).
+2026-12-24 10:02:33,571 | INFO | FINDING: R1 GHPQ00: MAE with method 0.93 vs shuffled 0.94 kbar (gain 1%, p = 0.099, Holm 0.792).
+2026-12-24 10:02:33,571 | INFO | FINDING: R1 Hbl-Pl07: MAE with method 1.47 vs shuffled 1.46 kbar (gain -1%, p = 0.703, Holm 1.000).
+2026-12-24 10:02:33,572 | INFO | FINDING: R1 Hbl-Pl15: MAE with method 1.25 vs shuffled 1.24 kbar (gain -1%, p = 0.737, Holm 1.000).
+2026-12-24 10:02:33,572 | INFO | FINDING: R1 Hbl97-P: MAE with method 1.21 vs shuffled 1.21 kbar (gain 0%, p = 0.412, Holm 1.000).
+2026-12-24 10:02:33,572 | INFO | FINDING: R1 Grt-Hbl84: MAE with method 31.69 vs shuffled 33.64 °C (gain 6%, p = 0.001, Holm 0.016).
+2026-12-24 10:02:33,572 | INFO | FINDING: R1 Grt-Hbl85Pe: MAE with method 31.20 vs shuffled 33.65 °C (gain 7%, p = 0.001, Holm 0.016).
+2026-12-24 10:02:33,572 | INFO | FINDING: R1 Grt-Hbl85Po: MAE with method 31.92 vs shuffled 33.65 °C (gain 5%, p = 0.001, Holm 0.016).
+2026-12-24 10:02:33,572 | INFO | FINDING: R1 Grt-Hbl90: MAE with method 30.81 vs shuffled 34.11 °C (gain 10%, p = 0.001, Holm 0.016).
+2026-12-24 10:02:33,572 | INFO | FINDING: R1 Grt-Hbl00D: MAE with method 31.95 vs shuffled 33.65 °C (gain 5%, p = 0.002, Holm 0.022).
+2026-12-24 10:02:33,572 | INFO | FINDING: R1 Grt-Hbl00R: MAE with method 32.84 vs shuffled 33.93 °C (gain 3%, p = 0.009, Holm 0.090).
+2026-12-24 10:02:33,572 | INFO | FINDING: R1 Hbl-Pl90: MAE with method 39.33 vs shuffled 39.97 °C (gain 2%, p = 0.137, Holm 0.959).
+2026-12-24 10:02:33,572 | INFO | FINDING: R1 Hbl-Pl94: MAE with method 44.47 vs shuffled 44.54 °C (gain 0%, p = 0.442, Holm 1.000).
+2026-12-24 10:02:33,572 | INFO | FINDING: R1 Hbl-Pl21: MAE with method 46.42 vs shuffled 46.99 °C (gain 1%, p = 0.159, Holm 0.959).
+2026-12-24 10:02:33,572 | INFO | FINDING: R1 Hbl97-T: MAE with method 40.46 vs shuffled 40.01 °C (gain -1%, p = 0.841, Holm 1.000).
+2026-12-24 10:02:33,572 | INFO | FINDING: R2 P with noise 0.5 kbar: ranking vs main rho = 1.00; best method GHPQ90 (main GHPQ90).
+2026-12-24 10:02:33,572 | INFO | FINDING: R2 T with noise 25 °C: ranking vs main rho = 1.00; best method Grt-Hbl00D (main Grt-Hbl00D).
+2026-12-24 10:02:33,572 | INFO | FINDING: R2 P with noise 1 kbar: ranking vs main rho = 0.94; best method GHPQ90 (main GHPQ90).
+2026-12-24 10:02:33,572 | INFO | FINDING: R2 T with noise 50 °C: ranking vs main rho = 0.96; best method Grt-Hbl00D (main Grt-Hbl00D).
+2026-12-24 10:02:33,572 | INFO | FINDING: R3: removing one publication changes the sign of a key comparison for: GHPQ00, Grt-Hbl84, Grt-Hbl85Pe, Grt-Hbl85Po, Hbl-Pl94, Hbl-Pl21, Hbl97-T.
+2026-12-24 10:02:33,572 | INFO | FINDING: R4 GHPQ89: verdict C kept in 100% of settings (range C-C).
+2026-12-24 10:02:33,572 | INFO | FINDING: R4 GHPQ90: verdict B kept in 83% of settings (range B-C).
+2026-12-24 10:02:33,573 | INFO | FINDING: R4 GHPQ00: verdict C kept in 92% of settings (range B-C).
+2026-12-24 10:02:33,573 | INFO | FINDING: R4 Hbl-Pl07: verdict D kept in 100% of settings (range D-D).
+2026-12-24 10:02:33,573 | INFO | FINDING: R4 Hbl-Pl15: verdict D kept in 100% of settings (range D-D).
+2026-12-24 10:02:33,573 | INFO | FINDING: R4 Hbl97-P: verdict C kept in 100% of settings (range C-C).
+2026-12-24 10:02:33,573 | INFO | FINDING: R4 Grt-Hbl84: verdict D kept in 58% of settings (range B-D).
+2026-12-24 10:02:33,573 | INFO | FINDING: R4 Grt-Hbl85Pe: verdict C kept in 58% of settings (range B-C).
+2026-12-24 10:02:33,573 | INFO | FINDING: R4 Grt-Hbl85Po: verdict D kept in 58% of settings (range B-D).
+2026-12-24 10:02:33,573 | INFO | FINDING: R4 Grt-Hbl90: verdict C kept in 58% of settings (range B-C).
+2026-12-24 10:02:33,573 | INFO | FINDING: R4 Grt-Hbl00D: verdict D kept in 42% of settings (range A-D).
+2026-12-24 10:02:33,573 | INFO | FINDING: R4 Grt-Hbl00R: verdict C kept in 67% of settings (range B-C).
+2026-12-24 10:02:33,573 | INFO | FINDING: R4 Hbl-Pl90: verdict C kept in 100% of settings (range C-C).
+2026-12-24 10:02:33,573 | INFO | FINDING: R4 Hbl-Pl94: verdict C kept in 100% of settings (range C-C).
+2026-12-24 10:02:33,573 | INFO | FINDING: R4 Hbl-Pl21: verdict D kept in 100% of settings (range D-D).
+2026-12-24 10:02:33,573 | INFO | FINDING: R4 Hbl97-T: verdict C kept in 100% of settings (range C-C).
+2026-12-24 10:02:33,733 | INFO | Workbook saved: D:\DS project\DS_Pipeline\outputs\Step18_6_Robustness_Checks\Step18_6_Robustness_Checks.xlsx
+2026-12-24 10:02:33,734 | INFO | STEP 18.6 COMPLETED in 36864 s
+===== Step18_7_Lithology_Applicability =====
+2026-12-24 10:02:37,067 | STEP 18.7 — lithology applicability
+2026-12-24 10:02:37,818 | Rocks: 88 | publications: 44
+2026-12-24 10:02:37,831 | Lithology groups:
+                       Rocks  Publications
+Lithology                                 
+Calc-silicate & other     15             8
+Metabasic                 37            20
+Metapelitic               36            19
+2026-12-24 10:02:59,830 | PART 1 done: 128 method x stage x lithology rows
+2026-12-24 10:03:09,447 | PART 2 — metabasic minus metapelitic (negative MAE_diff = better in metabasic):
+     Method        Stage  MAE_diff  MAE_diff_CI_low  MAE_diff_CI_high  MAE_diff_p_Holm  Bias_diff  Bias_diff_p_Holm
+     GHPQ89 Conventional     0.092           -3.035             2.365            1.000     -2.588             1.000
+     GHPQ89 ML-corrected     1.166           -0.241             2.592            1.000     -1.954             0.015
+     GHPQ90 Conventional     0.737            0.094             1.464            0.338     -0.421             1.000
+     GHPQ90 ML-corrected     0.236           -0.028             0.548            1.000     -0.155             1.000
+     GHPQ00 Conventional     1.202            0.408             1.873            0.015     -1.521             0.220
+     GHPQ00 ML-corrected     0.458            0.007             0.906            0.675     -0.635             1.000
+   Hbl-Pl07 Conventional     2.269           -0.552             4.348            1.000     -2.811             1.000
+   Hbl-Pl07 ML-corrected     0.337           -1.068             1.153            1.000     -2.187             0.008
+   Hbl-Pl15 Conventional     0.813           -1.378             2.837            1.000     -4.979             0.039
+   Hbl-Pl15 ML-corrected     0.715           -0.718             1.745            1.000     -1.992             0.070
+    Hbl97-P Conventional     3.395            1.951             4.357            0.008     -4.056             0.008
+    Hbl97-P ML-corrected    -0.109           -0.776             0.389            1.000     -0.841             1.000
+  Grt-Hbl84 Conventional    18.183          -17.475            46.246            1.000     16.106             1.000
+  Grt-Hbl84 ML-corrected     8.764           -9.895            22.219            1.000     -1.665             1.000
+Grt-Hbl85Pe Conventional    15.205          -12.191            44.413            1.000    -25.049             1.000
+Grt-Hbl85Pe ML-corrected    11.461           -8.637            26.002            1.000     -1.538             1.000
+Grt-Hbl85Po Conventional    14.165          -21.156            38.158            1.000     21.168             1.000
+Grt-Hbl85Po ML-corrected    10.024           -9.569            25.526            1.000     -0.942             1.000
+  Grt-Hbl90 Conventional   -20.675          -46.845            20.122            1.000     19.783             1.000
+  Grt-Hbl90 ML-corrected    10.686           -7.657            25.750            1.000     -1.905             1.000
+ Grt-Hbl00D Conventional     0.051          -27.891            19.190            1.000     16.385             1.000
+ Grt-Hbl00D ML-corrected     8.450          -14.603            24.099            1.000      6.745             1.000
+ Grt-Hbl00R Conventional    11.544          -20.095            41.186            1.000      3.029             1.000
+ Grt-Hbl00R ML-corrected     9.791           -5.160            20.101            1.000    -12.797             1.000
+   Hbl-Pl90 Conventional   -74.155         -115.372           -32.887            0.015    -97.149             0.008
+   Hbl-Pl90 ML-corrected    17.748            0.298            35.581            0.675    -17.027             1.000
+   Hbl-Pl94 Conventional    31.056          -11.332            62.977            1.000      5.594             1.000
+   Hbl-Pl94 ML-corrected    29.078            2.235            50.876            0.576      0.158             1.000
+   Hbl-Pl21 Conventional     7.412          -18.792            41.180            1.000    -95.687             0.060
+   Hbl-Pl21 ML-corrected    22.572           -2.659            47.270            1.000    -28.881             0.637
+    Hbl97-T Conventional    34.077            1.383            65.011            0.456    -86.281             0.008
+    Hbl97-T ML-corrected    19.233           -2.398            33.303            1.000    -15.514             1.000
+2026-12-24 10:03:09,464 | Reference P-T by lithology:
+            Lithology  Rocks  Publications  T_GB00_median  T_GB00_min  T_GB00_max  P_GBPQ_median  P_GBPQ_min  P_GBPQ_max
+            Metabasic     37            20          689.9       563.8       803.6           10.3         5.8        13.4
+          Metapelitic     36            19          600.8       499.5       738.0            8.7         4.5        12.7
+Calc-silicate & other     15             8          655.9       500.8       729.8            7.6         5.3        10.5
+2026-12-24 10:03:21,691 | Figures saved: D:\DS project\DS_Pipeline\outputs\Step18_7_Lithology_Applicability\figures
+2026-12-24 10:03:21,703 | FINDING: Conventional: MAE differs significantly between metabasic and metapelitic rocks for 3 of 16 methods: GHPQ00 (better in metapelitic), Hbl97-P (better in metapelitic), Hbl-Pl90 (better in metabasic).
+2026-12-24 10:03:21,704 | FINDING: Conventional: bias differs significantly for 4 methods: Hbl-Pl15 (-4.98), Hbl97-P (-4.06), Hbl-Pl90 (-97.15), Hbl97-T (-86.28).
+2026-12-24 10:03:21,704 | FINDING: ML-corrected: MAE differs significantly between metabasic and metapelitic rocks for 0 of 16 methods.
+2026-12-24 10:03:21,704 | FINDING: ML-corrected: bias differs significantly for 2 methods: GHPQ89 (-1.95), Hbl-Pl07 (-2.19).
+2026-12-24 10:03:21,704 | FINDING: Conventional, Metabasic: methods significantly better than the mean guess: Grt-Hbl00D.
+2026-12-24 10:03:21,704 | FINDING: ML-corrected, Metabasic: methods significantly better than the mean guess: GHPQ90, GHPQ00, Grt-Hbl84, Grt-Hbl85Pe, Grt-Hbl85Po, Grt-Hbl90, Grt-Hbl00D, Grt-Hbl00R, Hbl97-T.
+2026-12-24 10:03:21,704 | FINDING: Conventional, Metapelitic: methods significantly better than the mean guess: GHPQ90, GHPQ00.
+2026-12-24 10:03:21,704 | FINDING: ML-corrected, Metapelitic: methods significantly better than the mean guess: GHPQ89, GHPQ90, GHPQ00, Hbl-Pl15, Hbl97-P.
+2026-12-24 10:03:21,704 | FINDING: Conventional, Calc-silicate & other: methods significantly better than the mean guess: none (indicative: few publications).
+2026-12-24 10:03:21,704 | FINDING: ML-corrected, Calc-silicate & other: methods significantly better than the mean guess: GHPQ90, GHPQ00, Grt-Hbl85Pe, Grt-Hbl90.
+2026-12-24 10:03:21,704 | FINDING: Within each lithology the benchmark is the mean P-T of that lithology in other publications, so 'better than the guess' means better than just knowing the rock type.
+2026-12-24 10:03:21,704 | FINDING: Lithology is linked to P-T and mineral chemistry (see Reference_PT_by_group): a lithology difference may partly reflect composition or P-T rather than rock type itself.
+2026-12-24 10:03:21,845 | Workbook saved: D:\DS project\DS_Pipeline\outputs\Step18_7_Lithology_Applicability\Step18_7_Lithology_Applicability.xlsx
+===== Step18_8_Chemistry_Applicability =====
+2026-12-24 10:03:24,220 | STEP 18.8 — chemistry applicability
+2026-12-24 10:03:24,641 | Rocks: 88 | publications: 44 | chemistry matched for all rocks
+2026-12-24 10:03:27,485 | PART 1: 1664 rows | PART 2: 416 method x stage x variable tests
+2026-12-24 10:03:27,588 | Chemistry controls on the bias (Q4 - Q1, FDR < 0.05):
+     Method        Stage                                                                                                                      Significant_bias_controls  N_significant_MAE
+     GHPQ89 Conventional                                                                        XAlm(Grt) (+5.56), XGrs(Grt) (-8.50), XAn(Pl) (+10.01), Na(Hbl) (-8.47)                  0
+     GHPQ89 ML-corrected                                                                                                                              XAlm(Grt) (+2.39)                  0
+     GHPQ90 Conventional                                        XAn(Pl) (-2.19), Si(Hbl) (-2.05), Na(Hbl) (+2.06), XFe(Hbl) (+2.15), Al(Hbl) (+1.54), XPrp(Grt) (-1.66)                  6
+     GHPQ90 ML-corrected                                                                                                                                           none                  0
+     GHPQ00 Conventional                                                        Mn(Hbl) (-2.20), Al(Hbl) (+2.01), XAlm(Grt) (+1.41), Ca(Hbl) (-1.26), XSps(Grt) (-1.56)                  2
+     GHPQ00 ML-corrected                                                                                                                                           none                  0
+   Hbl-Pl07 Conventional                                                          XAn(Pl) (+12.01), Na(Hbl) (-9.87), K(Hbl) (-4.21), XGrs(Grt) (-6.65), Si(Hbl) (+4.90)                  1
+   Hbl-Pl07 ML-corrected                                                                                                           XAlm(Grt) (+3.75), XGrs(Grt) (-3.41)                  0
+   Hbl-Pl15 Conventional                                        Al(Hbl) (+4.41), Mn(Hbl) (-4.75), XGrs(Grt) (-5.69), XAlm(Grt) (+4.54), K(Hbl) (-4.40), XAn(Pl) (+4.96)                  0
+   Hbl-Pl15 ML-corrected                                                                                                                              XGrs(Grt) (-3.68)                  0
+    Hbl97-P Conventional                                        XAlm(Grt) (+5.64), XGrs(Grt) (-3.86), Al(Hbl) (+5.66), Ti(Hbl) (-4.40), K(Hbl) (-3.66), Si(Hbl) (-3.50)                  4
+    Hbl97-P ML-corrected                                                                                                           XAlm(Grt) (+2.54), XGrs(Grt) (-2.65)                  0
+  Grt-Hbl84 Conventional                                                                              XPrp(Grt) (-127), XGrs(Grt) (+113), XFe(Hbl) (+99), Si(Hbl) (-83)                  0
+  Grt-Hbl84 ML-corrected                                                                                                                                           none                  1
+Grt-Hbl85Pe Conventional                                                     XAlm(Grt) (+62), Si(Hbl) (-86), Al(Hbl) (+65), Ti(Hbl) (-53), XFe(Hbl) (+55), K(Hbl) (-33)                  3
+Grt-Hbl85Pe ML-corrected                                                                                                                                           none                  0
+Grt-Hbl85Po Conventional                                                            XPrp(Grt) (-132), XGrs(Grt) (+124), XFe(Hbl) (+102), Si(Hbl) (-83), XAlm(Grt) (-56)                  0
+Grt-Hbl85Po ML-corrected                                                                                                                                           none                  1
+  Grt-Hbl90 Conventional                                                                                              XSps(Grt) (-56), XGrs(Grt) (-55), XAlm(Grt) (+52)                  2
+  Grt-Hbl90 ML-corrected                                                                                                                                           none                  1
+ Grt-Hbl00D Conventional                                                                                                                                           none                  0
+ Grt-Hbl00D ML-corrected                                                                                                                                           none                  2
+ Grt-Hbl00R Conventional                                                                                                   XFe(Hbl) (+106), Si(Hbl) (-94), K(Hbl) (+64)                  2
+ Grt-Hbl00R ML-corrected                                                                                                                                           none                  0
+   Hbl-Pl90 Conventional                                               XAlm(Grt) (+157), Si(Hbl) (-149), Al(Hbl) (+178), Ti(Hbl) (-114), XPrp(Grt) (-84), XAn(Pl) (+71)                  5
+   Hbl-Pl90 ML-corrected                                                                                                                                XPrp(Grt) (-66)                  0
+   Hbl-Pl94 Conventional                                                                                                                               XPrp(Grt) (-107)                  0
+   Hbl-Pl94 ML-corrected                                                                                                                                           none                  0
+   Hbl-Pl21 Conventional                                                                                                                  Ca(Hbl) (-175), Al(Hbl) (+98)                  0
+   Hbl-Pl21 ML-corrected                                                                                                                                XPrp(Grt) (-89)                  0
+    Hbl97-T Conventional XAlm(Grt) (+96), XPrp(Grt) (-124), Si(Hbl) (-135), Al(Hbl) (+157), Ti(Hbl) (-124), XFe(Hbl) (+94), Ca(Hbl) (-71), XAn(Pl) (-77), Na(Hbl) (+82)                  1
+    Hbl97-T ML-corrected                                                                                                                                XPrp(Grt) (-66)                  0
+2026-12-24 10:03:27,618 | Composition vs reference P-T:
+ Variable     Mineral  N  Median  Min  Max  Rho_with_P_GBPQ  p_P  Rho_with_T_GB00  p_T
+XAlm(Grt)      Garnet 88    0.61 0.41 0.78            -0.53 0.00            -0.31 0.00
+XPrp(Grt)      Garnet 88    0.11 0.03 0.29            -0.21 0.05             0.60 0.00
+XGrs(Grt)      Garnet 88    0.21 0.04 0.40             0.63 0.00            -0.11 0.29
+XSps(Grt)      Garnet 88    0.05 0.00 0.21             0.13 0.24            -0.29 0.01
+  XAn(Pl) Plagioclase 88    0.32 0.10 0.94            -0.67 0.00             0.35 0.00
+  Si(Hbl)  Hornblende 88    6.33 5.97 7.12            -0.07 0.51             0.38 0.00
+  Al(Hbl)  Hornblende 88    2.52 1.30 3.63            -0.16 0.14            -0.59 0.00
+  Ti(Hbl)  Hornblende 88    0.07 0.01 0.34             0.24 0.02             0.56 0.00
+ XFe(Hbl)  Hornblende 88    0.52 0.31 0.84             0.00 1.00            -0.25 0.02
+  Mn(Hbl)  Hornblende 88    0.02 0.00 0.11             0.15 0.17             0.09 0.39
+  Ca(Hbl)  Hornblende 88    1.79 0.07 2.05             0.06 0.59             0.24 0.03
+  Na(Hbl)  Hornblende 88    0.44 0.08 1.47             0.44 0.00            -0.39 0.00
+   K(Hbl)  Hornblende 88    0.11 0.00 0.38             0.20 0.06             0.29 0.01
+2026-12-24 10:04:25,208 | Figures saved: D:\DS project\DS_Pipeline\outputs\Step18_8_Chemistry_Applicability\figures
+2026-12-24 10:04:25,213 | FINDING: Conventional: bias changes significantly between Q1 and Q4 in 71 of 208 method x variable tests; MAE in 26.
+2026-12-24 10:04:25,213 | FINDING:   Conventional GHPQ89: bias controlled by XAlm(Grt) (+5.56), XGrs(Grt) (-8.50), XAn(Pl) (+10.01), Na(Hbl) (-8.47)
+2026-12-24 10:04:25,213 | FINDING:   Conventional GHPQ90: bias controlled by XAn(Pl) (-2.19), Si(Hbl) (-2.05), Na(Hbl) (+2.06), XFe(Hbl) (+2.15), Al(Hbl) (+1.54), XPrp(Grt) (-1.66)
+2026-12-24 10:04:25,213 | FINDING:   Conventional GHPQ00: bias controlled by Mn(Hbl) (-2.20), Al(Hbl) (+2.01), XAlm(Grt) (+1.41), Ca(Hbl) (-1.26), XSps(Grt) (-1.56)
+2026-12-24 10:04:25,213 | FINDING:   Conventional Hbl-Pl07: bias controlled by XAn(Pl) (+12.01), Na(Hbl) (-9.87), K(Hbl) (-4.21), XGrs(Grt) (-6.65), Si(Hbl) (+4.90)
+2026-12-24 10:04:25,214 | FINDING:   Conventional Hbl-Pl15: bias controlled by Al(Hbl) (+4.41), Mn(Hbl) (-4.75), XGrs(Grt) (-5.69), XAlm(Grt) (+4.54), K(Hbl) (-4.40), XAn(Pl) (+4.96)
+2026-12-24 10:04:25,214 | FINDING:   Conventional Hbl97-P: bias controlled by XAlm(Grt) (+5.64), XGrs(Grt) (-3.86), Al(Hbl) (+5.66), Ti(Hbl) (-4.40), K(Hbl) (-3.66), Si(Hbl) (-3.50)
+2026-12-24 10:04:25,214 | FINDING:   Conventional Grt-Hbl84: bias controlled by XPrp(Grt) (-127), XGrs(Grt) (+113), XFe(Hbl) (+99), Si(Hbl) (-83)
+2026-12-24 10:04:25,214 | FINDING:   Conventional Grt-Hbl85Pe: bias controlled by XAlm(Grt) (+62), Si(Hbl) (-86), Al(Hbl) (+65), Ti(Hbl) (-53), XFe(Hbl) (+55), K(Hbl) (-33)
+2026-12-24 10:04:25,214 | FINDING:   Conventional Grt-Hbl85Po: bias controlled by XPrp(Grt) (-132), XGrs(Grt) (+124), XFe(Hbl) (+102), Si(Hbl) (-83), XAlm(Grt) (-56)
+2026-12-24 10:04:25,214 | FINDING:   Conventional Grt-Hbl90: bias controlled by XSps(Grt) (-56), XGrs(Grt) (-55), XAlm(Grt) (+52)
+2026-12-24 10:04:25,214 | FINDING:   Conventional Grt-Hbl00R: bias controlled by XFe(Hbl) (+106), Si(Hbl) (-94), K(Hbl) (+64)
+2026-12-24 10:04:25,214 | FINDING:   Conventional Hbl-Pl90: bias controlled by XAlm(Grt) (+157), Si(Hbl) (-149), Al(Hbl) (+178), Ti(Hbl) (-114), XPrp(Grt) (-84), XAn(Pl) (+71)
+2026-12-24 10:04:25,214 | FINDING:   Conventional Hbl-Pl94: bias controlled by XPrp(Grt) (-107)
+2026-12-24 10:04:25,214 | FINDING:   Conventional Hbl-Pl21: bias controlled by Ca(Hbl) (-175), Al(Hbl) (+98)
+2026-12-24 10:04:25,214 | FINDING:   Conventional Hbl97-T: bias controlled by XAlm(Grt) (+96), XPrp(Grt) (-124), Si(Hbl) (-135), Al(Hbl) (+157), Ti(Hbl) (-124), XFe(Hbl) (+94), Ca(Hbl) (-71), XAn(Pl) (-77), Na(Hbl) (+82)
+2026-12-24 10:04:25,214 | FINDING: ML-corrected: bias changes significantly between Q1 and Q4 in 9 of 208 method x variable tests; MAE in 5.
+2026-12-24 10:04:25,214 | FINDING:   ML-corrected GHPQ89: bias controlled by XAlm(Grt) (+2.39)
+2026-12-24 10:04:25,214 | FINDING:   ML-corrected Hbl-Pl07: bias controlled by XAlm(Grt) (+3.75), XGrs(Grt) (-3.41)
+2026-12-24 10:04:25,215 | FINDING:   ML-corrected Hbl-Pl15: bias controlled by XGrs(Grt) (-3.68)
+2026-12-24 10:04:25,215 | FINDING:   ML-corrected Hbl97-P: bias controlled by XAlm(Grt) (+2.54), XGrs(Grt) (-2.65)
+2026-12-24 10:04:25,215 | FINDING:   ML-corrected Hbl-Pl90: bias controlled by XPrp(Grt) (-66)
+2026-12-24 10:04:25,215 | FINDING:   ML-corrected Hbl-Pl21: bias controlled by XPrp(Grt) (-89)
+2026-12-24 10:04:25,215 | FINDING:   ML-corrected Hbl97-T: bias controlled by XPrp(Grt) (-66)
+2026-12-24 10:04:25,215 | FINDING: Q4 - Q1 values are in kbar (barometers) or degC (thermometers); + = the method reads higher in the high-value quartile.
+2026-12-24 10:04:25,215 | FINDING: Composition is linked to P-T (see Context_composition_vs_PT): a chemistry control on the error can partly reflect the P-T of the rocks rather than the composition itself.
+2026-12-24 10:04:25,950 | Workbook saved: D:\DS project\DS_Pipeline\outputs\Step18_8_Chemistry_Applicability\Step18_8_Chemistry_Applicability.xlsx
+===== Step19_GHPQ90_Correction_Tool =====
+2026-12-24 10:04:28,066 | INFO | ==============================================================================
+2026-12-24 10:04:28,066 | INFO | STEP 19 — GHPQ90 CORRECTION TOOL
+2026-12-24 10:04:28,066 | INFO | ==============================================================================
+2026-12-24 10:04:28,133 | INFO | Training rocks: 88 | publications: 44
+2026-12-24 10:04:28,133 | INFO | As published: {'N': 88, 'Bias': np.float64(-1.223), 'MAE': np.float64(1.433), 'RMSE': np.float64(1.833), 'CCC': np.float64(0.735), 'Within_1kbar_pct': np.float64(52.273)}
+2026-12-24 10:04:28,133 | INFO | Nested out-of-publication cross-validation (outer 5 x 3, inner 4) ...
+2026-12-24 10:05:05,965 | INFO | ML-corrected (out-of-publication): {'N': 88, 'Bias': np.float64(-0.06), 'MAE': np.float64(0.525), 'RMSE': np.float64(0.765), 'CCC': np.float64(0.932), 'Within_1kbar_pct': np.float64(86.364)}
+2026-12-24 10:05:05,965 | INFO | (Step 16.3 reported MAE 0.52 kbar for the same design)
+2026-12-24 10:05:05,965 | INFO | ML interval half-widths: {'68%': np.float64(0.602), '90%': np.float64(1.353), '95%': np.float64(1.696)}
+2026-12-24 10:05:05,968 | INFO | Interval coverage on held-out publications:
+Level  Half_width_kbar  Coverage_on_held_out_publications_pct
+  68%            0.602                                 68.561
+  90%            1.353                                 90.909
+  95%            1.696                                 94.697
+2026-12-24 10:05:06,043 | INFO | Mahalanobis D2 thresholds (out-of-publication): 95% = 27.3, 99% = 161.7
+2026-12-24 10:05:06,046 | INFO | ML error by domain status (each publication judged against the others):
+ Status  N  MAE_ML_kbar  Within_1kbar_pct
+ Inside 63        0.426            92.063
+Caution 17        0.578            76.471
+Outside  8        1.187            62.500
+2026-12-24 10:05:06,048 | INFO | Spearman rho between distance and |error|: 0.35
+2026-12-24 10:05:06,148 | INFO | Equation candidates (out-of-publication):
+                     Equation  Terms   MAE  RMSE   CCC  Within_1kbar_pct
+                 An + Si + Na      3 0.610 0.854 0.910            81.818
+       An + Si + Na + Prp + P      5 0.615 0.899 0.898            80.682
+         An + Si + Na + P + T      5 0.624 0.887 0.900            79.545
+             An + Si + Na + P      4 0.628 0.872 0.904            78.409
+                           An      1 0.742 1.027 0.869            71.591
+                       An + P      2 0.773 1.044 0.856            69.318
+P only (linear recalibration)      1 0.897 1.135 0.826            61.364
+2026-12-24 10:05:06,148 | INFO | Chosen equation: An + Si + Na
+2026-12-24 10:05:07,523 | INFO | Equation coefficients (predicted error, kbar):
+     Term  Coefficient  CI95_low  CI95_high
+Intercept      18.1061   12.4631    24.0356
+   Pl_XAn      -3.5469   -4.7095    -2.6375
+   Hbl_Si      -2.8075   -3.6728    -2.0014
+   Hbl_Na      -0.2037   -2.0749     1.8199
+2026-12-24 10:05:07,523 | INFO | Equation interval half-widths: {'68%': np.float64(0.664), '90%': np.float64(1.449), '95%': np.float64(1.703)}
+2026-12-24 10:05:09,903 | INFO | Final hyper-parameters: {'RandomForest': {'max_features': 0.66, 'min_samples_leaf': 2}, 'XGBoost': {'max_depth': 3, 'min_child_weight': 2}}
+2026-12-24 10:05:10,151 | INFO | Saved model reloaded; in-sample MAE 0.136 kbar (optimistic, for checking only)
+2026-12-24 10:05:11,001 | INFO | Excel calculator written; expected values for the example rows:
+             Sample  P_GHPQ90  P_equation_expected  D2_expected
+S4 example: H1601E2    11.155               11.731        6.026
+S4 example: H1601D1     7.287                7.235       15.231
+S4 example: MA-3-37     3.604                4.073       13.828
+2026-12-24 10:05:11,001 | INFO | Done in 0.7 min.
